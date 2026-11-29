@@ -95,7 +95,7 @@ function watch(cb){if(db)return db.collection("sess").onSnapshot(s=>cb(s.docs.ma
 
 /* ---------- state ---------- */
 const ks=Object.keys(SB);
-let me=null,inExam=false,locked=false,cur=null,i=0,last=0,fsOK=false,tI,hI;
+let me=null,inExam=false,locked=false,cur=null,i=0,last=0,fsOK=false,grace=0,fsAct=false,tI,hI;
 const show=id=>{document.querySelectorAll(".scr").forEach(e=>e.style.display="none");$("#"+id).style.display="block";scrollTo(0,0)};
 const cnt=()=>Object.values(me.ans).reduce((a,x)=>a+x.filter(v=>v!=null).length,0);
 const allDone=()=>ks.every(k=>me.fin[k]);
@@ -119,9 +119,9 @@ function renderPick(){$("#pw").textContent="Halo, "+me.name+". Pilih mata pelaja
 $("#pc").onclick=e=>{const b=e.target.closest("[data-k]");if(b&&confirm("Mulai ujian "+SB[b.dataset.k]+"? Waktu 30 menit langsung berjalan dan mode ketat aktif."))startExam(b.dataset.k)};
 
 /* ---------- ujian per mapel ---------- */
-function startExam(k){cur=k;i=0;const res=!!me.t0[k];me.t0[k]=me.t0[k]||Date.now();fsReq();inExam=true;locked=false;history.pushState(0,"");
+function startExam(k){cur=k;i=0;const res=!!me.t0[k];me.t0[k]=me.t0[k]||Date.now();fsReq();grace=Date.now()+4000;fsAct=false;inExam=true;locked=false;history.pushState(0,"");
  $("#who").textContent=me.name+" · "+SB[k];show("exam");render();sync();clearInterval(tI);tI=setInterval(tick,1000);tick();
- if(res)setTimeout(()=>vio("Keluar/memuat ulang halaman"),600)}
+ if(res)setTimeout(()=>vio("Keluar/memuat ulang halaman",true),600)}
 function render(){const q=Q[cur][i],a=me.ans[cur];
  $("#qn").textContent=`${SB[cur]} · Soal ${i+1} dari 15`;$("#qt").textContent=q.q;
  $("#opts").innerHTML=q.o.map((o,j)=>`<button class="opt ${a[i]===j?"on":""}" data-j="${j}"><b>${"ABCD"[j]}.</b> ${esc(o)}</button>`).join("");
@@ -139,14 +139,14 @@ function showDone(){$("#dm").textContent="Semua mapel sudah dikerjakan. Terima k
  $("#res").innerHTML=ks.map(k=>`<div class="row sp" style="padding:6px 0;border-bottom:1px solid var(--b)"><span>${SB[k]}${me.fin[k]==="auto"?" (otomatis)":""}</span><b>${me.sc[k]}</b></div>`).join("")+`<div class="row sp" style="padding-top:10px"><span><b>Nilai Rata-rata</b></span><b style="font-size:22px">${avg(me.sc)}</b></div>`;show("done")}
 
 /* ---------- pelanggaran & blokir ---------- */
-function vio(why){if(!inExam||locked||!me||!cur)return;const n=Date.now();if(n-last<1500)return;last=n;me.vio[cur]++;me.log.push(SB[cur]+": "+why);
+function vio(why,force){if(!inExam||locked||!me||!cur)return;const n=Date.now();if(n<grace&&!force)return;if(n-last<1500)return;last=n;me.vio[cur]++;me.log.push(SB[cur]+": "+why);
  if(me.vio[cur]>=3){me.log.push(SB[cur]+": auto-selesai");finishSub(true);return}
  locked=true;sync();render();$("#lm").textContent=`Pelanggaran ${me.vio[cur]}/3 (${SB[cur]}): ${why}. Klik Lanjutkan Ujian untuk kembali. Pelanggaran ke-3 langsung mengakhiri ujian mapel ini.`;$("#lock").style.display="flex"}
-$("#lb").onclick=()=>{locked=false;$("#lock").style.display="none";document.body.classList.remove("hid");fsReq();sync()};
+$("#lb").onclick=()=>{locked=false;$("#lock").style.display="none";document.body.classList.remove("hid");fsReq();fsAct=false;grace=Date.now()+4000;sync()};
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&inExam){document.body.classList.add("hid");vio("Pindah tab/aplikasi")}});
-addEventListener("blur",()=>{if(inExam&&!locked){document.body.classList.add("hid");vio("Jendela kehilangan fokus")}});
+addEventListener("blur",()=>{if(inExam&&!locked&&Date.now()>grace){document.body.classList.add("hid");vio("Jendela kehilangan fokus")}});
 addEventListener("focus",()=>{if(!locked)document.body.classList.remove("hid")});
-document.addEventListener("fullscreenchange",()=>{if(inExam&&fsOK&&!document.fullscreenElement)vio("Keluar layar penuh")});
+document.addEventListener("fullscreenchange",()=>{if(document.fullscreenElement){fsAct=true;return}if(inExam&&fsAct){fsAct=false;vio("Keluar layar penuh")}});
 addEventListener("beforeprint",()=>vio("Mencoba mencetak"));
 addEventListener("popstate",()=>{if(inExam)history.pushState(0,"")});
 addEventListener("beforeunload",e=>{if(inExam){e.preventDefault();e.returnValue=""}});
@@ -157,7 +157,7 @@ document.addEventListener("keydown",e=>{if(!inExam)return;const k=e.key.toLowerC
  if(k==="printscreen"){e.preventDefault();shot();return}
  if(k==="f12"||(c&&e.shiftKey&&["i","j","c","s"].includes(k))||(e.metaKey&&e.shiftKey)){e.preventDefault();vio("Tombol terlarang (DevTools/Screenshot)");return}
  if(c&&["u","s","p","c","v","x","a","f","r"].includes(k)||k==="f5"||k==="meta"||k==="os"||(e.altKey&&k==="tab")){e.preventDefault();if(k==="meta"||k==="os"||k==="tab")vio("Tombol Windows/Alt+Tab")}});
-setInterval(()=>{if(inExam&&!locked&&fsOK&&(outerWidth-innerWidth>200||outerHeight-innerHeight>300))vio("DevTools terdeteksi")},2000);
+setInterval(()=>{if(inExam&&!locked&&fsAct&&document.fullscreenElement&&Date.now()>grace&&(outerWidth-innerWidth>200||outerHeight-innerHeight>300))vio("DevTools terdeteksi")},2000);
 
 /* ---------- admin ---------- */
 let ck=[],rows=[],un=null,aI;
