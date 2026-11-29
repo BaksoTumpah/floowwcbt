@@ -1,0 +1,182 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Flooww CBT Test</title>
+<style>
+:root{--bg:#f2f5fb;--c:#fff;--t:#16213a;--m:#667089;--p:#3b5bdb;--ok:#2f9e44;--bad:#e03131;--b:#d9e0f0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1424;--c:#18203a;--t:#e8ecf8;--m:#94a0c0;--p:#748ffc;--b:#2a3558}}
+:root[data-theme="dark"]{--bg:#0e1424;--c:#18203a;--t:#e8ecf8;--m:#94a0c0;--p:#748ffc;--b:#2a3558}
+*{box-sizing:border-box}html,body{margin:0;height:auto}
+body{background:var(--bg);color:var(--t);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input{-webkit-user-select:text;user-select:text}
+@media print{body{display:none!important}}
+.scr{display:none;max-width:860px;margin:0 auto;padding:16px}
+.card{background:var(--c);border:1px solid var(--b);border-radius:14px;padding:18px;margin-bottom:14px}
+h1{margin:0 0 4px;font-size:26px;cursor:pointer}h2{margin:0 0 10px;font-size:18px}
+.m{color:var(--m);font-size:13px}
+input{width:100%;padding:12px;border:1px solid var(--b);border-radius:10px;background:var(--bg);color:var(--t);font-size:16px;margin:6px 0}
+button{font:inherit;cursor:pointer;border:1px solid var(--b);background:var(--c);color:var(--t);border-radius:10px;padding:10px 14px}
+.pri{background:var(--p);color:#fff;border-color:var(--p);font-weight:600}
+.bad{background:var(--bad);color:#fff;border-color:var(--bad)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.sp{justify-content:space-between}
+.tab.on{background:var(--p);color:#fff;border-color:var(--p)}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px}.opt.on{border-color:var(--p);background:color-mix(in srgb,var(--p) 18%,var(--c))}
+.g{width:40px;padding:8px 0;text-align:center}.g.d{background:var(--ok);color:#fff;border-color:var(--ok)}.g.on{outline:2px solid var(--p)}
+.hid #exam{visibility:hidden}
+.ov{display:none;position:fixed;inset:0;z-index:50;background:var(--bg);align-items:center;justify-content:center;padding:20px}
+.ov .card{max-width:420px;width:100%;text-align:center}
+#wm{position:fixed;inset:0;pointer-events:none;z-index:40;opacity:.07;overflow:hidden;font-weight:700;font-size:18px;line-height:60px;transform:rotate(-20deg);word-break:break-all}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:7px 6px;border-bottom:1px solid var(--b);text-align:left}
+.tw{overflow-x:auto}.st{padding:2px 8px;border-radius:99px;font-size:12px;color:#fff}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}.stats b{font-size:22px;display:block}
+</style></head><body>
+
+<div id="login" class="scr">
+ <div class="card"><h1 class="ttl">Flooww CBT Test</h1><div class="m">Computer Based Test · Mode Pengawasan Ketat</div></div>
+ <div class="card"><h2>Masuk Ujian</h2>
+  <label class="m">Nama lengkap</label><input id="nm" maxlength="40" placeholder="Ketik nama kamu" autocomplete="off">
+  <button class="pri" id="go" style="width:100%;margin-top:8px">Mulai Ujian</button></div>
+ <div class="card"><h2>Tata Tertib</h2><div class="m">
+  • Setelah masuk, pilih mapel (Matematika, Kimia, Biologi, B. Indonesia). Tiap mapel 15 soal, waktu 30 menit, dan dikerjakan sebagai ujian terpisah.<br>
+  • Ujian berjalan layar penuh. Dilarang pindah tab/aplikasi, keluar layar penuh, screenshot, salin/tempel, klik kanan, cetak, atau membuka DevTools.<br>
+  • Pelanggaran 1 dan 2 memblokir layar, klik “Lanjutkan Ujian” untuk kembali. Hitungan pelanggaran per mapel.<br>
+  • <b>Pelanggaran ke-3: ujian mapel tersebut langsung diselesaikan otomatis.</b></div></div>
+</div>
+
+<div id="exam" class="scr">
+ <div class="card row sp"><div><b>Flooww CBT Test</b><div class="m" id="who"></div></div>
+  <div class="row"><span class="m" id="vc"></span><b id="tm">--:--</b></div></div>
+ <div class="card"><div class="m" id="qn"></div><h2 id="qt" style="margin-top:8px"></h2><div id="opts"></div></div>
+ <div class="card"><div class="row" id="grid"></div></div>
+ <div class="row sp"><button id="pv">← Sebelumnya</button><button id="nx" class="pri">Berikutnya →</button></div>
+ <div class="row" style="margin-top:14px"><button id="sub" class="bad" style="width:100%">Selesaikan Mapel Ini</button></div>
+</div>
+
+<div id="pick" class="scr">
+ <div class="card"><h1 class="ttl">Flooww CBT Test</h1><div class="m" id="pw"></div></div>
+ <div id="pc"></div>
+</div>
+
+<div id="done" class="scr">
+ <div class="card"><h1 class="ttl">Ujian Selesai</h1><div class="m" id="dm"></div></div>
+ <div class="card"><h2>Hasil</h2><div id="res"></div></div>
+</div>
+
+<div id="admin" class="scr" style="max-width:1100px">
+ <div class="card row sp"><div><h2 style="margin:0">Panel Admin · Flooww CBT Test</h2><div class="m">Pantau siswa &amp; nilai secara langsung</div></div>
+  <div class="row"><button id="rd">Reset perangkat ini</button><button id="ax">Keluar</button></div></div>
+ <div class="stats card" id="stats"></div>
+ <div class="card"><div class="row sp"><h2 style="margin:0">Daftar Siswa</h2><div class="row"><input id="q" placeholder="Cari nama…" style="width:180px;margin:0"><button id="ca" class="bad">Hapus semua</button></div></div>
+  <div class="tw"><table><thead><tr><th>Nama</th><th>Status</th><th>Mapel</th><th>Progres</th><th>Langgar</th><th>Mat</th><th>Kim</th><th>Bio</th><th>Ind</th><th>Rata²</th><th></th></tr></thead><tbody id="tb"></tbody></table></div></div>
+</div>
+
+<div id="lock" class="ov"><div class="card"><h2 style="color:var(--bad)">🔒 Layar Diblokir</h2><p id="lm"></p>
+ 
+ <button class="pri" id="lb" style="width:100%">Lanjutkan Ujian</button></div></div>
+
+<div id="am" class="ov"><div class="card"><h2>Login Admin</h2><input id="au" placeholder="Username" autocomplete="off"><input id="ap" type="password" placeholder="Password"><div class="m" id="ae" style="color:var(--bad);min-height:20px"></div>
+ <div class="row"><button id="ac" style="flex:1">Batal</button><button id="al" class="pri" style="flex:1">Masuk</button></div></div></div>
+<div id="wm"></div>
+
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SB={mat:"Matematika",kim:"Kimia",bio:"Biologi",ind:"Bahasa Indonesia"},DUR=30*60;
+const RAW={
+mat:["Jika 2x + 5 = 17, maka x = …|5|6|7|8|1","Luas lingkaran berjari-jari 7 cm (π = 22/7) adalah …|144 cm²|154 cm²|164 cm²|44 cm²|1","Hasil dari 3⁴ adalah …|27|64|81|12|2","√144 = …|11|12|13|14|1","Turunan dari f(x) = x³ adalah …|x²|3x²|3x|x³/3|1","Jumlah sudut dalam segitiga adalah …|90°|180°|270°|360°|1","Nilai log 1000 (basis 10) adalah …|2|3|10|100|1","Rata-rata dari 4, 6, 8, 10, 12 adalah …|6|7|8|9|2","Suku ke-10 barisan 2, 5, 8, … adalah …|27|29|31|32|1","Nilai sin 30° adalah …|1/2|√3/2|1|√2/2|0","Peluang muncul angka genap pada satu dadu adalah …|1/6|1/3|1/2|2/3|2","Akar-akar x² − 5x + 6 = 0 adalah …|1 dan 6|2 dan 3|−2 dan −3|−1 dan 6|1","Volume kubus dengan rusuk 5 cm adalah …|25 cm³|100 cm³|125 cm³|150 cm³|2","25% dari 80 adalah …|15|20|25|40|1","Gradien garis y = 3x − 2 adalah …|−2|2|3|1/3|2"],
+kim:["Lambang unsur natrium adalah …|N|Na|Ni|K|1","Rumus kimia air adalah …|HO₂|H₂O|H₂O₂|OH|1","Nomor atom karbon adalah …|4|6|8|12|1","pH larutan netral pada 25 °C adalah …|0|5|7|14|2","Ikatan pada senyawa NaCl adalah …|Kovalen|Ionik|Logam|Hidrogen|1","Gas penyusun udara terbanyak adalah …|Oksigen|Nitrogen|Argon|Karbon dioksida|1","Mr CO₂ (Ar C = 12, O = 16) adalah …|28|32|44|56|2","Unsur gas mulia terdapat pada golongan …|IA|IIA|VIIA|VIIIA|3","Partikel penyusun atom yang bermuatan negatif adalah …|Proton|Neutron|Elektron|Positron|2","Berikut yang termasuk asam kuat adalah …|CH₃COOH|HCl|NH₃|NaOH|1","Reaksi asam dengan basa menghasilkan …|Garam dan air|Gas dan api|Logam dan air|Asam baru|0","Satuan molaritas adalah …|gram|mol/L|liter|kelvin|1","Alkana paling sederhana adalah …|Etana|Metana|Propana|Butana|1","Larutan NaOH bersifat …|Asam|Basa|Netral|Garam|1","Oksidasi adalah reaksi …|Pengikatan elektron|Pelepasan elektron|Pengikatan proton|Pelepasan neutron|1"],
+bio:["Organel penghasil energi (ATP) pada sel adalah …|Ribosom|Mitokondria|Lisosom|Nukleus|1","Fotosintesis berlangsung di …|Mitokondria|Kloroplas|Vakuola|Badan Golgi|1","Molekul pembawa informasi genetik adalah …|ATP|DNA|Lemak|Glukosa|1","Sel darah yang mengangkut oksigen adalah …|Leukosit|Eritrosit|Trombosit|Plasma|1","Pembelahan sel yang menghasilkan gamet adalah …|Mitosis|Meiosis|Amitosis|Fisi|1","Alat pernapasan ikan adalah …|Paru-paru|Insang|Trakea|Kulit|1","Jamur termasuk kingdom …|Plantae|Animalia|Fungi|Monera|2","Enzim pencernaan di mulut adalah …|Pepsin|Amilase|Lipase|Tripsin|1","Individu bergenotip Aa disebut …|Homozigot dominan|Heterozigot|Homozigot resesif|Haploid|1","Produsen dalam rantai makanan adalah …|Belalang|Ular|Tumbuhan hijau|Elang|2","Hormon pengatur kadar gula darah adalah …|Adrenalin|Insulin|Tiroksin|Estrogen|1","Vitamin yang berperan dalam pembekuan darah adalah …|A|C|K|D|2","Jumlah kromosom sel tubuh manusia adalah …|23|44|46|48|2","Bagian mata yang mengatur banyak sedikitnya cahaya masuk adalah …|Kornea|Iris|Lensa|Retina|1","Contoh simbiosis mutualisme adalah …|Benalu pada pohon|Lebah dan bunga|Harimau dan rusa|Kutu dan anjing|1"],
+ind:["Kalimat yang efektif adalah …|Para siswa-siswa sedang belajar.|Siswa sedang belajar di kelas.|Adalah siswa itu sedang belajar.|Siswa-siswa para sedang belajar.|1","Sinonim kata “pandai” adalah …|Bodoh|Cerdas|Malas|Lambat|1","Antonim kata “rajin” adalah …|Tekun|Giat|Malas|Ulet|2","Penulisan kata baku yang benar adalah …|Apotik|Apotek|Apoteck|Afotek|1","Kalimat bermajas hiperbola adalah …|Ia seperti bunga.|Tangisnya membanjiri seluruh kota.|Angin berbisik pelan.|Mentari tersenyum.|1","Pantun terdiri atas … baris dalam satu bait.|2|4|6|8|1","Imbuhan pada kata “memukul” adalah …|di-|me-|ter-|ke-|1","Gagasan utama sebuah paragraf disebut …|Kalimat penjelas|Ide pokok|Simpulan|Judul|1","Teks yang berisi urutan langkah melakukan sesuatu adalah teks …|Narasi|Deskripsi|Prosedur|Eksposisi|2","Penulisan hari yang baku adalah …|Jum’at|Jumat|Jumaat|Jumhat|1","Tanda baca di akhir kalimat tanya adalah …|Titik|Koma|Tanda tanya|Tanda seru|2","Kata ulang “buku-buku” bermakna …|Satu|Banyak|Sedikit|Saling|1","Berikut termasuk unsur intrinsik cerpen, yaitu …|Biografi pengarang|Tema|Penerbit|Tahun terbit|1","Konjungsi penghubung kalimat majemuk setara adalah …|Karena|Jika|Dan|Ketika|2","Kata “buku” termasuk kelas kata …|Verba|Nomina|Adjektiva|Adverbia|1"]};
+const Q={};for(const k in RAW)Q[k]=RAW[k].map(s=>{const a=s.split("|");return{q:a[0],o:a.slice(1,5),k:+a[5]}});
+
+/* ---------- penyimpanan (db bersama; cadangan localStorage) ---------- */
+let db=null;
+const LS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+(async()=>{try{db=window.claude?await claude.use("db"):null}catch(e){db=null}})();
+const put=(id,o)=>{if(db)db.collection("sess").doc(id).set(o).catch(()=>{});else{const m=LS("cbt_s")||{};m[id]=o;LS("cbt_s",m)}};
+const del=id=>{if(db)db.collection("sess").doc(id).delete().catch(()=>{});else{const m=LS("cbt_s")||{};delete m[id];LS("cbt_s",m)}};
+function watch(cb){if(db)return db.collection("sess").onSnapshot(s=>cb(s.docs.map(d=>({id:d.id,...d.data()}))),()=>{});const f=()=>cb(Object.entries(LS("cbt_s")||{}).map(([id,o])=>({id,...o})));f();return setInterval(f,3000)}
+
+/* ---------- state ---------- */
+const ks=Object.keys(SB);
+let me=null,inExam=false,locked=false,cur=null,i=0,last=0,fsOK=false,tI,hI;
+const show=id=>{document.querySelectorAll(".scr").forEach(e=>e.style.display="none");$("#"+id).style.display="block";scrollTo(0,0)};
+const cnt=()=>Object.values(me.ans).reduce((a,x)=>a+x.filter(v=>v!=null).length,0);
+const allDone=()=>ks.every(k=>me.fin[k]);
+const avg=sc=>{const v=ks.filter(k=>sc&&sc[k]!=null).map(k=>sc[k]);return v.length?+(v.reduce((a,b)=>a+b,0)/v.length).toFixed(1):0};
+const score=k=>+(Q[k].filter((x,n)=>me.ans[k][n]===x.k).length*100/15).toFixed(1);
+function sync(){me.ts=Date.now();LS("cbt_me",me);put(me.id,{name:me.name,st:allDone()?"done":inExam?(locked?"lock":"ujian"):"pilih",cur:cur||"",vio:me.vio,log:me.log,ts:me.ts,prog:cnt(),sc:me.sc,fin:me.fin})}
+const fsReq=()=>{const e=document.documentElement;try{const p=e.requestFullscreen&&e.requestFullscreen();fsOK=!!p;if(p)p.catch(()=>{fsOK=false})}catch(x){fsOK=false}};
+const startHB=()=>{clearInterval(hI);hI=setInterval(()=>{if(me&&!allDone())sync()},10000)};
+
+/* ---------- login & pilih mapel ---------- */
+function route(){if(!me){show("login");return}$("#wm").textContent=(me.name+" · ").repeat(300);if(allDone()){showDone();return}renderPick();show("pick")}
+const old=LS("cbt_me");
+if(old&&old.fin&&old.ans){me=old;startHB()}
+route();
+$("#go").onclick=()=>{const n=$("#nm").value.trim();if(n.length<2){$("#nm").focus();return}
+ me={id:n.toLowerCase().replace(/\W+/g,"-")+"-"+Math.random().toString(36).slice(2,6),name:n,ans:{mat:Array(15).fill(null),kim:Array(15).fill(null),bio:Array(15).fill(null),ind:Array(15).fill(null)},fin:{},vio:{mat:0,kim:0,bio:0,ind:0},t0:{},sc:{},log:[]};
+ sync();startHB();route()};
+function renderPick(){$("#pw").textContent="Halo, "+me.name+". Pilih mata pelajaran yang akan dikerjakan.";
+ $("#pc").innerHTML=ks.map(k=>{const f=me.fin[k],t=f?`Selesai · Nilai ${me.sc[k]}${f==="auto"?" (otomatis)":""}`:me.t0[k]?"Belum selesai · waktu terus berjalan":"Belum dikerjakan";
+ return`<div class="card row sp"><div><b>${SB[k]}</b><div class="m">15 soal · 30 menit · ${t}</div></div>${f?"":`<button class="pri" data-k="${k}">${me.t0[k]?"Lanjutkan":"Mulai"}</button>`}</div>`}).join("")}
+$("#pc").onclick=e=>{const b=e.target.closest("[data-k]");if(b&&confirm("Mulai ujian "+SB[b.dataset.k]+"? Waktu 30 menit langsung berjalan dan mode ketat aktif."))startExam(b.dataset.k)};
+
+/* ---------- ujian per mapel ---------- */
+function startExam(k){cur=k;i=0;const res=!!me.t0[k];me.t0[k]=me.t0[k]||Date.now();fsReq();inExam=true;locked=false;history.pushState(0,"");
+ $("#who").textContent=me.name+" · "+SB[k];show("exam");render();sync();clearInterval(tI);tI=setInterval(tick,1000);tick();
+ if(res)setTimeout(()=>vio("Keluar/memuat ulang halaman"),600)}
+function render(){const q=Q[cur][i],a=me.ans[cur];
+ $("#qn").textContent=`${SB[cur]} · Soal ${i+1} dari 15`;$("#qt").textContent=q.q;
+ $("#opts").innerHTML=q.o.map((o,j)=>`<button class="opt ${a[i]===j?"on":""}" data-j="${j}"><b>${"ABCD"[j]}.</b> ${esc(o)}</button>`).join("");
+ $("#grid").innerHTML=Q[cur].map((_,n)=>`<button class="g ${a[n]!=null?"d":""} ${n==i?"on":""}" data-n="${n}">${n+1}</button>`).join("");
+ $("#vc").textContent=`Pelanggaran ${me.vio[cur]}/3 · Terjawab ${a.filter(v=>v!=null).length}/15`}
+$("#exam").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||locked||!inExam)return;
+ if(b.dataset.j){me.ans[cur][i]=+b.dataset.j;sync()}else if(b.dataset.n)i=+b.dataset.n;else return;render()});
+$("#nx").onclick=()=>{if(i<14){i++;render()}};
+$("#pv").onclick=()=>{if(i>0){i--;render()}};
+$("#sub").onclick=()=>{const k=15-me.ans[cur].filter(v=>v!=null).length;if(confirm(k?`Masih ada ${k} soal belum dijawab. Selesaikan ${SB[cur]} sekarang?`:`Selesaikan ${SB[cur]} sekarang?`))finishSub(false)};
+function tick(){if(!cur)return;const r=DUR-Math.floor((Date.now()-me.t0[cur])/1000);if(r<=0){finishSub(false);return}$("#tm").textContent=String(Math.floor(r/60)).padStart(2,"0")+":"+String(r%60).padStart(2,"0")}
+function finishSub(auto){if(!inExam||!cur)return;const k=cur;me.fin[k]=auto?"auto":"done";me.sc[k]=score(k);inExam=false;locked=false;cur=null;clearInterval(tI);
+ $("#lock").style.display="none";document.body.classList.remove("hid");try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}sync();route()}
+function showDone(){$("#dm").textContent="Semua mapel sudah dikerjakan. Terima kasih, "+me.name+"!";
+ $("#res").innerHTML=ks.map(k=>`<div class="row sp" style="padding:6px 0;border-bottom:1px solid var(--b)"><span>${SB[k]}${me.fin[k]==="auto"?" (otomatis)":""}</span><b>${me.sc[k]}</b></div>`).join("")+`<div class="row sp" style="padding-top:10px"><span><b>Nilai Rata-rata</b></span><b style="font-size:22px">${avg(me.sc)}</b></div>`;show("done")}
+
+/* ---------- pelanggaran & blokir ---------- */
+function vio(why){if(!inExam||locked||!me||!cur)return;const n=Date.now();if(n-last<1500)return;last=n;me.vio[cur]++;me.log.push(SB[cur]+": "+why);
+ if(me.vio[cur]>=3){me.log.push(SB[cur]+": auto-selesai");finishSub(true);return}
+ locked=true;sync();render();$("#lm").textContent=`Pelanggaran ${me.vio[cur]}/3 (${SB[cur]}): ${why}. Klik Lanjutkan Ujian untuk kembali. Pelanggaran ke-3 langsung mengakhiri ujian mapel ini.`;$("#lock").style.display="flex"}
+$("#lb").onclick=()=>{locked=false;$("#lock").style.display="none";document.body.classList.remove("hid");fsReq();sync()};
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&inExam){document.body.classList.add("hid");vio("Pindah tab/aplikasi")}});
+addEventListener("blur",()=>{if(inExam&&!locked){document.body.classList.add("hid");vio("Jendela kehilangan fokus")}});
+addEventListener("focus",()=>{if(!locked)document.body.classList.remove("hid")});
+document.addEventListener("fullscreenchange",()=>{if(inExam&&fsOK&&!document.fullscreenElement)vio("Keluar layar penuh")});
+addEventListener("beforeprint",()=>vio("Mencoba mencetak"));
+addEventListener("popstate",()=>{if(inExam)history.pushState(0,"")});
+addEventListener("beforeunload",e=>{if(inExam){e.preventDefault();e.returnValue=""}});
+["contextmenu","copy","cut","paste","dragstart","selectstart"].forEach(t=>document.addEventListener(t,e=>{if(inExam&&!(t==="selectstart"&&e.target.tagName==="INPUT"))e.preventDefault()}));
+function shot(){try{navigator.clipboard.writeText(" ")}catch(e){}document.body.classList.add("hid");vio("Screenshot/PrintScreen")}
+document.addEventListener("keyup",e=>{if(inExam&&e.key==="PrintScreen")shot()});
+document.addEventListener("keydown",e=>{if(!inExam)return;const k=e.key.toLowerCase(),c=e.ctrlKey||e.metaKey;
+ if(k==="printscreen"){e.preventDefault();shot();return}
+ if(k==="f12"||(c&&e.shiftKey&&["i","j","c","s"].includes(k))||(e.metaKey&&e.shiftKey)){e.preventDefault();vio("Tombol terlarang (DevTools/Screenshot)");return}
+ if(c&&["u","s","p","c","v","x","a","f","r"].includes(k)||k==="f5"||k==="meta"||k==="os"||(e.altKey&&k==="tab")){e.preventDefault();if(k==="meta"||k==="os"||k==="tab")vio("Tombol Windows/Alt+Tab")}});
+setInterval(()=>{if(inExam&&!locked&&fsOK&&(outerWidth-innerWidth>200||outerHeight-innerHeight>300))vio("DevTools terdeteksi")},2000);
+
+/* ---------- admin ---------- */
+let ck=[],rows=[],un=null,aI;
+document.querySelectorAll(".ttl").forEach(t=>t.onclick=()=>{const n=Date.now();ck=ck.filter(x=>n-x<2500);ck.push(n);if(ck.length>=5){ck=[];$("#am").style.display="flex";$("#au").focus()}});
+$("#ac").onclick=()=>{$("#am").style.display="none"};
+$("#al").onclick=()=>{if($("#au").value==="110610"&&$("#ap").value==="110610"){$("#am").style.display="none";$("#au").value=$("#ap").value="";openAdmin()}else $("#ae").textContent="Username atau password salah."};
+function openAdmin(){show("admin");un=watch(r=>{rows=r;draw()});clearInterval(aI);aI=setInterval(draw,5000)}
+const closeAdmin=()=>{typeof un==="function"?un():clearInterval(un);clearInterval(aI)};
+$("#ax").onclick=()=>{closeAdmin();route()};
+$("#rd").onclick=()=>{if(confirm("Hapus data ujian di perangkat ini agar siswa baru bisa masuk?")){try{localStorage.removeItem("cbt_me")}catch(e){}me=null;clearInterval(hI);$("#nm").value="";closeAdmin();route()}};
+$("#ca").onclick=()=>{if(confirm("Hapus SEMUA data siswa?"))rows.forEach(r=>del(r.id))};
+$("#q").oninput=draw;
+const stl={pilih:["Memilih Mapel","#7048e8"],ujian:["Mengerjakan","#1971c2"],lock:["Diblokir","#e8590c"],done:["Selesai","#2f9e44"],off:["Offline","#868e96"]};
+function draw(){if($("#admin").style.display!=="block")return;const f=$("#q").value.toLowerCase();
+ rows.forEach(r=>r._s=(r.st!=="done"&&Date.now()-r.ts>45000)?"off":r.st);
+ const all=[];rows.forEach(r=>ks.forEach(k=>r.sc&&r.sc[k]!=null&&all.push(r.sc[k])));
+ const av=all.length?(all.reduce((a,b)=>a+b,0)/all.length).toFixed(1):"-";
+ $("#stats").innerHTML=[["Total siswa",rows.length],["Mengerjakan",rows.filter(r=>r._s==="ujian").length],["Diblokir",rows.filter(r=>r._s==="lock").length],["Semua mapel selesai",rows.filter(r=>r._s==="done").length],["Rata-rata nilai",av]].map(x=>`<div><b>${x[1]}</b><span class="m">${x[0]}</span></div>`).join("");
+ $("#tb").innerHTML=rows.filter(r=>(r.name||"").toLowerCase().includes(f)).sort((a,b)=>(b.ts||0)-(a.ts||0)).map(r=>{const t=stl[r._s]||stl.off,sc=r.sc||{},fn=r.fin||{},v=typeof r.vio==="object"&&r.vio?Object.values(r.vio).reduce((a,b)=>a+b,0):0,c=k=>sc[k]!=null?sc[k]+(fn[k]==="auto"?" ⚠":""):"-";
+ return`<tr><td title="${esc((r.log||[]).join("; "))}">${esc(r.name)}</td><td><span class="st" style="background:${t[1]}">${t[0]}</span></td><td>${r.cur?SB[r.cur]||"-":"-"}</td><td>${r.prog||0}/60</td><td>${v}</td><td>${c("mat")}</td><td>${c("kim")}</td><td>${c("bio")}</td><td>${c("ind")}</td><td><b>${avg(sc)||"-"}</b></td><td><button data-d="${esc(r.id)}">Reset</button></td></tr>`}).join("")||`<tr><td colspan="11" class="m">Belum ada siswa.</td></tr>`}
+$("#tb").onclick=e=>{const b=e.target.closest("[data-d]");if(b&&confirm("Hapus data siswa ini?"))del(b.dataset.d)};
+</script></body></html>
