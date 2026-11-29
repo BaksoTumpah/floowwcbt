@@ -26,7 +26,7 @@ button{font:inherit;cursor:pointer;border:1px solid var(--b);background:var(--c)
 table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:7px 6px;border-bottom:1px solid var(--b);text-align:left}
 .tw{overflow-x:auto}.st{padding:2px 8px;border-radius:99px;font-size:12px;color:#fff}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}.stats b{font-size:22px;display:block}
-</style></head><body>
+</style><script src="config.js"></script></head><body>
 
 <div id="login" class="scr">
  <div class="card"><h1 class="ttl">Flooww CBT Test</h1><div class="m">Computer Based Test · Mode Pengawasan Ketat</div></div>
@@ -60,7 +60,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:7px 6px;b
 </div>
 
 <div id="admin" class="scr" style="max-width:1100px">
- <div class="card row sp"><div><h2 style="margin:0">Panel Admin · Flooww CBT Test</h2><div class="m">Pantau siswa &amp; nilai secara langsung</div></div>
+ <div class="card row sp"><div><h2 style="margin:0">Panel Admin · Flooww CBT Test</h2><div class="m">Pantau siswa &amp; nilai secara langsung · <b id="mode"></b></div></div>
   <div class="row"><button id="rd">Reset perangkat ini</button><button id="ax">Keluar</button></div></div>
  <div class="stats card" id="stats"></div>
  <div class="card"><div class="row sp"><h2 style="margin:0">Daftar Siswa</h2><div class="row"><input id="q" placeholder="Cari nama…" style="width:180px;margin:0"><button id="ca" class="bad">Hapus semua</button></div></div>
@@ -86,12 +86,16 @@ ind:["Kalimat yang efektif adalah …|Para siswa-siswa sedang belajar.|Siswa sed
 const Q={};for(const k in RAW)Q[k]=RAW[k].map(s=>{const a=s.split("|");return{q:a[0],o:a.slice(1,5),k:+a[5]}});
 
 /* ---------- penyimpanan (db bersama; cadangan localStorage) ---------- */
-let db=null;
+let db=null;const FB=window.FB||{},useFB=!!(FB.pid&&FB.key);
+const FU=`https://firestore.googleapis.com/v1/projects/${FB.pid}/databases/(default)/documents/sess`;
+const fbPut=(id,o)=>fetch(`${FU}/${encodeURIComponent(id)}?key=${FB.key}`,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({fields:{j:{stringValue:JSON.stringify(o)}}})}).catch(()=>{});
+const fbDel=id=>fetch(`${FU}/${encodeURIComponent(id)}?key=${FB.key}`,{method:"DELETE"}).catch(()=>{});
+const fbList=()=>fetch(`${FU}?pageSize=300&key=${FB.key}`).then(r=>r.json()).then(d=>(d.documents||[]).map(x=>{try{return{id:decodeURIComponent(x.name.split("/").pop()),...JSON.parse(x.fields.j.stringValue)}}catch(e){return null}}).filter(Boolean));
 const LS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
 (async()=>{try{db=window.claude?await claude.use("db"):null}catch(e){db=null}})();
-const put=(id,o)=>{if(db)db.collection("sess").doc(id).set(o).catch(()=>{});else{const m=LS("cbt_s")||{};m[id]=o;LS("cbt_s",m)}};
-const del=id=>{if(db)db.collection("sess").doc(id).delete().catch(()=>{});else{const m=LS("cbt_s")||{};delete m[id];LS("cbt_s",m)}};
-function watch(cb){if(db)return db.collection("sess").onSnapshot(s=>cb(s.docs.map(d=>({id:d.id,...d.data()}))),()=>{});const f=()=>cb(Object.entries(LS("cbt_s")||{}).map(([id,o])=>({id,...o})));f();return setInterval(f,3000)}
+const put=(id,o)=>{if(useFB)return fbPut(id,o);if(db)db.collection("sess").doc(id).set(o).catch(()=>{});else{const m=LS("cbt_s")||{};m[id]=o;LS("cbt_s",m)}};
+const del=id=>{if(useFB)return fbDel(id);if(db)db.collection("sess").doc(id).delete().catch(()=>{});else{const m=LS("cbt_s")||{};delete m[id];LS("cbt_s",m)}};
+function watch(cb){if(useFB){const f=()=>fbList().then(cb).catch(()=>{});f();return setInterval(f,4000)}if(db)return db.collection("sess").onSnapshot(s=>cb(s.docs.map(d=>({id:d.id,...d.data()}))),()=>{});const f=()=>cb(Object.entries(LS("cbt_s")||{}).map(([id,o])=>({id,...o})));f();return setInterval(f,3000)}
 
 /* ---------- state ---------- */
 const ks=Object.keys(SB);
@@ -102,7 +106,7 @@ const allDone=()=>ks.every(k=>me.fin[k]);
 const avg=sc=>{const v=ks.filter(k=>sc&&sc[k]!=null).map(k=>sc[k]);return v.length?+(v.reduce((a,b)=>a+b,0)/v.length).toFixed(1):0};
 const score=k=>+(Q[k].filter((x,n)=>me.ans[k][n]===x.k).length*100/15).toFixed(1);
 function sync(){me.ts=Date.now();LS("cbt_me",me);put(me.id,{name:me.name,st:allDone()?"done":inExam?(locked?"lock":"ujian"):"pilih",cur:cur||"",vio:me.vio,log:me.log,ts:me.ts,prog:cnt(),sc:me.sc,fin:me.fin})}
-const fsReq=()=>{const e=document.documentElement;try{const p=e.requestFullscreen&&e.requestFullscreen();fsOK=!!p;if(p)p.catch(()=>{fsOK=false})}catch(x){fsOK=false}};
+let fsFail=false;const isFS=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);const fsReq=()=>{const e=document.documentElement,f=e.requestFullscreen||e.webkitRequestFullscreen;fsOK=!!f;fsFail=false;try{const p=f&&f.call(e);if(p&&p.catch)p.catch(()=>{fsFail=true})}catch(x){fsFail=true}};
 const startHB=()=>{clearInterval(hI);hI=setInterval(()=>{if(me&&!allDone())sync()},10000)};
 
 /* ---------- login & pilih mapel ---------- */
@@ -146,7 +150,9 @@ $("#lb").onclick=()=>{locked=false;$("#lock").style.display="none";document.body
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&inExam){document.body.classList.add("hid");vio("Pindah tab/aplikasi")}});
 addEventListener("blur",()=>{if(inExam&&!locked&&Date.now()>grace){document.body.classList.add("hid");vio("Jendela kehilangan fokus")}});
 addEventListener("focus",()=>{if(!locked)document.body.classList.remove("hid")});
-document.addEventListener("fullscreenchange",()=>{if(document.fullscreenElement){fsAct=true;return}if(inExam&&fsAct){fsAct=false;vio("Keluar layar penuh")}});
+const fsChg=()=>{if(isFS()){fsAct=true;return}if(inExam&&fsAct){fsAct=false;vio("Keluar layar penuh")}};
+document.addEventListener("fullscreenchange",fsChg);document.addEventListener("webkitfullscreenchange",fsChg);
+setInterval(()=>{if(inExam&&!locked&&fsOK&&!fsFail&&!isFS()&&Date.now()>grace){fsAct=false;vio("Keluar layar penuh")}},700);
 addEventListener("beforeprint",()=>vio("Mencoba mencetak"));
 addEventListener("popstate",()=>{if(inExam)history.pushState(0,"")});
 addEventListener("beforeunload",e=>{if(inExam){e.preventDefault();e.returnValue=""}});
@@ -157,14 +163,14 @@ document.addEventListener("keydown",e=>{if(!inExam)return;const k=e.key.toLowerC
  if(k==="printscreen"){e.preventDefault();shot();return}
  if(k==="f12"||(c&&e.shiftKey&&["i","j","c","s"].includes(k))||(e.metaKey&&e.shiftKey)){e.preventDefault();vio("Tombol terlarang (DevTools/Screenshot)");return}
  if(c&&["u","s","p","c","v","x","a","f","r"].includes(k)||k==="f5"||k==="meta"||k==="os"||(e.altKey&&k==="tab")){e.preventDefault();if(k==="meta"||k==="os"||k==="tab")vio("Tombol Windows/Alt+Tab")}});
-setInterval(()=>{if(inExam&&!locked&&fsAct&&document.fullscreenElement&&Date.now()>grace&&(outerWidth-innerWidth>200||outerHeight-innerHeight>300))vio("DevTools terdeteksi")},2000);
+setInterval(()=>{if(inExam&&!locked&&fsAct&&isFS()&&Date.now()>grace&&(outerWidth-innerWidth>200||outerHeight-innerHeight>300))vio("DevTools terdeteksi")},2000);
 
 /* ---------- admin ---------- */
 let ck=[],rows=[],un=null,aI;
 document.querySelectorAll(".ttl").forEach(t=>t.onclick=()=>{const n=Date.now();ck=ck.filter(x=>n-x<2500);ck.push(n);if(ck.length>=5){ck=[];$("#am").style.display="flex";$("#au").focus()}});
 $("#ac").onclick=()=>{$("#am").style.display="none"};
 $("#al").onclick=()=>{if($("#au").value==="110610"&&$("#ap").value==="110610"){$("#am").style.display="none";$("#au").value=$("#ap").value="";openAdmin()}else $("#ae").textContent="Username atau password salah."};
-function openAdmin(){show("admin");un=watch(r=>{rows=r;draw()});clearInterval(aI);aI=setInterval(draw,5000)}
+function openAdmin(){show("admin");$("#mode").textContent=useFB?"Mode: Firebase (online)":db?"Mode: Claude db":"Mode: LOKAL (hanya perangkat ini)";un=watch(r=>{rows=r;draw()});clearInterval(aI);aI=setInterval(draw,5000)}
 const closeAdmin=()=>{typeof un==="function"?un():clearInterval(un);clearInterval(aI)};
 $("#ax").onclick=()=>{closeAdmin();route()};
 $("#rd").onclick=()=>{if(confirm("Hapus data ujian di perangkat ini agar siswa baru bisa masuk?")){try{localStorage.removeItem("cbt_me")}catch(e){}me=null;clearInterval(hI);$("#nm").value="";closeAdmin();route()}};
