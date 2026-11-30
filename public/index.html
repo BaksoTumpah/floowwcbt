@@ -35,6 +35,12 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:7px 6px;b
 .chip{display:inline-block;padding:2px 9px;border-radius:8px;font-size:12px;border:1px solid var(--b);margin:2px 4px 2px 0;background:var(--c)}
 .fc{padding:6px 12px;border-radius:99px;font-size:13px}.fc.on{background:var(--p);color:#fff;border-color:var(--p)}
 select{padding:10px;border-radius:10px;border:1px solid var(--b);background:var(--bg);color:var(--t);font:inherit}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;margin-bottom:6px}.tabs .fc{padding:9px 18px;font-weight:600}
+#sl{max-height:320px;overflow:auto;border:1px solid var(--b);border-radius:10px;padding:0 10px}
+.qi{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--b)}.qi.bd{background:color-mix(in srgb,var(--bad) 10%,transparent)}
+.qn{min-width:30px;font-weight:700;color:var(--m)}.qb{flex:1;min-width:0;font-size:13px;overflow-wrap:anywhere}.qb small{display:block;color:var(--m)}
+.tp{display:inline-block;padding:1px 7px;border-radius:6px;font-size:11px;background:var(--p);color:#fff;margin-right:6px}
+.qi button{padding:4px 9px;font-size:12px}.pg{display:flex;gap:8px;align-items:center;justify-content:center;margin:10px 0}
 .sc summary{cursor:pointer}.lg{font-size:12px;color:var(--m);margin:6px 0;padding-left:16px}
 </style><script src="config.js"></script></head><body>
 
@@ -73,13 +79,17 @@ select{padding:10px;border-radius:10px;border:1px solid var(--b);background:var(
  <div class="card row sp"><div><h2 style="margin:0">Panel Admin · Flooww CBT Test</h2><div class="m">Pantau siswa &amp; nilai secara langsung · <b id="mode"></b></div></div>
   <div class="row"><button id="rd">Reset perangkat ini</button><button id="ax">Keluar</button></div></div>
  <div class="stats card" id="stats"></div>
+ <div class="tabs row"><button class="fc on" data-tab="sw">Siswa</button><button class="fc" data-tab="mp">Mapel &amp; Soal</button></div>
+<div id="tab-mp" style="display:none">
  <div class="card"><h2>Mapel, Waktu &amp; Bank Soal</h2>
   <div class="m">Ubah waktu (menit) dan nama langsung di kolom; tersimpan otomatis. Perubahan berlaku untuk siswa yang memulai mapel setelahnya.</div>
   <div id="sl"></div>
   <div class="row" style="margin-top:10px"><input id="nsn" placeholder="Nama mapel baru" style="max-width:220px;margin:0"><button id="nsa">+ Tambah Mapel</button></div>
   <div id="ed" style="display:none;margin-top:14px"><b id="edt"></b>
-   <textarea id="edx" rows="10" spellcheck="false"></textarea>
-   <div class="row"><input type="file" id="edf" accept=".txt,.csv,text/plain" style="width:auto;margin:0"><button id="eds" class="pri">Simpan Soal</button><button id="edc">Tutup</button></div>
+   <div class="row" style="margin:8px 0"><input id="eq" placeholder="Cari soal…" style="flex:1;min-width:150px;margin:0"><input type="file" id="edf" accept=".txt,.csv,text/plain" style="width:auto;margin:0"></div>
+   <div id="el"></div><div class="pg" id="ep"></div>
+   <details style="margin:8px 0"><summary class="m">Edit teks mentah / tempel banyak soal sekaligus</summary><textarea id="edx" rows="8" spellcheck="false"></textarea></details>
+   <div class="row"><button id="eds" class="pri">Simpan Soal</button><button id="edc">Tutup</button></div>
    <div class="m" id="edm" style="margin-top:6px"></div></div>
   <details style="margin-top:10px"><summary class="m">Format file soal (satu soal per baris)</summary><pre>g|B|Pertanyaan|Opsi A|Opsi B|Opsi C|Opsi D|Opsi E     pilihan ganda, kunci B
 k|ACD|Pertanyaan|Opsi A|Opsi B|Opsi C|Opsi D          pilihan ganda kompleks, kunci A, C, D
@@ -87,10 +97,13 @@ i|3;3 m/s2|Pertanyaan                                 isian singkat, kunci boleh
 s|B|Pernyataan                                        benar/salah satu pernyataan, kunci B atau S
 m|BSB|Pertanyaan|Pernyataan a|Pernyataan b|Pernyataan c   benar/salah beberapa pernyataan
 Gunakan ^ untuk baris baru dalam soal. Baris berawalan # diabaikan. Jangan memakai tanda | di dalam teks.</pre></details></div>
+</div>
+<div id="tab-sw">
  <div class="card"><div class="row sp"><h2 style="margin:0">Daftar Siswa</h2><button id="ca" class="bad">Hapus semua</button></div>
   <div class="row" style="margin:10px 0"><input id="q" placeholder="Cari nama…" style="flex:1;min-width:150px;margin:0"><select id="so"><option value="t">Terbaru aktif</option><option value="n">Nama A–Z</option><option value="s">Nilai tertinggi</option><option value="v">Pelanggaran terbanyak</option></select></div>
   <div class="row" id="fl" style="margin-bottom:12px"></div>
-  <div id="sg" class="sg"></div></div>
+  <div id="sg" class="sg"></div><div class="pg" id="sm" style="display:none"><button id="smb">Tampilkan lebih banyak</button></div></div>
+</div>
 </div>
 
 <div id="lock" class="ov"><div class="card"><h2 style="color:var(--bad)">🔒 Layar Diblokir</h2><p id="lm"></p>
@@ -612,18 +625,31 @@ function renderSl(){$("#sl").innerHTML=Object.keys(CFG.subs).map(k=>{const s=CFG
 $("#sl").addEventListener("change",e=>{const t=e.target,k=t.dataset.nm||t.dataset.d;if(!k||!CFG.subs[k])return;
  if(t.dataset.nm)CFG.subs[k].n=t.value.trim()||CFG.subs[k].n;else CFG.subs[k].d=Math.max(1,Math.min(600,+t.value||120));cfgSave();renderSl();draw()});
 $("#sl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
- if(b.dataset.e){edK=b.dataset.e;$("#edt").textContent="Soal: "+SN(edK);$("#edx").value=CFG.subs[edK].t;$("#edm").textContent=parse(CFG.subs[edK].t).length+" soal saat ini. Tempel/ubah teks atau muat dari file, lalu Simpan.";$("#ed").style.display="block"}
+ if(b.dataset.e){edK=b.dataset.e;$("#edt").textContent="Soal: "+SN(edK);$("#edx").value=CFG.subs[edK].t;$("#eq").value="";EP=0;renderQ();$("#edm").textContent=parse(CFG.subs[edK].t).length+" soal saat ini. Hapus per soal, tempel teks, atau muat file, lalu Simpan.";$("#ed").style.display="block";$("#ed").scrollIntoView({behavior:"smooth",block:"nearest"})}
  else if(b.dataset.x&&confirm("Hapus mapel "+SN(b.dataset.x)+" beserta soalnya?")){delete CFG.subs[b.dataset.x];cfgSave();renderSl();$("#ed").style.display="none"}});
 $("#nsa").onclick=()=>{const n=$("#nsn").value.trim();if(!n)return;CFG.subs["m"+Date.now().toString(36)]={n,d:120,t:""};$("#nsn").value="";cfgSave();renderSl()};
-$("#edf").onchange=async e=>{const f=e.target.files[0];if(f){$("#edx").value=await f.text();$("#edm").textContent="File dimuat ("+parse($("#edx").value).length+" soal valid). Klik Simpan Soal."}};
+$("#edf").onchange=async e=>{const f=e.target.files[0];if(f){$("#edx").value=await f.text();EP=0;renderQ();$("#edm").textContent="File dimuat ("+parse($("#edx").value).length+" soal valid). Klik Simpan Soal."}};
 $("#eds").onclick=()=>{const raw=$("#edx").value,ln=raw.split("\n").filter(l=>l.trim()&&l.trim()[0]!=="#").length,n=parse(raw).length;
  if(!n){$("#edm").textContent="Tidak ada soal valid. Periksa format.";return}
- CFG.subs[edK].t=raw;cfgSave();renderSl();$("#edm").textContent=n+" soal valid disimpan."+(ln>n?" "+(ln-n)+" baris dilewati karena format salah.":"")};
+ CFG.subs[edK].t=raw;cfgSave();renderSl();renderQ();$("#edm").textContent=n+" soal valid disimpan."+(ln>n?" "+(ln-n)+" baris dilewati karena format salah.":"")};
 $("#edc").onclick=()=>{$("#ed").style.display="none"};
+
+/* daftar soal berhalaman */
+let EP=0;const PS=10,TN={g:"PG",k:"PG Kompleks",i:"Isian",s:"B/S",m:"B/S Multi"};
+function qItems(raw){const o=[];raw.split("\n").forEach((l,i)=>{const t=l.trim();if(!t||t[0]==="#")return;const ty=(t.split("|")[0]||"").trim().toLowerCase(),r=parse(t)[0];o.push({i,ty,ok:!!r,q:r?r.q:t,raw:t})});return o}
+function renderQ(){const raw=$("#edx").value,f=$("#eq").value.toLowerCase(),all=qItems(raw).map((x,n)=>({...x,n:n+1})),L=all.filter(x=>!f||x.raw.toLowerCase().includes(f)),pc=Math.max(1,Math.ceil(L.length/PS));
+ if(EP>=pc)EP=pc-1;if(EP<0)EP=0;const bad=all.filter(x=>!x.ok).length;
+ $("#el").innerHTML=L.slice(EP*PS,EP*PS+PS).map(x=>`<div class="qi ${x.ok?"":"bd"}"><span class="qn">${x.n}</span><div class="qb"><span class="tp">${x.ok?(TN[x.ty]||x.ty):"Format salah"}</span>${esc(x.q.length>140?x.q.slice(0,140)+"…":x.q)}</div><button class="bad" data-qd="${x.i}">Hapus</button></div>`).join("")||`<div class="m" style="padding:8px 0">${all.length?"Tidak ada soal yang cocok.":"Belum ada soal."}</div>`;
+ $("#ep").innerHTML=pc>1?`<button data-pg="-1" ${EP<=0?"disabled":""}>‹</button><span class="m">Hal ${EP+1} / ${pc} · ${L.length} soal</span><button data-pg="1" ${EP>=pc-1?"disabled":""}>›</button>`:`<span class="m">${L.length} soal</span>`;
+ if(bad)$("#ep").innerHTML+=`<span class="m" style="color:var(--bad)">${bad} baris format salah</span>`}
+$("#ep").onclick=e=>{const b=e.target.closest("[data-pg]");if(b){EP+=+b.dataset.pg;renderQ()}};
+$("#el").onclick=e=>{const b=e.target.closest("[data-qd]");if(!b||!confirm("Hapus soal ini dari daftar? (Klik Simpan Soal untuk menyimpan)"))return;const ls=$("#edx").value.split("\n");ls.splice(+b.dataset.qd,1);$("#edx").value=ls.join("\n");renderQ();$("#edm").textContent="Perubahan belum disimpan. Klik Simpan Soal."};
+$("#eq").oninput=()=>{EP=0;renderQ()};$("#edx").oninput=()=>{renderQ();$("#edm").textContent="Perubahan belum disimpan. Klik Simpan Soal."};
+document.querySelector(".tabs").onclick=e=>{const b=e.target.closest("[data-tab]");if(!b)return;document.querySelectorAll(".tabs [data-tab]").forEach(x=>x.classList.toggle("on",x===b));$("#tab-sw").style.display=b.dataset.tab==="sw"?"block":"none";$("#tab-mp").style.display=b.dataset.tab==="mp"?"block":"none"};
 
 /* daftar siswa */
 const stl={pilih:["Memilih Mapel","#7048e8"],ujian:["Mengerjakan","#1971c2"],lock:["Diblokir","#e8590c"],done:["Selesai","#2f9e44"],off:["Offline","#868e96"]};
-const OPEN=new Set();let FLT="all";
+const OPEN=new Set();let FLT="all",LIM=24;
 const ago=t=>{const s=Math.max(0,Math.round((Date.now()-(t||0))/1000));return s<60?s+" dtk lalu":s<3600?Math.floor(s/60)+" mnt lalu":Math.floor(s/3600)+" jam lalu"};
 const sco=v=>v>=75?"#2f9e44":v>=60?"#d9a006":"#e03131";
 const vsum=r=>typeof r.vio==="object"&&r.vio?Object.values(r.vio).reduce((a,b)=>a+b,0):0;
@@ -635,7 +661,8 @@ function draw(){if($("#admin").style.display!=="block")return;const f=$("#q").va
  $("#fl").innerHTML=[["all","Semua"],["ujian","Mengerjakan"],["lock","Diblokir"],["pilih","Memilih mapel"],["done","Selesai"],["off","Offline"]].map(([k,n])=>`<button class="fc ${FLT===k?"on":""}" data-f="${k}">${n} (${k==="all"?rows.length:rows.filter(r=>r._s===k).length})</button>`).join("");
  const so=$("#so").value;let L=rows.filter(r=>(FLT==="all"||r._s===FLT)&&(r.name||"").toLowerCase().includes(f));
  L.sort(so==="n"?(a,b)=>(a.name||"").localeCompare(b.name||""):so==="s"?(a,b)=>avg(b.sc)-avg(a.sc):so==="v"?(a,b)=>vsum(b)-vsum(a):(a,b)=>(b.ts||0)-(a.ts||0));
- $("#sg").innerHTML=L.map(r=>{const t=stl[r._s]||stl.off,sc=r.sc||{},fn=r.fin||{},v=vsum(r),p=r.tot?Math.round((r.prog||0)*100/r.tot):0,vi=r.vio&&typeof r.vio==="object"?r.vio:{};
+ $("#sm").style.display=L.length>LIM?"flex":"none";$("#smb").textContent="Tampilkan lebih banyak ("+(L.length-LIM)+" lagi)";
+ $("#sg").innerHTML=L.slice(0,LIM).map(r=>{const t=stl[r._s]||stl.off,sc=r.sc||{},fn=r.fin||{},v=vsum(r),p=r.tot?Math.round((r.prog||0)*100/r.tot):0,vi=r.vio&&typeof r.vio==="object"?r.vio:{};
  const chips=ks.map(k=>sc[k]!=null?`<span class="chip" style="background:${sco(sc[k])};color:#fff;border-color:transparent">${esc(SN(k))}: <b>${sc[k]}</b>${fn[k]==="auto"?" ⚠":""}</span>`:`<span class="chip m">${esc(SN(k))}: ${r.cur===k?"dikerjakan":"belum"}</span>`).join("");
  const lg=(r.log||[]).length?`<ul class="lg">${r.log.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:`<div class="m">Tidak ada pelanggaran.</div>`;
  return`<div class="sc ${v?"warn":""}"><div class="row sp"><b style="font-size:16px">${esc(r.name)}</b><span class="st" style="background:${t[1]}">${t[0]}</span></div>
@@ -647,6 +674,7 @@ function draw(){if($("#admin").style.display!=="block")return;const f=$("#q").va
  <div class="m" style="margin-top:6px">${ks.map(k=>esc(SN(k))+": "+(vi[k]||0)+"/3").join(" · ")}</div>${lg}<button data-d="${esc(r.id)}">Reset siswa</button></details></div>`}).join("")||`<div class="m">Tidak ada siswa untuk filter ini.</div>`}
 $("#sg").addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dataset.id)d.open?OPEN.add(d.dataset.id):OPEN.delete(d.dataset.id)},true);
 $("#sg").onclick=e=>{const b=e.target.closest("[data-d]");if(b&&confirm("Hapus data siswa ini?"))del(b.dataset.d)};
-$("#fl").onclick=e=>{const b=e.target.closest("[data-f]");if(b){FLT=b.dataset.f;draw()}};
+$("#fl").onclick=e=>{const b=e.target.closest("[data-f]");if(b){FLT=b.dataset.f;LIM=24;draw()}};
+$("#smb").onclick=()=>{LIM+=24;draw()};
 $("#so").onchange=draw;
 </script></body></html>
