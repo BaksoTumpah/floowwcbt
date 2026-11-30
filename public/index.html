@@ -28,6 +28,14 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:7px 6px;b
 .tw{overflow-x:auto}.st{padding:2px 8px;border-radius:99px;font-size:12px;color:#fff}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}.stats b{font-size:22px;display:block}
 .sl{padding:8px 0;border-bottom:1px solid var(--b)}.sl input{margin:0}
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.sc{border:1px solid var(--b);border-radius:12px;padding:12px;background:var(--bg);display:flex;flex-direction:column;gap:8px}
+.sc.warn{border-color:var(--bad)}
+.bar{height:7px;border-radius:9px;background:var(--b);overflow:hidden}.bar i{display:block;height:100%;background:var(--p)}
+.chip{display:inline-block;padding:2px 9px;border-radius:8px;font-size:12px;border:1px solid var(--b);margin:2px 4px 2px 0;background:var(--c)}
+.fc{padding:6px 12px;border-radius:99px;font-size:13px}.fc.on{background:var(--p);color:#fff;border-color:var(--p)}
+select{padding:10px;border-radius:10px;border:1px solid var(--b);background:var(--bg);color:var(--t);font:inherit}
+.sc summary{cursor:pointer}.lg{font-size:12px;color:var(--m);margin:6px 0;padding-left:16px}
 </style><script src="config.js"></script></head><body>
 
 <div id="login" class="scr">
@@ -79,8 +87,10 @@ i|3;3 m/s2|Pertanyaan                                 isian singkat, kunci boleh
 s|B|Pernyataan                                        benar/salah satu pernyataan, kunci B atau S
 m|BSB|Pertanyaan|Pernyataan a|Pernyataan b|Pernyataan c   benar/salah beberapa pernyataan
 Gunakan ^ untuk baris baru dalam soal. Baris berawalan # diabaikan. Jangan memakai tanda | di dalam teks.</pre></details></div>
- <div class="card"><div class="row sp"><h2 style="margin:0">Daftar Siswa</h2><div class="row"><input id="q" placeholder="Cari nama…" style="width:180px;margin:0"><button id="ca" class="bad">Hapus semua</button></div></div>
-  <div class="tw"><table><thead id="th"></thead><tbody id="tb"></tbody></table></div></div>
+ <div class="card"><div class="row sp"><h2 style="margin:0">Daftar Siswa</h2><button id="ca" class="bad">Hapus semua</button></div>
+  <div class="row" style="margin:10px 0"><input id="q" placeholder="Cari nama…" style="flex:1;min-width:150px;margin:0"><select id="so"><option value="t">Terbaru aktif</option><option value="n">Nama A–Z</option><option value="s">Nilai tertinggi</option><option value="v">Pelanggaran terbanyak</option></select></div>
+  <div class="row" id="fl" style="margin-bottom:12px"></div>
+  <div id="sg" class="sg"></div></div>
 </div>
 
 <div id="lock" class="ov"><div class="card"><h2 style="color:var(--bad)">🔒 Layar Diblokir</h2><p id="lm"></p>
@@ -413,13 +423,30 @@ $("#edc").onclick=()=>{$("#ed").style.display="none"};
 
 /* daftar siswa */
 const stl={pilih:["Memilih Mapel","#7048e8"],ujian:["Mengerjakan","#1971c2"],lock:["Diblokir","#e8590c"],done:["Selesai","#2f9e44"],off:["Offline","#868e96"]};
+const OPEN=new Set();let FLT="all";
+const ago=t=>{const s=Math.max(0,Math.round((Date.now()-(t||0))/1000));return s<60?s+" dtk lalu":s<3600?Math.floor(s/60)+" mnt lalu":Math.floor(s/3600)+" jam lalu"};
+const sco=v=>v>=75?"#2f9e44":v>=60?"#d9a006":"#e03131";
+const vsum=r=>typeof r.vio==="object"&&r.vio?Object.values(r.vio).reduce((a,b)=>a+b,0):0;
 function draw(){if($("#admin").style.display!=="block")return;const f=$("#q").value.toLowerCase(),ks=Object.keys(CFG.subs);
  rows.forEach(r=>r._s=(r.st!=="done"&&Date.now()-r.ts>45000)?"off":r.st);
  const all=[];rows.forEach(r=>ks.forEach(k=>r.sc&&r.sc[k]!=null&&all.push(r.sc[k])));
  const av=all.length?(all.reduce((a,b)=>a+b,0)/all.length).toFixed(1):"-";
  $("#stats").innerHTML=[["Total siswa",rows.length],["Mengerjakan",rows.filter(r=>r._s==="ujian").length],["Diblokir",rows.filter(r=>r._s==="lock").length],["Semua mapel selesai",rows.filter(r=>r._s==="done").length],["Rata-rata nilai",av]].map(x=>`<div><b>${x[1]}</b><span class="m">${x[0]}</span></div>`).join("");
- $("#th").innerHTML="<tr><th>Nama</th><th>Status</th><th>Mapel</th><th>Progres</th><th>Langgar</th>"+ks.map(k=>`<th>${esc(SN(k))}</th>`).join("")+"<th>Rata²</th><th></th></tr>";
- $("#tb").innerHTML=rows.filter(r=>(r.name||"").toLowerCase().includes(f)).sort((a,b)=>(b.ts||0)-(a.ts||0)).map(r=>{const t=stl[r._s]||stl.off,sc=r.sc||{},fn=r.fin||{},v=typeof r.vio==="object"&&r.vio?Object.values(r.vio).reduce((a,b)=>a+b,0):0;
- return`<tr><td title="${esc((r.log||[]).join("; "))}">${esc(r.name)}</td><td><span class="st" style="background:${t[1]}">${t[0]}</span></td><td>${r.cur?esc(SN(r.cur)):"-"}</td><td>${r.prog||0}/${r.tot||0}</td><td>${v}</td>`+ks.map(k=>`<td>${sc[k]!=null?sc[k]+(fn[k]==="auto"?" ⚠":""):"-"}</td>`).join("")+`<td><b>${avg(sc)||"-"}</b></td><td><button data-d="${esc(r.id)}">Reset</button></td></tr>`}).join("")||`<tr><td colspan="${ks.length+7}" class="m">Belum ada siswa.</td></tr>`}
-$("#tb").onclick=e=>{const b=e.target.closest("[data-d]");if(b&&confirm("Hapus data siswa ini?"))del(b.dataset.d)};
+ $("#fl").innerHTML=[["all","Semua"],["ujian","Mengerjakan"],["lock","Diblokir"],["pilih","Memilih mapel"],["done","Selesai"],["off","Offline"]].map(([k,n])=>`<button class="fc ${FLT===k?"on":""}" data-f="${k}">${n} (${k==="all"?rows.length:rows.filter(r=>r._s===k).length})</button>`).join("");
+ const so=$("#so").value;let L=rows.filter(r=>(FLT==="all"||r._s===FLT)&&(r.name||"").toLowerCase().includes(f));
+ L.sort(so==="n"?(a,b)=>(a.name||"").localeCompare(b.name||""):so==="s"?(a,b)=>avg(b.sc)-avg(a.sc):so==="v"?(a,b)=>vsum(b)-vsum(a):(a,b)=>(b.ts||0)-(a.ts||0));
+ $("#sg").innerHTML=L.map(r=>{const t=stl[r._s]||stl.off,sc=r.sc||{},fn=r.fin||{},v=vsum(r),p=r.tot?Math.round((r.prog||0)*100/r.tot):0,vi=r.vio&&typeof r.vio==="object"?r.vio:{};
+ const chips=ks.map(k=>sc[k]!=null?`<span class="chip" style="background:${sco(sc[k])};color:#fff;border-color:transparent">${esc(SN(k))}: <b>${sc[k]}</b>${fn[k]==="auto"?" ⚠":""}</span>`:`<span class="chip m">${esc(SN(k))}: ${r.cur===k?"dikerjakan":"belum"}</span>`).join("");
+ const lg=(r.log||[]).length?`<ul class="lg">${r.log.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:`<div class="m">Tidak ada pelanggaran.</div>`;
+ return`<div class="sc ${v?"warn":""}"><div class="row sp"><b style="font-size:16px">${esc(r.name)}</b><span class="st" style="background:${t[1]}">${t[0]}</span></div>
+ <div class="m">${r.cur?"Sedang: <b>"+esc(SN(r.cur))+"</b> · ":""}aktif ${ago(r.ts)}</div>
+ <div><div class="bar"><i style="width:${p}%"></i></div><div class="m" style="margin-top:3px">${r.prog||0} dari ${r.tot||0} soal terjawab (${p}%)</div></div>
+ <div>${chips}</div>
+ <div class="row sp"><span>Rata-rata <b style="font-size:18px">${avg(sc)||"-"}</b></span><span style="color:${v?"var(--bad)":"var(--m)"}">${v?"⚠ "+v+" pelanggaran":"Bersih"}</span></div>
+ <details data-id="${esc(r.id)}" ${OPEN.has(r.id)?"open":""}><summary class="m">Detail &amp; log pelanggaran</summary>
+ <div class="m" style="margin-top:6px">${ks.map(k=>esc(SN(k))+": "+(vi[k]||0)+"/3").join(" · ")}</div>${lg}<button data-d="${esc(r.id)}">Reset siswa</button></details></div>`}).join("")||`<div class="m">Tidak ada siswa untuk filter ini.</div>`}
+$("#sg").addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dataset.id)d.open?OPEN.add(d.dataset.id):OPEN.delete(d.dataset.id)},true);
+$("#sg").onclick=e=>{const b=e.target.closest("[data-d]");if(b&&confirm("Hapus data siswa ini?"))del(b.dataset.d)};
+$("#fl").onclick=e=>{const b=e.target.closest("[data-f]");if(b){FLT=b.dataset.f;draw()}};
+$("#so").onchange=draw;
 </script></body></html>
