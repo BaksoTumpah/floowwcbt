@@ -5,18 +5,19 @@
 :root[data-theme="dark"]{--bg:#0e1424;--c:#18203a;--t:#e8ecf8;--m:#94a0c0;--p:#748ffc;--b:#2a3558}
 *{box-sizing:border-box}html,body{margin:0;height:auto}
 body{background:var(--bg);color:var(--t);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-input{-webkit-user-select:text;user-select:text}
+input,textarea{-webkit-user-select:text;user-select:text}
 @media print{body{display:none!important}}
 .scr{display:none;max-width:860px;margin:0 auto;padding:16px}
 .card{background:var(--c);border:1px solid var(--b);border-radius:14px;padding:18px;margin-bottom:14px}
 h1{margin:0 0 4px;font-size:26px;cursor:pointer}h2{margin:0 0 10px;font-size:18px}
 .m{color:var(--m);font-size:13px}
-input{width:100%;padding:12px;border:1px solid var(--b);border-radius:10px;background:var(--bg);color:var(--t);font-size:16px;margin:6px 0}
+input,textarea{width:100%;padding:12px;border:1px solid var(--b);border-radius:10px;background:var(--bg);color:var(--t);font:inherit;font-size:16px;margin:6px 0}
+textarea{font-family:ui-monospace,Menlo,monospace;font-size:12px}
+pre{white-space:pre-wrap;font-size:12px;background:var(--bg);padding:10px;border-radius:8px}
 button{font:inherit;cursor:pointer;border:1px solid var(--b);background:var(--c);color:var(--t);border-radius:10px;padding:10px 14px}
 .pri{background:var(--p);color:#fff;border-color:var(--p);font-weight:600}
 .bad{background:var(--bad);color:#fff;border-color:var(--bad)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.sp{justify-content:space-between}
-.tab.on{background:var(--p);color:#fff;border-color:var(--p)}
 .opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px}.opt.on{border-color:var(--p);background:color-mix(in srgb,var(--p) 18%,var(--c))}
 .g{width:40px;padding:8px 0;text-align:center}.g.d{background:var(--ok);color:#fff;border-color:var(--ok)}.g.on{outline:2px solid var(--p)}
 .hid #exam{visibility:hidden}
@@ -26,6 +27,7 @@ button{font:inherit;cursor:pointer;border:1px solid var(--b);background:var(--c)
 table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:7px 6px;border-bottom:1px solid var(--b);text-align:left}
 .tw{overflow-x:auto}.st{padding:2px 8px;border-radius:99px;font-size:12px;color:#fff}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}.stats b{font-size:22px;display:block}
+.sl{padding:8px 0;border-bottom:1px solid var(--b)}.sl input{margin:0}
 </style><script src="config.js"></script></head><body>
 
 <div id="login" class="scr">
@@ -34,24 +36,24 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:7px 6px;b
   <label class="m">Nama lengkap</label><input id="nm" maxlength="40" placeholder="Ketik nama kamu" autocomplete="off">
   <button class="pri" id="go" style="width:100%;margin-top:8px">Mulai Ujian</button></div>
  <div class="card"><h2>Tata Tertib</h2><div class="m">
-  • Setelah masuk, pilih mapel (Matematika, Kimia, Biologi, B. Indonesia). Tiap mapel 15 soal, waktu 30 menit, dan dikerjakan sebagai ujian terpisah.<br>
+  • Setelah masuk, pilih mapel. Tiap mapel adalah ujian terpisah dengan waktu sendiri (diatur admin, bawaan 120 menit).<br>
   • Ujian berjalan layar penuh. Dilarang pindah tab/aplikasi, keluar layar penuh, screenshot, salin/tempel, klik kanan, cetak, atau membuka DevTools.<br>
   • Pelanggaran 1 dan 2 memblokir layar, klik “Lanjutkan Ujian” untuk kembali. Hitungan pelanggaran per mapel.<br>
   • <b>Pelanggaran ke-3: ujian mapel tersebut langsung diselesaikan otomatis.</b></div></div>
 </div>
 
-<div id="exam" class="scr">
- <div class="card row sp"><div><b>Flooww CBT Test</b><div class="m" id="who"></div></div>
-  <div class="row"><span class="m" id="vc"></span><b id="tm">--:--</b></div></div>
- <div class="card"><div class="m" id="qn"></div><h2 id="qt" style="margin-top:8px"></h2><div id="opts"></div></div>
- <div class="card"><div class="row" id="grid"></div></div>
- <div class="row sp"><button id="pv">← Sebelumnya</button><button id="nx" class="pri">Berikutnya →</button></div>
- <div class="row" style="margin-top:14px"><button id="sub" class="bad" style="width:100%">Selesaikan Mapel Ini</button></div>
-</div>
-
 <div id="pick" class="scr">
  <div class="card row sp"><div><h1 class="ttl">Flooww CBT Test</h1><div class="m" id="pw"></div></div><button class="lo">Keluar</button></div>
  <div id="pc"></div>
+</div>
+
+<div id="exam" class="scr">
+ <div class="card row sp"><div><b>Flooww CBT Test</b><div class="m" id="who"></div></div>
+  <div class="row"><span class="m" id="vc"></span><b id="tm">--:--</b></div></div>
+ <div class="card"><div class="m" id="qn"></div><h2 id="qt" style="margin-top:8px;font-weight:600;line-height:1.5"></h2><div id="opts"></div></div>
+ <div class="card"><div class="row" id="grid"></div></div>
+ <div class="row sp"><button id="pv">← Sebelumnya</button><button id="nx" class="pri">Berikutnya →</button></div>
+ <div class="row" style="margin-top:14px"><button id="sub" class="bad" style="width:100%">Selesaikan Mapel Ini</button></div>
 </div>
 
 <div id="done" class="scr">
@@ -63,12 +65,25 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:7px 6px;b
  <div class="card row sp"><div><h2 style="margin:0">Panel Admin · Flooww CBT Test</h2><div class="m">Pantau siswa &amp; nilai secara langsung · <b id="mode"></b></div></div>
   <div class="row"><button id="rd">Reset perangkat ini</button><button id="ax">Keluar</button></div></div>
  <div class="stats card" id="stats"></div>
+ <div class="card"><h2>Mapel, Waktu &amp; Bank Soal</h2>
+  <div class="m">Ubah waktu (menit) dan nama langsung di kolom; tersimpan otomatis. Perubahan berlaku untuk siswa yang memulai mapel setelahnya.</div>
+  <div id="sl"></div>
+  <div class="row" style="margin-top:10px"><input id="nsn" placeholder="Nama mapel baru" style="max-width:220px;margin:0"><button id="nsa">+ Tambah Mapel</button></div>
+  <div id="ed" style="display:none;margin-top:14px"><b id="edt"></b>
+   <textarea id="edx" rows="10" spellcheck="false"></textarea>
+   <div class="row"><input type="file" id="edf" accept=".txt,.csv,text/plain" style="width:auto;margin:0"><button id="eds" class="pri">Simpan Soal</button><button id="edc">Tutup</button></div>
+   <div class="m" id="edm" style="margin-top:6px"></div></div>
+  <details style="margin-top:10px"><summary class="m">Format file soal (satu soal per baris)</summary><pre>g|B|Pertanyaan|Opsi A|Opsi B|Opsi C|Opsi D|Opsi E     pilihan ganda, kunci B
+k|ACD|Pertanyaan|Opsi A|Opsi B|Opsi C|Opsi D          pilihan ganda kompleks, kunci A, C, D
+i|3;3 m/s2|Pertanyaan                                 isian singkat, kunci boleh lebih dari satu (pisah ;)
+s|B|Pernyataan                                        benar/salah satu pernyataan, kunci B atau S
+m|BSB|Pertanyaan|Pernyataan a|Pernyataan b|Pernyataan c   benar/salah beberapa pernyataan
+Gunakan ^ untuk baris baru dalam soal. Baris berawalan # diabaikan. Jangan memakai tanda | di dalam teks.</pre></details></div>
  <div class="card"><div class="row sp"><h2 style="margin:0">Daftar Siswa</h2><div class="row"><input id="q" placeholder="Cari nama…" style="width:180px;margin:0"><button id="ca" class="bad">Hapus semua</button></div></div>
-  <div class="tw"><table><thead><tr><th>Nama</th><th>Status</th><th>Mapel</th><th>Progres</th><th>Langgar</th><th>Mat</th><th>Kim</th><th>Bio</th><th>Ind</th><th>Rata²</th><th></th></tr></thead><tbody id="tb"></tbody></table></div></div>
+  <div class="tw"><table><thead id="th"></thead><tbody id="tb"></tbody></table></div></div>
 </div>
 
 <div id="lock" class="ov"><div class="card"><h2 style="color:var(--bad)">🔒 Layar Diblokir</h2><p id="lm"></p>
- 
  <button class="pri" id="lb" style="width:100%">Lanjutkan Ujian</button></div></div>
 
 <div id="am" class="ov"><div class="card"><h2>Login Admin</h2><input id="au" placeholder="Username" autocomplete="off"><input id="ap" type="password" placeholder="Password"><div class="m" id="ae" style="color:var(--bad);min-height:20px"></div>
@@ -77,15 +92,179 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:7px 6px;b
 
 <script>
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const SB={mat:"Matematika",kim:"Kimia",bio:"Biologi",ind:"Bahasa Indonesia"},DUR=30*60;
-const RAW={
-mat:["Jika 2x + 5 = 17, maka x = …|5|6|7|8|1","Luas lingkaran berjari-jari 7 cm (π = 22/7) adalah …|144 cm²|154 cm²|164 cm²|44 cm²|1","Hasil dari 3⁴ adalah …|27|64|81|12|2","√144 = …|11|12|13|14|1","Turunan dari f(x) = x³ adalah …|x²|3x²|3x|x³/3|1","Jumlah sudut dalam segitiga adalah …|90°|180°|270°|360°|1","Nilai log 1000 (basis 10) adalah …|2|3|10|100|1","Rata-rata dari 4, 6, 8, 10, 12 adalah …|6|7|8|9|2","Suku ke-10 barisan 2, 5, 8, … adalah …|27|29|31|32|1","Nilai sin 30° adalah …|1/2|√3/2|1|√2/2|0","Peluang muncul angka genap pada satu dadu adalah …|1/6|1/3|1/2|2/3|2","Akar-akar x² − 5x + 6 = 0 adalah …|1 dan 6|2 dan 3|−2 dan −3|−1 dan 6|1","Volume kubus dengan rusuk 5 cm adalah …|25 cm³|100 cm³|125 cm³|150 cm³|2","25% dari 80 adalah …|15|20|25|40|1","Gradien garis y = 3x − 2 adalah …|−2|2|3|1/3|2"],
-kim:["Lambang unsur natrium adalah …|N|Na|Ni|K|1","Rumus kimia air adalah …|HO₂|H₂O|H₂O₂|OH|1","Nomor atom karbon adalah …|4|6|8|12|1","pH larutan netral pada 25 °C adalah …|0|5|7|14|2","Ikatan pada senyawa NaCl adalah …|Kovalen|Ionik|Logam|Hidrogen|1","Gas penyusun udara terbanyak adalah …|Oksigen|Nitrogen|Argon|Karbon dioksida|1","Mr CO₂ (Ar C = 12, O = 16) adalah …|28|32|44|56|2","Unsur gas mulia terdapat pada golongan …|IA|IIA|VIIA|VIIIA|3","Partikel penyusun atom yang bermuatan negatif adalah …|Proton|Neutron|Elektron|Positron|2","Berikut yang termasuk asam kuat adalah …|CH₃COOH|HCl|NH₃|NaOH|1","Reaksi asam dengan basa menghasilkan …|Garam dan air|Gas dan api|Logam dan air|Asam baru|0","Satuan molaritas adalah …|gram|mol/L|liter|kelvin|1","Alkana paling sederhana adalah …|Etana|Metana|Propana|Butana|1","Larutan NaOH bersifat …|Asam|Basa|Netral|Garam|1","Oksidasi adalah reaksi …|Pengikatan elektron|Pelepasan elektron|Pengikatan proton|Pelepasan neutron|1"],
-bio:["Organel penghasil energi (ATP) pada sel adalah …|Ribosom|Mitokondria|Lisosom|Nukleus|1","Fotosintesis berlangsung di …|Mitokondria|Kloroplas|Vakuola|Badan Golgi|1","Molekul pembawa informasi genetik adalah …|ATP|DNA|Lemak|Glukosa|1","Sel darah yang mengangkut oksigen adalah …|Leukosit|Eritrosit|Trombosit|Plasma|1","Pembelahan sel yang menghasilkan gamet adalah …|Mitosis|Meiosis|Amitosis|Fisi|1","Alat pernapasan ikan adalah …|Paru-paru|Insang|Trakea|Kulit|1","Jamur termasuk kingdom …|Plantae|Animalia|Fungi|Monera|2","Enzim pencernaan di mulut adalah …|Pepsin|Amilase|Lipase|Tripsin|1","Individu bergenotip Aa disebut …|Homozigot dominan|Heterozigot|Homozigot resesif|Haploid|1","Produsen dalam rantai makanan adalah …|Belalang|Ular|Tumbuhan hijau|Elang|2","Hormon pengatur kadar gula darah adalah …|Adrenalin|Insulin|Tiroksin|Estrogen|1","Vitamin yang berperan dalam pembekuan darah adalah …|A|C|K|D|2","Jumlah kromosom sel tubuh manusia adalah …|23|44|46|48|2","Bagian mata yang mengatur banyak sedikitnya cahaya masuk adalah …|Kornea|Iris|Lensa|Retina|1","Contoh simbiosis mutualisme adalah …|Benalu pada pohon|Lebah dan bunga|Harimau dan rusa|Kutu dan anjing|1"],
-ind:["Kalimat yang efektif adalah …|Para siswa-siswa sedang belajar.|Siswa sedang belajar di kelas.|Adalah siswa itu sedang belajar.|Siswa-siswa para sedang belajar.|1","Sinonim kata “pandai” adalah …|Bodoh|Cerdas|Malas|Lambat|1","Antonim kata “rajin” adalah …|Tekun|Giat|Malas|Ulet|2","Penulisan kata baku yang benar adalah …|Apotik|Apotek|Apoteck|Afotek|1","Kalimat bermajas hiperbola adalah …|Ia seperti bunga.|Tangisnya membanjiri seluruh kota.|Angin berbisik pelan.|Mentari tersenyum.|1","Pantun terdiri atas … baris dalam satu bait.|2|4|6|8|1","Imbuhan pada kata “memukul” adalah …|di-|me-|ter-|ke-|1","Gagasan utama sebuah paragraf disebut …|Kalimat penjelas|Ide pokok|Simpulan|Judul|1","Teks yang berisi urutan langkah melakukan sesuatu adalah teks …|Narasi|Deskripsi|Prosedur|Eksposisi|2","Penulisan hari yang baku adalah …|Jum’at|Jumat|Jumaat|Jumhat|1","Tanda baca di akhir kalimat tanya adalah …|Titik|Koma|Tanda tanya|Tanda seru|2","Kata ulang “buku-buku” bermakna …|Satu|Banyak|Sedikit|Saling|1","Berikut termasuk unsur intrinsik cerpen, yaitu …|Biografi pengarang|Tema|Penerbit|Tahun terbit|1","Konjungsi penghubung kalimat majemuk setara adalah …|Karena|Jika|Dan|Ketika|2","Kata “buku” termasuk kelas kata …|Verba|Nomina|Adjektiva|Adverbia|1"]};
-const Q={};for(const k in RAW)Q[k]=RAW[k].map(s=>{const a=s.split("|");return{q:a[0],o:a.slice(1,5),k:+a[5]}});
+const DEF_N={mat:"Matematika",fis:"Fisika",bin:"Bahasa Indonesia",pkn:"PPKn"};
+const DEF={
+mat:`k|AB|Perhatikan relasi-relasi dari himpunan A = {1, 2, 3} ke himpunan B = {p, q, r, s}. Pilih semua relasi yang merupakan fungsi dari A ke B!|Relasi I: 1 → p, 2 → q, 3 → r|Relasi II: 1 → p, 2 → p, 3 → q|Relasi III: 1 → p, 1 → q, 2 → r, 3 → s|Relasi IV: 1 → s, 2 → r (anggota 3 tidak memiliki pasangan)
+g|C|Daerah hasil (range) fungsi f(x) = x² − 4x + 3 dengan x ∈ R adalah …|y ≤ −1|y ≥ 1|y ≥ −1|y ≥ 3|y ≤ 3
+m|BSBB|Diketahui f(x) = 2x + 1 dan g(x) = x² − 3. Tentukan Benar atau Salah setiap pernyataan berikut!|(f + g)(2) = 6|(f − g)(1) = 4|(f · g)(3) = 42|(f/g)(√3) tidak terdefinisi
+g|B|Domain fungsi h(x) = √(2x − 4) − √(10 − x) adalah …|x ≥ 2|2 ≤ x ≤ 10|x ≤ 10|−2 ≤ x ≤ 10|x ≤ 2 atau x ≥ 10
+g|D|Diketahui f(x) = 3x − 2 dan g(x) = x² + 1. Rumus fungsi (g ∘ f)(x) adalah …|3x² + 1|9x² − 6x + 5|9x² − 12x + 1|9x² − 12x + 5|9x² + 5
+g|A|Diketahui g(x) = 2x − 3 dan (g ∘ f)(x) = 4x² − 6x + 5. Rumus fungsi f(x) adalah …|2x² − 3x + 4|2x² − 3x + 1|2x² − 6x + 4|4x² − 6x + 8|x²/2 − 3x + 4
+g|D|Diketahui f(x) = 2x + 1 dan (g ∘ f)(x) = 4x² + 4x + 3. Nilai g(5) adalah …|11|23|25|27|29
+k|AB|Diketahui f(x) = x + 2 dan g(x) = 2x − 1. Pilih semua pernyataan yang benar!|(g ∘ f)(x) = 2x + 3|(f ∘ g)(x) = 2x + 1|(g ∘ f)(x) = (f ∘ g)(x) untuk setiap x ∈ R|(f ∘ g)(3) = 6
+g|B|Diketahui f(x) = 2x − 1, g(x) = x + 3, dan h(x) = x² − 1. Rumus (h ∘ f ∘ g)(x) adalah …|4x² + 20x + 25|4x² + 20x + 24|4x² + 20x + 23|4x² + 10x + 24|2x² + 10x + 12
+g|C|Diketahui f(x) = 3x − 1, g(x) = x² + 2, dan h(x) = x − 2. Nilai (f ∘ g ∘ h)(4) adalah …|11|15|17|23|35
+g|A|Invers dari fungsi f(x) = (2x + 3)/(x − 4), x ≠ 4 adalah f⁻¹(x) = …|(4x + 3)/(x − 2), x ≠ 2|(4x − 3)/(x − 2), x ≠ 2|(4x + 3)/(x + 2), x ≠ −2|(x − 4)/(2x + 3), x ≠ −3/2|(2x − 3)/(x − 4), x ≠ 4
+k|ABC|Diketahui f(x) = 2x − 4 dan g(x) = x + 3. Pilih semua pernyataan yang benar!|f⁻¹(x) = (x + 4)/2|(f ∘ g)(x) = 2x + 2|(f ∘ g)⁻¹(x) = (g⁻¹ ∘ f⁻¹)(x)|(f ∘ g)⁻¹(x) = (f⁻¹ ∘ g⁻¹)(x)|(f ∘ g)⁻¹(4) = 2
+g|B|Fungsi f(x) = 0,8x menyatakan harga setelah diskon 20% dan g(x) = x − 15.000 menyatakan harga setelah dipotong voucher. Jika diskon diberikan lebih dulu kemudian voucher, harga yang harus dibayar untuk barang seharga Rp200.000 adalah …|Rp140.000|Rp145.000|Rp148.000|Rp160.000|Rp185.000
+m|BBSS|Sebuah pabrik memiliki mesin I yang mengolah x kg bahan mentah menjadi f(x) = 2x unit setengah jadi, kemudian mesin II mengubahnya menjadi g(x) = 3x − 10 unit produk jadi. Tentukan Benar atau Salah pernyataan berikut!|Banyak produk jadi dari x kg bahan dinyatakan dengan (g ∘ f)(x) = 6x − 10|Dari 20 kg bahan mentah dihasilkan 110 produk jadi|Untuk menghasilkan 140 produk jadi diperlukan 20 kg bahan mentah|(f ∘ g)(x) = (g ∘ f)(x)
+g|C|Biaya sewa sebuah alat berat dinyatakan f(x) = 15.000x + 25.000 (dalam rupiah) untuk pemakaian x jam. Dengan uang Rp145.000, alat tersebut dapat disewa selama …|6 jam|7 jam|8 jam|9 jam|10 jam
+g|B|Pada sebuah lingkaran, AB adalah diameter dan titik C terletak pada lingkaran. Jika besar ∠BAC = 35°, maka besar ∠ABC adalah …|45°|55°|65°|75°|90°
+m|BSBB|Pada lingkaran berpusat di O, titik A dan B terletak pada lingkaran dengan ∠AOB = 100°. Titik C dan E terletak pada busur besar AB, sedangkan titik D terletak pada busur kecil AB. Tentukan Benar atau Salah!|∠ACB = 50°|∠AEB = 100°|∠ADB = 130°|∠ACB = ∠AEB
+g|C|Sudut pusat AOB dan sudut keliling ACB menghadap busur AB yang sama. Jika ∠AOB + ∠ACB = 135°, maka besar ∠ACB adalah …|30°|40°|45°|60°|90°
+g|A|Pada suatu lingkaran, sudut pusat 60° menghadap busur sepanjang 22 cm. Panjang busur yang menghadap sudut pusat 150° adalah …|55 cm|60 cm|66 cm|77 cm|88 cm
+g|C|Sebuah juring lingkaran dengan sudut pusat 40° memiliki luas 44 cm². Luas juring dengan sudut pusat 100° pada lingkaran yang sama adalah …|88 cm²|99 cm²|110 cm²|121 cm²|132 cm²
+k|ABE|Sebuah lingkaran berpusat di O dengan jari-jari 21 cm dan ∠AOB = 60° (π = 22/7). Pilih semua pernyataan yang benar!|Panjang busur AB = 22 cm|Luas juring AOB = 231 cm²|Luas juring AOB = 462 cm²|Keliling juring AOB = 43 cm|Perbandingan luas juring AOB terhadap panjang busur AB adalah 10,5 cm
+g|D|Dua lingkaran berjari-jari 9 cm dan 4 cm. Jarak kedua pusatnya 13 cm. Panjang garis singgung persekutuan luar kedua lingkaran adalah …|5 cm|8 cm|10 cm|12 cm|13 cm
+g|C|Jarak dua pusat lingkaran 17 cm dan panjang garis singgung persekutuan dalamnya 15 cm. Jika perbandingan jari-jari kedua lingkaran 1 : 3, jari-jari lingkaran yang lebih besar adalah …|4 cm|5 cm|6 cm|8 cm|9 cm
+g|C|Dua roda katrol berjari-jari 12 cm dan 4 cm dihubungkan dengan sabuk yang melilit bagian luar kedua roda. Jarak kedua pusat roda 17 cm. Panjang bagian sabuk yang lurus (tidak melilit roda) seluruhnya adalah …|15 cm|25 cm|30 cm|34 cm|45 cm
+g|A|Segi empat ABCD adalah segi empat tali busur. Jika besar ∠DAB = 108°, maka besar ∠BCD adalah …|72°|54°|90°|108°|162°
+m|BBSB|Segi empat ABCD adalah segi empat tali busur dengan ∠A = (3x + 10)°, ∠B = (2x + 5)°, ∠C = (5x − 30)°. Tentukan Benar atau Salah!|x = 25|∠A = 85°|∠B = 65°|∠D = 125°
+g|C|Segi empat tali busur ABCD berbentuk trapesium sama kaki dengan AB // CD, AB = 21 cm, CD = 9 cm, dan AD = BC = 10 cm. Panjang diagonal AC adalah …|13 cm|15 cm|17 cm|19 cm|21 cm
+k|AB|Segi empat ABCD adalah segi empat tali busur dengan ∠A = 70° dan ∠B = 100°. Pilih semua pernyataan yang benar!|∠C = 110°|∠D = 80°|∠C = 100°|∠D = 110°
+m|BBSB|Tali busur AC dan BD berpotongan di titik P di dalam lingkaran. Besar busur AB = 80° dan busur CD = 40°. Tentukan Benar atau Salah!|∠APB = 60°|∠APD = 120°|∠APB = ½ (busur AB − busur CD) = 20°|∠CPD = 60°
+g|C|Dari titik P di luar lingkaran ditarik dua garis yang memotong lingkaran di A, B dan C, D (PAB dan PCD). Jika busur BD = 130° dan busur AC = 50°, maka besar ∠APC adalah …|20°|30°|40°|65°|80°`,
+fis:`g|A|Sebuah benda akan tetap diam atau bergerak lurus beraturan jika resultan gaya yang bekerja padanya sama dengan nol. Pernyataan ini merupakan bunyi …|Hukum I Newton|Hukum II Newton|Hukum III Newton|Hukum kekekalan momentum|Hukum gravitasi
+g|C|Sebuah troli bermassa 4 kg didorong dengan gaya resultan 20 N pada lantai licin. Percepatan troli adalah …|2 m/s²|4 m/s²|5 m/s²|16 m/s²|80 m/s²
+g|B|Gaya 30 N bekerja ke kanan dan gaya 12 N bekerja ke kiri pada sebuah benda. Resultan gaya pada benda adalah …|42 N ke kanan|18 N ke kanan|18 N ke kiri|30 N ke kiri|0 N
+g|C|Sebuah benda bermassa 2 kg mengalami percepatan 3 m/s². Besar resultan gaya yang bekerja adalah …|1,5 N|5 N|6 N|9 N|12 N
+g|A|Ketika bus direm mendadak, penumpang terdorong ke depan. Peristiwa ini merupakan contoh …|Hukum I Newton (kelembaman)|Hukum II Newton|Hukum III Newton|Hukum Archimedes|Hukum Pascal
+g|B|Pasangan gaya aksi-reaksi menurut Hukum III Newton memiliki sifat …|Bekerja pada benda yang sama dan searah|Sama besar, berlawanan arah, bekerja pada dua benda berbeda|Selalu saling meniadakan pada satu benda|Besarnya selalu berbeda|Hanya muncul jika benda bergerak
+g|B|Seseorang mendorong dinding, tetapi dinding tidak berpindah. Pernyataan yang benar adalah …|Tidak ada gaya yang bekerja|Dinding memberikan gaya reaksi pada orang tersebut|Gaya aksi lebih besar daripada reaksi|Dinding tidak memberikan gaya|Hukum III Newton tidak berlaku
+g|C|Sebuah benda bermassa 5 kg diberi gaya resultan 15 N. Percepatan benda adalah …|0,3 m/s²|2 m/s²|3 m/s²|5 m/s²|75 m/s²
+g|D|Berat benda bermassa 6 kg di permukaan bumi dengan g = 10 m/s² adalah …|0,6 N|6 N|16 N|60 N|600 N
+g|B|Sebuah benda memiliki berat 80 N di bumi. Jika g = 10 m/s², massa benda tersebut adalah …|0,8 kg|8 kg|10 kg|80 kg|800 kg
+g|D|Gaya 50 N menarik benda sejauh 4 m searah gaya. Usaha yang dilakukan adalah …|12,5 J|46 J|54 J|200 J|250 J
+g|C|Sebuah benda bermassa 2 kg bergerak dengan kecepatan 6 m/s. Momentum benda adalah …|3 kg m/s|8 kg m/s|12 kg m/s|18 kg m/s|36 kg m/s
+g|B|Bola bermassa 0,5 kg bergerak dengan kecepatan 10 m/s. Besar momentumnya adalah …|0,05 kg m/s|5 kg m/s|10 kg m/s|20 kg m/s|50 kg m/s
+g|C|Sebuah benda mengalami perubahan momentum dari 4 kg m/s menjadi 16 kg m/s. Besar impuls yang diterima benda adalah …|4 Ns|8 Ns|12 Ns|16 Ns|20 Ns
+g|B|Gaya rata-rata 20 N bekerja pada benda selama 0,5 sekon. Impuls yang diberikan adalah …|5 Ns|10 Ns|20 Ns|40 Ns|50 Ns
+g|C|Bola bermassa 0,2 kg mula-mula diam, kemudian ditendang hingga kecepatannya 15 m/s. Perubahan momentumnya adalah …|0,3 kg m/s|2 kg m/s|3 kg m/s|7,5 kg m/s|15 kg m/s
+g|C|Dua benda bertumbukan dan setelah tumbukan keduanya bergerak bersama. Tumbukan tersebut disebut …|Lenting sempurna|Lenting sebagian|Tidak lenting sama sekali|Tumbukan elastis|Tumbukan tanpa impuls
+g|A|Hukum kekekalan momentum berlaku pada sistem …|Dengan resultan gaya luar nol atau dapat diabaikan|Dengan gaya luar sangat besar|Yang massanya selalu berubah|Yang tidak mengalami interaksi|Yang selalu diam
+g|E|Sebuah benda 2 kg bergerak ke kanan dengan kecepatan 4 m/s. Momentum benda dengan arah kanan sebagai positif adalah …|−8 kg m/s|−2 kg m/s|2 kg m/s|6 kg m/s|8 kg m/s
+g|B|Sebuah benda bermassa 3 kg bergerak dengan kecepatan 2 m/s. Energi kinetiknya adalah …|3 J|6 J|9 J|12 J|18 J
+g|B|Pada jembatan spaghetti, susunan batang yang membentuk segitiga banyak digunakan karena …|Bentuk segitiga mudah berubah bentuk|Segitiga relatif kaku dan dapat menyalurkan beban melalui batang-batangnya|Spaghetti tidak memiliki batas kekuatan|Beban hanya bekerja pada satu batang|Gaya gravitasi menjadi hilang
+g|A|Pada jembatan spaghetti, bagian batang yang tertarik mengalami …|Gaya tarik|Gaya apung|Gaya magnet|Gaya listrik|Gaya normal saja
+g|B|Jika beban diletakkan di tengah jembatan spaghetti, jembatan akan menerima gaya ke bawah akibat …|Gaya magnet|Berat beban karena gravitasi|Gaya listrik|Gaya gesek udara|Gaya pegas bumi
+g|C|Roket air meluncur ke atas ketika air disemburkan ke bawah. Prinsip yang menjelaskan pasangan gaya tersebut adalah …|Hukum I Newton|Hukum II Newton saja|Hukum III Newton|Hukum Hooke|Hukum Pascal saja
+g|A|Ketika udara bertekanan mendorong air keluar dari botol roket, roket memperoleh dorongan karena …|Air yang keluar memberikan gaya reaksi pada roket|Massa roket menjadi nol|Gravitasi berhenti bekerja|Tekanan udara di luar selalu nol|Tidak ada perubahan momentum
+g|A|Pada roket air, semakin besar massa air yang dikeluarkan dengan perubahan kecepatan yang besar dalam waktu singkat, maka …|Perubahan momentum air dapat semakin besar|Roket tidak mungkin bergerak|Gaya dorong pasti nol|Hukum momentum tidak berlaku|Massa bumi berkurang
+g|B|Sebuah roket air bergerak ke atas. Selama gerak naik, gaya gravitasi arahnya …|Ke atas|Ke bawah|Mendatar|Searah kecepatan selalu|Tidak bekerja
+k|ABD|Pernyataan yang sesuai dengan Hukum I Newton adalah …|Benda diam cenderung tetap diam jika resultan gaya nol.|Benda bergerak lurus beraturan jika resultan gaya nol.|Percepatan selalu berbanding terbalik dengan gaya.|Kecenderungan mempertahankan keadaan gerak disebut kelembaman.|Setiap aksi menghasilkan reaksi pada benda yang sama.
+k|ABCE|Pernyataan yang benar tentang momentum dan impuls adalah …|Momentum merupakan hasil kali massa dan kecepatan.|Impuls sama dengan perubahan momentum.|Satuan momentum adalah kg m/s.|Impuls selalu bernilai nol saat benda bergerak.|Gaya yang bekerja lebih lama dapat menghasilkan impuls lebih besar jika gaya rata-ratanya tetap.
+k|ABD|Pernyataan yang tepat tentang jembatan spaghetti adalah …|Segitiga dapat membantu membuat struktur lebih kaku.|Beban jembatan menimbulkan gaya pada batang-batang penyusun.|Semua batang selalu hanya mengalami gaya tekan.|Sambungan yang kuat membantu menyalurkan beban.|Semakin banyak spaghetti digunakan pasti jembatan tidak akan runtuh.
+k|ABCD|Pernyataan yang benar mengenai roket air adalah …|Air disemburkan ke bawah.|Roket memperoleh gaya dorong ke atas sebagai pasangan interaksi.|Prinsip Hukum III Newton dapat menjelaskan gerak roket.|Perubahan momentum air berkaitan dengan impuls/gaya dorong.|Roket dapat meluncur tanpa ada gaya yang bekerja.
+i|3;3 m/s2;3 m/s²|Sebuah benda bermassa 8 kg dikenai resultan gaya 24 N. Berapakah percepatan benda tersebut (dalam m/s²)?
+i|2;2 kg m/s|Bola bermassa 0,4 kg bergerak dengan kecepatan 5 m/s. Hitung momentum bola tersebut (dalam kg m/s)!
+s|B|Pada roket air, air yang disemburkan ke bawah menimbulkan gaya reaksi yang mendorong roket ke atas.
+s|S|Pada jembatan spaghetti, bentuk segitiga tidak memiliki peran dalam kestabilan struktur dan tidak membantu menyalurkan beban.`,
+bin:`g|A|Bacalah paragraf berikut!^Ketahanan pangan perlu dibangun mulai dari tingkat keluarga. Setiap rumah tangga dapat menanam sayuran di pekarangan, mengolah bahan pangan lokal, dan mengurangi makanan yang terbuang. Jika kebiasaan tersebut dilakukan secara konsisten, ketergantungan terhadap pasokan pangan dari luar daerah dapat dikurangi.^Pola pengembangan paragraf tersebut adalah …|Deduktif|Induktif|Campuran|Ineratif|Variatif
+g|C|Perhatikan lima kalimat berikut!^(1) Indonesia memiliki banyak jenis tanaman pangan lokal. (2) Singkong dapat diolah menjadi berbagai makanan. (3) Menurut saya, sagu merupakan bahan pangan lokal yang paling menarik. (4) Beras masih menjadi makanan pokok sebagian besar masyarakat. (5) Pemerintah mengadakan program diversifikasi pangan.^Kalimat yang termasuk opini adalah …|(1)|(2)|(3)|(4)|(5)
+g|C|Bacalah kutipan cerpen berikut!^Jarum jam menunjukkan pukul lima pagi. Rani sudah berada di dapur membantu Ibu menyiapkan bekal. Dari jendela, ia melihat kabut tipis menyelimuti halaman rumah.^Unsur intrinsik berupa latar waktu dalam kutipan tersebut adalah …|Di dapur|Di halaman rumah|Pukul lima pagi|Saat kabut turun|Bersama Ibu
+g|B|Kegiatan membaca, memahami, menilai, dan memberikan pertimbangan terhadap kualitas serta kelayakan suatu karya disebut …|Editorial|Resensi|Biografi|Eksposisi|Laporan
+g|D|Bacalah kutipan berikut!^Ikan lele dapat diberi pakan alami seperti cacing dan maggot. Pakan alami mengandung nutrisi yang dibutuhkan ikan. Selain itu, pakan alami dapat membantu mengurangi ketergantungan peternak terhadap pakan buatan.^Konjungsi antarkalimat yang terdapat pada kutipan tersebut adalah …|Seperti|Yang|Dan|Selain itu|Terhadap
+g|A|Bacalah kutipan cerpen berikut!^Pak Wiryo selalu mengajarkan anak-anak di desanya untuk hidup hemat. Ia pernah merasakan sulitnya mencari pekerjaan ketika krisis ekonomi melanda pada akhir 1990-an. Pengalaman itu membuatnya percaya bahwa pendidikan dan keterampilan sangat penting bagi generasi muda.^Unsur ekstrinsik yang paling kuat memengaruhi cerita tersebut adalah …|Latar belakang sosial-ekonomi masyarakat|Alur maju tokoh|Watak antagonis|Sudut pandang orang pertama|Gaya bahasa pengarang
+g|B|Perhatikan urutan peristiwa berikut!^(1) Dita menerima pengumuman bahwa ia memenangkan lomba. (2) Ia berlatih setiap sore selama dua bulan. (3) Awalnya Dita merasa ragu mengikuti lomba pidato. (4) Setelah mendaftar, ia meminta guru membimbingnya.^Urutan penceritaan yang dimulai dari awal kejadian hingga akhir adalah …|(1)–(2)–(3)–(4)|(3)–(4)–(2)–(1)|(2)–(1)–(4)–(3)|(4)–(3)–(1)–(2)|(3)–(2)–(1)–(4)
+g|C|Dalam sebuah vlog berita, unsur utama yang harus disampaikan agar penonton memahami peristiwa adalah …|Musik latar yang populer|Efek visual sebanyak mungkin|Informasi faktual tentang peristiwa dengan unsur 5W+1H|Pendapat pribadi pembawa acara|Jumlah pengikut pembuat vlog
+g|D|Poster bertuliskan “Ayo Hemat Air! Tutup Keran Setelah Digunakan demi Masa Depan Bersama” termasuk jenis poster …|Niaga|Pendidikan|Kegiatan|Layanan masyarakat|Komersial
+g|B|Pernyataan yang paling tepat menggambarkan pengertian poster adalah …|Tulisan panjang yang berisi pendapat penulis|Media publikasi visual yang memadukan gambar dan kata-kata untuk menyampaikan pesan|Karya sastra berbentuk prosa|Laporan hasil pengamatan secara rinci|Catatan pribadi tentang suatu kejadian
+g|A|Bacalah kutipan berikut!^Aku menggenggam surat itu erat-erat. Dadaku berdebar ketika membaca nama yang tertulis di bagian atas. Aku tahu, setelah hari ini hidupku tidak akan sama lagi.^Sudut pandang yang digunakan pengarang adalah …|Orang pertama pelaku utama|Orang pertama pelaku sampingan|Orang ketiga serba tahu|Orang ketiga pengamat|Orang kedua
+g|B|Poster yang berisi informasi tentang jadwal imunisasi gratis di puskesmas dan ajakan kepada orang tua membawa anaknya termasuk poster berdasarkan isi berupa …|Poster niaga|Poster layanan kesehatan/masyarakat|Poster film|Poster hiburan|Poster komersial
+g|B|Sebuah poster menampilkan ajakan “Gunakan helm setiap berkendara!” disertai gambar pengendara yang memakai helm. Berdasarkan tujuan pembuatannya, poster tersebut termasuk …|Poster niaga|Poster kampanye keselamatan/layanan masyarakat|Poster karya seni|Poster hiburan|Poster promosi produk
+g|C|Bacalah kutipan teks argumentasi berikut!^Penggunaan plastik sekali pakai masih menjadi persoalan di lingkungan sekolah. Setiap hari, banyak bungkus makanan dan gelas plastik dibuang setelah digunakan. Sampah tersebut sulit terurai sehingga menumpuk dan mencemari lingkungan.^Permasalahan utama yang dibahas adalah …|Harga makanan di kantin|Kebiasaan siswa membawa bekal|Penggunaan plastik sekali pakai di sekolah|Kesulitan mengadakan kegiatan sekolah|Kurangnya tempat parkir
+g|B|Bacalah kutipan berikut!^Perpustakaan sekolah seharusnya menjadi ruang yang nyaman bagi seluruh siswa. Namun, beberapa fasilitas seperti lampu dan kipas angin belum berfungsi dengan baik. Koleksi buku juga perlu diperbarui agar sesuai dengan kebutuhan pembelajaran. Karena itu, sekolah perlu meningkatkan perawatan dan pengembangan perpustakaan.^Pokok permasalahan dalam teks tersebut adalah …|Siswa tidak suka membaca|Perpustakaan sekolah perlu diperbaiki dan dikembangkan|Buku pelajaran terlalu mahal|Guru tidak menggunakan perpustakaan|Sekolah harus menambah ruang kelas
+g|C|Bagian berita yang berisi inti informasi atau ringkasan peristiwa dan biasanya terletak di awal teks disebut …|Tubuh berita|Ekor berita|Teras berita|Judul tambahan|Penutup berita
+g|B|Seorang vlogger melaporkan banjir di suatu wilayah. Ia menyebutkan bahwa hujan deras sejak malam menyebabkan sungai meluap, lalu menampilkan gambar permukiman yang tergenang. Gambar latar yang paling sesuai untuk vlog tersebut adalah …|Pemandangan pantai saat cerah|Permukiman dan jalan yang tergenang banjir|Suasana pasar malam|Kebun bunga yang sedang mekar|Ruang kelas kosong
+g|E|Bacalah paragraf berita berikut!^Pada Senin pagi, 12 Oktober 2026, petugas BPBD mengevakuasi 35 warga dari Desa Sukamaju setelah hujan deras menyebabkan tanah longsor. Evakuasi dilakukan menggunakan perahu karet dan kendaraan khusus.^Unsur ADIKSIMBA yang menjawab pertanyaan “berapa warga yang dievakuasi?” adalah …|Apa|Di mana|Kapan|Siapa|Berapa (bagian dari bagaimana/berapa informasi jumlah)
+g|A|Bacalah kutipan cerpen berikut!^Di ruang tunggu stasiun yang ramai, Nisa duduk sendirian. Ia terus memandangi jam dinding karena kereta yang ditunggunya belum tiba. Sesekali ia berdiri untuk melihat papan keberangkatan.^Unsur intrinsik yang paling jelas ditunjukkan oleh kutipan tersebut adalah …|Latar tempat dan suasana|Amanat|Tema perjuangan|Watak antagonis|Konflik keluarga
+g|C|Bacalah kutipan resensi berikut!^Novel “Jejak di Ujung Senja” memiliki alur yang menarik dan tokoh yang terasa dekat dengan kehidupan remaja. Bahasa yang digunakan sederhana sehingga mudah dipahami. Buku ini cocok dibaca oleh pelajar yang menyukai cerita persahabatan.^Pernyataan yang sesuai dengan kutipan resensi adalah …|Novel menggunakan bahasa yang sulit|Novel tidak memiliki tokoh yang jelas|Novel cocok untuk pelajar penyuka cerita persahabatan|Novel hanya membahas sejarah|Novel memiliki alur yang membingungkan
+g|D|Kalimat yang menunjukkan kelemahan sebuah buku dalam resensi adalah …|Sampul buku dirancang dengan warna menarik|Cerita disajikan dengan alur yang runtut|Penokohan terasa kuat dan meyakinkan|Beberapa istilah asing tidak diberi penjelasan sehingga menyulitkan pembaca|Buku ini memberikan banyak informasi baru
+g|B|Dalam teks argumentasi, konjungsi “oleh karena itu” berfungsi untuk menyatakan hubungan …|Pertentangan|Kesimpulan atau akibat|Pilihan|Penambahan setara|Waktu
+g|B|Tokoh antagonis dalam cerpen adalah tokoh yang …|Selalu menjadi pusat cerita|Menentang atau menjadi penghalang tokoh protagonis|Menceritakan kisah secara langsung|Selalu memiliki sifat baik|Tidak terlibat dalam konflik
+g|D|Teknik membaca naskah berita yang tidak tepat adalah …|Mengucapkan kata dengan artikulasi jelas|Memperhatikan jeda dan intonasi|Menjaga volume suara agar terdengar|Membaca terlalu cepat tanpa memperhatikan tanda baca|Memahami isi berita sebelum membacakan
+g|E|Hal yang bukan termasuk aspek kepengarangan dalam resensi buku adalah …|Latar belakang pendidikan penulis|Karya-karya lain yang pernah ditulis|Pengalaman penulis yang berkaitan dengan karya|Gaya penulisan pengarang|Warna kesukaan pembaca resensi
+g|B|Bacalah paragraf berikut!^Penebangan hutan secara liar mengurangi jumlah pohon yang menyerap air hujan. Akibatnya, tanah menjadi lebih mudah terkikis dan aliran air meningkat. Ketika hujan deras turun, kondisi tersebut dapat memicu banjir dan longsor.^Pola hubungan argumentasi dalam paragraf tersebut adalah …|Akibat-sebab|Sebab-akibat|Perbandingan|Definisi|Kronologis
+g|C|Dasar yang paling tepat digunakan dalam menyusun teks argumentasi adalah …|Dugaan tanpa bukti|Cerita khayalan|Fakta dan data yang dapat dipertanggungjawabkan|Pendapat yang tidak relevan|Rumor di media sosial
+g|C|Kalimat yang mengandung ajakan adalah …|Sampah plastik membutuhkan waktu lama untuk terurai.|Lingkungan sekolah terlihat bersih pagi ini.|Marilah kita memilah sampah sesuai jenisnya mulai sekarang.|Tempat sampah tersedia di depan kelas.|Petugas kebersihan datang setiap pagi.
+g|B|Kalimat poster yang paling tepat untuk mengajak warga sekolah menjaga kebersihan kelas adalah …|Kelas merupakan tempat belajar setiap hari.|Jangan biarkan kelas kotor; buang sampah pada tempatnya dan piketlah dengan tertib!|Banyak siswa berada di dalam kelas.|Meja dan kursi terbuat dari kayu.|Kebersihan adalah keadaan bebas dari kotoran.
+g|A|Bagian struktur teks argumentasi yang berisi pengenalan topik atau pandangan awal penulis disebut …|Tesis atau pendahuluan|Rangkaian argumen|Penegasan ulang|Orientasi tokoh|Resolusi
+k|AB|Bacalah kutipan berikut!^Rina membawa payung karena langit tampak mendung. Namun, ia tetap berangkat berjalan kaki ke sekolah. Sesampainya di gerbang, hujan turun dengan deras.^Kata yang termasuk konjungsi dalam kutipan tersebut adalah …|karena|namun|tetap|dengan|sesampainya
+k|ABD|Bacalah berita berikut!^Pada Selasa, 3 November 2026, Dinas Lingkungan Hidup Kota Mandiri mengadakan penanaman 500 bibit pohon di Taman Kota. Kegiatan itu diikuti 120 siswa dari lima sekolah untuk memperingati Hari Menanam Pohon.^Informasi yang sesuai dengan berita adalah …|Kegiatan berlangsung pada 3 November 2026.|Penanaman dilakukan di Taman Kota.|Ada 500 siswa yang mengikuti kegiatan.|Kegiatan diikuti 120 siswa.|Kegiatan diselenggarakan oleh Dinas Kesehatan.
+k|ACD|Bacalah kutipan cerpen berikut!^Aku menatap Ayah yang sedang memperbaiki sepeda di halaman. “Besok kita berangkat sebelum matahari terbit,” katanya. Aku mengangguk, meskipun sebenarnya masih mengantuk.^Pernyataan yang tepat mengenai kutipan tersebut adalah …|Menggunakan sudut pandang orang pertama.|Menggunakan sudut pandang orang ketiga serba tahu.|Peristiwa disampaikan secara berurutan/maju.|Tokoh “aku” menjadi pencerita.|Menggunakan sudut pandang orang kedua.
+k|ACD|Bacalah teks berikut!^Pangan lokal seperti singkong, jagung, dan sagu dapat menjadi sumber karbohidrat selain beras. Pemanfaatan pangan lokal membantu mengurangi ketergantungan pada satu bahan pangan. Masyarakat dapat mulai mengenalkan olahan pangan lokal kepada keluarga.^Pernyataan yang sesuai dengan isi teks adalah …|Singkong termasuk contoh pangan lokal.|Pangan lokal hanya dapat digunakan sebagai makanan ringan.|Pangan lokal dapat menjadi sumber karbohidrat.|Pemanfaatan pangan lokal dapat mengurangi ketergantungan pada satu bahan pangan.|Teks menyatakan masyarakat harus berhenti mengonsumsi beras sepenuhnya.
+k|ABD|Bacalah kutipan cerpen berikut!^Pada pagi 10 November 1945, suara ledakan terdengar dari kejauhan. Warga Surabaya bergegas mengungsi, sementara para pemuda bersiap mempertahankan kota. “Kita tidak boleh menyerah,” ujar Hasan.^Pernyataan yang tepat adalah …|Latar waktu berkaitan dengan 10 November 1945.|Latar sejarah berkaitan dengan peristiwa perjuangan di Surabaya.|Cerita berlatar masa depan.|Peristiwa menggambarkan suasana perjuangan.|Latar tempatnya adalah sebuah kapal di tengah laut.
+m|BSB|Bacalah teks berikut!^Penggunaan transportasi umum dapat mengurangi jumlah kendaraan pribadi di jalan. Jika semakin banyak warga menggunakan bus atau kereta, kemacetan dan emisi kendaraan berpotensi menurun. Karena itu, pemerintah perlu meningkatkan kenyamanan dan ketepatan waktu transportasi umum.^Tentukan Benar atau Salah!|Topik utama teks adalah manfaat penggunaan transportasi umum.|Penulis berpendapat bahwa transportasi umum tidak perlu diperbaiki.|Teks memuat pendapat yang didukung alasan.
+m|BSB|Pernyataan tentang teks argumentasi:|Teks argumentasi bertujuan meyakinkan pembaca melalui alasan dan bukti.|Teks argumentasi boleh hanya berisi khayalan tanpa fakta.|Pendapat dalam teks argumentasi sebaiknya didukung data yang relevan.
+m|BBS|Bacalah berita berikut!^Hujan deras selama empat jam menyebabkan Sungai Cempaka meluap pada Rabu malam. Air memasuki 40 rumah di Desa Harapan. Petugas mengevakuasi warga ke balai desa dan tidak ada korban jiwa yang dilaporkan.^Tentukan Benar atau Salah!|Peristiwa utama dalam berita adalah banjir akibat luapan sungai.|Hujan deras menjadi salah satu penyebab peristiwa.|Berita menyebutkan adanya korban jiwa.
+m|BBS|Deskripsi poster: Poster menampilkan gambar keran air yang tertutup dan tulisan “Hemat Air, Selamatkan Masa Depan”. Di bagian bawah terdapat ajakan untuk menggunakan air seperlunya.^Tentukan Benar atau Salah!|Poster bertujuan mengajak masyarakat menghemat air.|Pesan poster bersifat persuasif.|Poster tersebut terutama bertujuan menjual produk air minum kemasan.
+m|BSB|Bacalah kutipan cerpen berikut!^Laras menemukan dompet di koridor sekolah. Meski tidak ada yang melihat, ia menyerahkannya kepada guru piket. “Semoga pemiliknya segera ditemukan,” katanya. Pemilik dompet itu kemudian datang dan berterima kasih.^Tentukan Benar atau Salah!|Laras digambarkan sebagai tokoh yang jujur.|Amanat kutipan adalah kita boleh mengambil barang yang bukan milik kita.|Salah satu amanat kutipan adalah mengembalikan barang yang ditemukan kepada pemiliknya.`,
+pkn:`g|B|Berdasarkan Pasal 1 ayat (1) UUD NRI Tahun 1945, bentuk negara Indonesia adalah …|Negara serikat berbentuk kerajaan|Negara kesatuan yang berbentuk republik|Negara kesatuan berbentuk monarki|Negara federal berbentuk republik
+g|C|Makna kedaulatan berada di tangan rakyat dan dilaksanakan menurut UUD adalah …|Kekuasaan tertinggi dijalankan tanpa batas oleh presiden|Rakyat dapat menjalankan pemerintahan tanpa aturan|Kekuasaan berasal dari rakyat dan pelaksanaannya dibatasi konstitusi|Seluruh keputusan negara harus diputuskan melalui referendum
+g|A|Pernyataan bahwa Indonesia adalah negara hukum tercantum dalam …|Pasal 1 ayat (3)|Pasal 2 ayat (1)|Pasal 3 ayat (2)|Pasal 4 ayat (1)
+g|D|Lembaga yang berwenang mengubah dan menetapkan UUD adalah …|DPR|Presiden|Mahkamah Agung|MPR
+g|A|Anggota MPR terdiri atas …|Anggota DPR dan anggota DPD|Presiden dan para menteri|Anggota DPR dan seluruh gubernur|Anggota MA dan MK
+g|B|Presiden memegang kekuasaan pemerintahan menurut UUD. Dalam menjalankan tugasnya, presiden dibantu oleh …|Ketua DPR|Wakil presiden|Ketua MA|Ketua BPK
+g|B|Masa jabatan presiden dan wakil presiden menurut UUD adalah …|4 tahun dan dapat dipilih tanpa batas|5 tahun dan dapat dipilih kembali satu kali|6 tahun dan dapat dipilih kembali dua kali|7 tahun tanpa pemilihan kembali
+g|A|Lembaga yang memegang kekuasaan membentuk undang-undang adalah …|DPR|DPD|MPR|BPK
+g|B|Fungsi DPR yang disebutkan secara tegas dalam UUD meliputi …|Yudikatif, eksekutif, dan audit|Legislasi, anggaran, dan pengawasan|Moneter, kehakiman, dan diplomasi|Pertahanan, keamanan, dan peradilan
+g|A|Pemilihan umum di Indonesia dilaksanakan secara …|Langsung, umum, bebas, rahasia, jujur, dan adil|Terbuka dan wajib diikuti semua warga tanpa pengecualian|Tidak langsung dan terbatas|Rahasia tetapi tidak harus adil
+g|C|Lembaga yang memeriksa pengelolaan dan tanggung jawab keuangan negara adalah …|Komisi Yudisial|Bank Indonesia|Badan Pemeriksa Keuangan|Mahkamah Konstitusi
+g|B|Kekuasaan kehakiman merupakan kekuasaan yang …|Berada di bawah presiden|Merdeka untuk menyelenggarakan peradilan|Dijalankan oleh DPR|Dapat diintervensi partai politik
+g|A|Persamaan kedudukan warga negara di dalam hukum dan pemerintahan tercantum dalam …|Pasal 27 ayat (1)|Pasal 29 ayat (1)|Pasal 31 ayat (2)|Pasal 33 ayat (3)
+g|C|Hak setiap warga negara untuk memperoleh pendidikan diatur dalam …|Pasal 28|Pasal 30|Pasal 31|Pasal 34
+g|B|Ketentuan bahwa negara menjamin kemerdekaan tiap-tiap penduduk untuk memeluk agama dan beribadat menurut agamanya terdapat pada …|Pasal 27|Pasal 29 ayat (2)|Pasal 32|Pasal 35
+g|B|Perekonomian disusun sebagai usaha bersama berdasar atas asas …|Persaingan bebas|Kekeluargaan|Individualisme|Monopoli
+g|C|Bumi, air, dan kekayaan alam yang terkandung di dalamnya dikuasai oleh negara dan dipergunakan untuk …|Kepentingan pejabat negara|Kepentingan pemilik modal saja|Sebesar-besar kemakmuran rakyat|Kepentingan pemerintah pusat saja
+g|A|Bendera Negara Indonesia adalah …|Merah Putih|Merah Biru|Sang Merah|Putih Hijau
+g|C|Bahasa negara ialah …|Bahasa daerah|Bahasa Melayu|Bahasa Indonesia|Bahasa persatuan daerah
+g|B|Lambang negara Indonesia adalah …|Bintang Nusantara|Garuda Pancasila dengan semboyan Bhinneka Tunggal Ika|Burung Rajawali Merah|Pohon Beringin
+k|ABCD|Pilih semua pernyataan yang benar tentang Pasal 1 UUD NRI Tahun 1945.|Indonesia adalah negara kesatuan.|Bentuk pemerintahan Indonesia adalah republik.|Kedaulatan berada di tangan rakyat dan dilaksanakan menurut UUD.|Indonesia adalah negara hukum.
+k|ABC|Hal-hal yang merupakan kewenangan MPR menurut UUD adalah …|Mengubah dan menetapkan UUD|Melantik presiden dan/atau wakil presiden|Memberhentikan presiden dan/atau wakil presiden menurut UUD|Mengangkat seluruh menteri secara langsung
+k|ABC|Pernyataan yang benar mengenai presiden dan wakil presiden adalah …|Presiden memegang kekuasaan pemerintahan menurut UUD.|Presiden dan wakil presiden dipilih dalam satu pasangan secara langsung oleh rakyat.|Masa jabatan presiden lima tahun.|Presiden dapat membekukan atau membubarkan DPR.
+k|ABC|Yang termasuk hak DPR menurut UUD adalah …|Hak interpelasi|Hak angket|Hak menyatakan pendapat|Hak mengadili perkara pidana
+k|ABCD|Pernyataan yang tepat tentang pemilihan umum adalah …|Dilaksanakan setiap lima tahun sekali.|Diselenggarakan untuk memilih anggota DPR, DPD, presiden/wakil presiden, dan DPRD.|Dilaksanakan secara langsung, umum, bebas, rahasia, jujur, dan adil.|Diselenggarakan oleh Komisi Pemilihan Umum yang bersifat nasional, tetap, dan mandiri.
+k|ABC|Yang termasuk lingkungan kekuasaan kehakiman menurut UUD adalah …|Mahkamah Agung|Mahkamah Konstitusi|Badan peradilan di bawah Mahkamah Agung|Dewan Perwakilan Rakyat
+k|ABCD|Pilih pernyataan yang sesuai dengan hak asasi manusia dalam Pasal 28A–28J.|Setiap orang berhak untuk hidup serta mempertahankan hidup dan kehidupannya.|Setiap orang berhak membentuk keluarga dan melanjutkan keturunan melalui perkawinan yang sah.|Setiap orang bebas dari perlakuan diskriminatif atas dasar apa pun.|Dalam menjalankan hak dan kebebasannya, setiap orang wajib tunduk pada pembatasan yang ditetapkan dengan undang-undang untuk menghormati hak orang lain.
+k|ABC|Pernyataan yang benar tentang pertahanan dan keamanan negara adalah …|Tiap-tiap warga negara berhak dan wajib ikut serta dalam usaha pertahanan dan keamanan negara.|TNI dan Polri merupakan kekuatan utama dalam sistem pertahanan dan keamanan rakyat semesta.|Rakyat merupakan kekuatan pendukung.|Pertahanan dan keamanan hanya menjadi tanggung jawab presiden.
+k|ABC|Ketentuan yang sesuai dengan Pasal 31 tentang pendidikan adalah …|Setiap warga negara berhak mendapat pendidikan.|Setiap warga negara wajib mengikuti pendidikan dasar dan pemerintah wajib membiayainya.|Negara memprioritaskan anggaran pendidikan sekurang-kurangnya 20 persen dari APBN dan APBD.|Pendidikan nasional harus menghapus nilai keagamaan dan kebudayaan.
+k|ABC|Pernyataan yang sesuai dengan Pasal 33 dan Pasal 34 adalah …|Perekonomian disusun sebagai usaha bersama berdasar asas kekeluargaan.|Cabang produksi yang penting bagi negara dan menguasai hajat hidup orang banyak dikuasai oleh negara.|Fakir miskin dan anak-anak terlantar dipelihara oleh negara.|Negara tidak perlu mengembangkan sistem jaminan sosial.
+k|ABCD|Yang termasuk identitas negara yang diatur dalam UUD adalah …|Bendera negara Sang Merah Putih|Bahasa negara Bahasa Indonesia|Lambang negara Garuda Pancasila dengan semboyan Bhinneka Tunggal Ika|Lagu kebangsaan Indonesia Raya
+k|ABC|Pilih pernyataan yang benar tentang pemerintah daerah dan otonomi daerah.|Pemerintahan daerah mengatur dan mengurus sendiri urusan pemerintahan menurut asas otonomi dan tugas pembantuan.|Gubernur, bupati, dan wali kota masing-masing sebagai kepala pemerintah daerah dipilih secara demokratis.|Negara mengakui dan menghormati satuan pemerintahan daerah yang bersifat khusus atau istimewa.|Semua urusan pemerintahan daerah harus selalu diputuskan langsung oleh presiden.
+s|B|Indonesia adalah negara kesatuan yang berbentuk republik.
+s|S|Kedaulatan Indonesia berada di tangan presiden dan tidak dibatasi UUD.
+s|B|MPR terdiri atas anggota DPR dan anggota DPD yang dipilih melalui pemilihan umum.
+s|S|Presiden dapat membekukan dan/atau membubarkan DPR.
+s|B|Setiap warga negara memiliki kedudukan yang sama di dalam hukum dan pemerintahan.
+s|B|Negara menjamin kemerdekaan penduduk untuk memeluk agama dan beribadat menurut agama dan kepercayaannya.
+s|B|Anggaran pendidikan dalam APBN dan APBD diprioritaskan sekurang-kurangnya dua puluh persen.
+s|S|Perubahan UUD dapat dilakukan oleh presiden seorang diri tanpa sidang MPR.`};
 
-/* ---------- penyimpanan (db bersama; cadangan localStorage) ---------- */
+/* ---------- parser soal & penilaian ---------- */
+const L5="ABCDE";
+function parse(t){return String(t||"").split("\n").map(l=>l.trim()).filter(l=>l&&l[0]!=="#").map(l=>{const a=l.split("|"),ty=(a[0]||"").trim().toLowerCase(),k=(a[1]||"").trim().toUpperCase(),q=(a[2]||"").trim().replace(/\^/g,"\n"),o=a.slice(3).map(s=>s.trim()).filter(Boolean);
+ if(!q)return null;
+ if(ty==="g"){const x=L5.indexOf(k);return o.length>=2&&x>=0&&x<o.length?{t:"g",q,o,k:x}:null}
+ if(ty==="k"){const x=[...k].map(c=>L5.indexOf(c));return o.length>=2&&x.length&&x.every(v=>v>=0&&v<o.length)?{t:"k",q,o,k:x}:null}
+ if(ty==="i"){const x=(a[1]||"").split(";").map(s=>s.trim()).filter(Boolean);return x.length?{t:"i",q,k:x}:null}
+ if(ty==="s")return k==="B"||k==="S"?{t:"s",q,k:k==="B"}:null;
+ if(ty==="m"){const x=[...k];return o.length&&x.length===o.length&&x.every(c=>c==="B"||c==="S")?{t:"m",q,o,k:x.map(c=>c==="B")}:null}
+ return null}).filter(Boolean)}
+const nrm=s=>String(s).toLowerCase().replace(/\s+/g,"").replace(/,/g,".");
+const okIs=(a,keys)=>{if(!a)return false;const x=nrm(a);return keys.some(k=>{const y=nrm(k);if(x===y)return true;const n1=parseFloat(x),n2=parseFloat(y);return !isNaN(n1)&&!isNaN(n2)&&n1===n2})};
+function qs(q,a){if(a==null)return 0;
+ if(q.t==="g")return a===q.k?1:0;
+ if(q.t==="k")return Array.isArray(a)&&a.length===q.k.length&&q.k.every(x=>a.includes(x))?1:0;
+ if(q.t==="i")return okIs(a,q.k)?1:0;
+ if(q.t==="s")return a===(q.k?"B":"S")?1:0;
+ return Array.isArray(a)?q.k.filter((x,n)=>a[n]===(x?"B":"S")).length/q.k.length:0}
+const dn=a=>a!=null&&(Array.isArray(a)?a.some(v=>v!=null):a!=="");
+
+/* ---------- konfigurasi (mapel, waktu, soal) ---------- */
+let CFG={subs:Object.fromEntries(Object.keys(DEF).map(k=>[k,{n:DEF_N[k],d:120,t:DEF[k]}]))};
+const CID="zz-config",SN=k=>(CFG.subs[k]||{}).n||k;
+
+/* ---------- penyimpanan (Firebase REST / Claude db / lokal) ---------- */
 let db=null;const FB=window.FB||{},useFB=!!(FB.pid&&FB.key);
 const FU=`https://firestore.googleapis.com/v1/projects/${FB.pid}/databases/(default)/documents/sess`;
 const fbPut=(id,o)=>fetch(`${FU}/${encodeURIComponent(id)}?key=${FB.key}`,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({fields:{j:{stringValue:JSON.stringify(o)}}})}).catch(()=>{});
@@ -96,57 +275,80 @@ const LS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k))
 const put=(id,o)=>{if(useFB)return fbPut(id,o);if(db)db.collection("sess").doc(id).set(o).catch(()=>{});else{const m=LS("cbt_s")||{};m[id]=o;LS("cbt_s",m)}};
 const del=id=>{if(useFB)return fbDel(id);if(db)db.collection("sess").doc(id).delete().catch(()=>{});else{const m=LS("cbt_s")||{};delete m[id];LS("cbt_s",m)}};
 function watch(cb){if(useFB){const f=()=>fbList().then(cb).catch(()=>{});f();return setInterval(f,4000)}if(db)return db.collection("sess").onSnapshot(s=>cb(s.docs.map(d=>({id:d.id,...d.data()}))),()=>{});const f=()=>cb(Object.entries(LS("cbt_s")||{}).map(([id,o])=>({id,...o})));f();return setInterval(f,3000)}
+function cfgLoad(cb){const done=o=>{if(o&&o.cfg&&o.cfg.subs&&Object.keys(o.cfg.subs).length)CFG=o.cfg;cb&&cb()};
+ if(useFB)fetch(`${FU}/${CID}?key=${FB.key}`).then(r=>r.json()).then(d=>done(d.fields&&JSON.parse(d.fields.j.stringValue))).catch(()=>done());
+ else if(db)db.collection("sess").doc(CID).get().then(d=>done(d.exists?d.data():null)).catch(()=>done());
+ else done((LS("cbt_s")||{})[CID])}
+const cfgSave=()=>put(CID,{cfg:CFG,ts:Date.now()});
 
-/* ---------- state ---------- */
-const ks=Object.keys(SB);
-let me=null,inExam=false,locked=false,cur=null,i=0,last=0,fsOK=false,grace=0,fsAct=false,tI,hI;
+/* ---------- state siswa ---------- */
+let me=null,inExam=false,locked=false,cur=null,QS=[],i=0,last=0,fsOK=false,fsFail=false,grace=0,fsAct=false,tI,hI,sT;
 const show=id=>{document.querySelectorAll(".scr").forEach(e=>e.style.display="none");$("#"+id).style.display="block";scrollTo(0,0)};
-const cnt=()=>Object.values(me.ans).reduce((a,x)=>a+x.filter(v=>v!=null).length,0);
-const allDone=()=>ks.every(k=>me.fin[k]);
-const avg=sc=>{const v=ks.filter(k=>sc&&sc[k]!=null).map(k=>sc[k]);return v.length?+(v.reduce((a,b)=>a+b,0)/v.length).toFixed(1):0};
-const score=k=>+(Q[k].filter((x,n)=>me.ans[k][n]===x.k).length*100/15).toFixed(1);
-function sync(){me.ts=Date.now();LS("cbt_me",me);put(me.id,{name:me.name,st:allDone()?"done":inExam?(locked?"lock":"ujian"):"pilih",cur:cur||"",vio:me.vio,log:me.log,ts:me.ts,prog:cnt(),sc:me.sc,fin:me.fin})}
-let fsFail=false;const isFS=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);const fsReq=()=>{const e=document.documentElement,f=e.requestFullscreen||e.webkitRequestFullscreen;fsOK=!!f;fsFail=false;try{const p=f&&f.call(e);if(p&&p.catch)p.catch(()=>{fsFail=true})}catch(x){fsFail=true}};
+const A=()=>me.ans[cur];
+const cnt=()=>Object.values(me.ans).reduce((a,x)=>a+x.filter(dn).length,0);
+const tot=()=>Object.values(me.ans).reduce((a,x)=>a+x.length,0);
+const allDone=()=>{const ks=Object.keys(CFG.subs);return ks.length>0&&ks.every(k=>me.fin[k])};
+const avg=sc=>{const v=Object.keys(CFG.subs).filter(k=>sc&&sc[k]!=null).map(k=>sc[k]);return v.length?+(v.reduce((a,b)=>a+b,0)/v.length).toFixed(1):0};
+const score=k=>{const Q=parse(me.qt[k]),a=me.ans[k]||[];return Q.length?+(Q.reduce((s,q,n)=>s+qs(q,a[n]),0)*100/Q.length).toFixed(1):0};
+function sync(){me.ts=Date.now();LS("cbt_me",me);put(me.id,{name:me.name,st:allDone()?"done":inExam?(locked?"lock":"ujian"):"pilih",cur:cur||"",vio:me.vio,log:me.log,ts:me.ts,prog:cnt(),tot:tot(),sc:me.sc,fin:me.fin})}
+const isFS=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+const fsReq=()=>{const e=document.documentElement,f=e.requestFullscreen||e.webkitRequestFullscreen;fsOK=!!f;fsFail=false;try{const p=f&&f.call(e);if(p&&p.catch)p.catch(()=>{fsFail=true})}catch(x){fsFail=true}};
 const startHB=()=>{clearInterval(hI);hI=setInterval(()=>{if(me&&!allDone())sync()},10000)};
 
 /* ---------- login & pilih mapel ---------- */
-function route(){if(!me){show("login");return}$("#wm").textContent=(me.name+" · ").repeat(300);if(allDone()){showDone();return}renderPick();show("pick")}
+function route(){if(!me){show("login");return}$("#wm").textContent=(me.name+" · ").repeat(300);$("#pw").textContent="Memuat daftar mapel…";$("#pc").innerHTML="";show("pick");
+ cfgLoad(()=>{if(allDone())showDone();else{renderPick();show("pick")}})}
 const old=LS("cbt_me");
-if(old&&old.fin&&old.ans){me=old;startHB()}
+if(old&&old.fin&&old.qt&&old.ans){me=old;startHB()}
 route();
 $("#go").onclick=()=>{const n=$("#nm").value.trim();if(n.length<2){$("#nm").focus();return}
- me={id:n.toLowerCase().replace(/\W+/g,"-")+"-"+Math.random().toString(36).slice(2,6),name:n,ans:{mat:Array(15).fill(null),kim:Array(15).fill(null),bio:Array(15).fill(null),ind:Array(15).fill(null)},fin:{},vio:{mat:0,kim:0,bio:0,ind:0},t0:{},sc:{},log:[]};
+ me={id:n.toLowerCase().replace(/\W+/g,"-")+"-"+Math.random().toString(36).slice(2,6),name:n,ans:{},fin:{},vio:{},t0:{},d:{},qt:{},sc:{},log:[]};
  sync();startHB();route()};
 function renderPick(){$("#pw").textContent="Halo, "+me.name+". Pilih mata pelajaran yang akan dikerjakan.";
- $("#pc").innerHTML=ks.map(k=>{const f=me.fin[k],t=f?`Selesai · Nilai ${me.sc[k]}${f==="auto"?" (otomatis)":""}`:me.t0[k]?"Belum selesai · waktu terus berjalan":"Belum dikerjakan";
- return`<div class="card row sp"><div><b>${SB[k]}</b><div class="m">15 soal · 30 menit · ${t}</div></div>${f?"":`<button class="pri" data-k="${k}">${me.t0[k]?"Lanjutkan":"Mulai"}</button>`}</div>`}).join("")}
-$("#pc").onclick=e=>{const b=e.target.closest("[data-k]");if(b&&confirm("Mulai ujian "+SB[b.dataset.k]+"? Waktu 30 menit langsung berjalan dan mode ketat aktif."))startExam(b.dataset.k)};
+ $("#pc").innerHTML=Object.keys(CFG.subs).map(k=>{const s=CFG.subs[k],f=me.fin[k],dm=me.d[k]||s.d||120,nq=parse(me.qt[k]||s.t).length,t=f?`Selesai · Nilai ${me.sc[k]}${f==="auto"?" (otomatis)":""}`:me.t0[k]?"Belum selesai · waktu terus berjalan":"Belum dikerjakan";
+ return`<div class="card row sp"><div><b>${esc(s.n)}</b><div class="m">${nq} soal · ${dm} menit · ${t}</div></div>${f||!nq?"":`<button class="pri" data-k="${esc(k)}">${me.t0[k]?"Lanjutkan":"Mulai"}</button>`}</div>`}).join("")||`<div class="card m">Belum ada mapel.</div>`}
+$("#pc").onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;const k=b.dataset.k;if(confirm("Mulai ujian "+SN(k)+"? Waktu langsung berjalan dan mode ketat aktif.")){fsReq();cfgLoad(()=>startExam(k))}};
 
 /* ---------- ujian per mapel ---------- */
-function startExam(k){cur=k;i=0;const res=!!me.t0[k];me.t0[k]=me.t0[k]||Date.now();fsReq();grace=Date.now()+4000;fsAct=false;inExam=true;locked=false;history.pushState(0,"");
- $("#who").textContent=me.name+" · "+SB[k];show("exam");render();sync();clearInterval(tI);tI=setInterval(tick,1000);tick();
+function startExam(k){const s=CFG.subs[k];if(!s)return;const res=!!me.t0[k];
+ if(!res){me.t0[k]=Date.now();me.d[k]=s.d||120;me.qt[k]=s.t;me.vio[k]=0}
+ cur=k;QS=parse(me.qt[k]);if(!me.ans[k]||me.ans[k].length!==QS.length)me.ans[k]=Array(QS.length).fill(null);
+ i=0;grace=Date.now()+4000;fsAct=isFS();inExam=true;locked=false;history.pushState(0,"");
+ $("#who").textContent=me.name+" · "+SN(k);show("exam");render();sync();clearInterval(tI);tI=setInterval(tick,1000);tick();
  if(res)setTimeout(()=>vio("Keluar/memuat ulang halaman",true),600)}
-function render(){const q=Q[cur][i],a=me.ans[cur];
- $("#qn").textContent=`${SB[cur]} · Soal ${i+1} dari 15`;$("#qt").textContent=q.q;
- $("#opts").innerHTML=q.o.map((o,j)=>`<button class="opt ${a[i]===j?"on":""}" data-j="${j}"><b>${"ABCD"[j]}.</b> ${esc(o)}</button>`).join("");
- $("#grid").innerHTML=Q[cur].map((_,n)=>`<button class="g ${a[n]!=null?"d":""} ${n==i?"on":""}" data-n="${n}">${n+1}</button>`).join("");
- $("#vc").textContent=`Pelanggaran ${me.vio[cur]}/3 · Terjawab ${a.filter(v=>v!=null).length}/15`}
-$("#exam").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||locked||!inExam)return;
- if(b.dataset.j){me.ans[cur][i]=+b.dataset.j;sync()}else if(b.dataset.n)i=+b.dataset.n;else return;render()});
-$("#nx").onclick=()=>{if(i<14){i++;render()}};
+function grid(){$("#grid").innerHTML=QS.map((_,n)=>`<button class="g ${dn(A()[n])?"d":""} ${n==i?"on":""}" data-n="${n}">${n+1}</button>`).join("");
+ $("#vc").textContent=`Pelanggaran ${me.vio[cur]||0}/3 · Terjawab ${A().filter(dn).length}/${QS.length}`}
+function render(){const q=QS[i],a=A()[i],lab=(o,j)=>`<b>${L5[j]}.</b> ${esc(o)}`;
+ $("#qn").textContent=`${SN(cur)} · Soal ${i+1} dari ${QS.length}`;$("#qt").innerHTML=esc(q.q).replace(/\n/g,"<br>");let h="";
+ if(q.t==="g")h=q.o.map((o,j)=>`<button class="opt ${a===j?"on":""}" data-j="${j}">${lab(o,j)}</button>`).join("");
+ else if(q.t==="k")h=`<div class="m">Pilih semua jawaban yang benar</div>`+q.o.map((o,j)=>`<button class="opt ${a&&a.includes(j)?"on":""}" data-c="${j}">${a&&a.includes(j)?"☑":"☐"} ${lab(o,j)}</button>`).join("");
+ else if(q.t==="i")h=`<input id="isi" placeholder="Ketik jawaban…" value="${esc(a||"")}" autocomplete="off">`;
+ else if(q.t==="s")h=["B","S"].map(v=>`<button class="opt ${a===v?"on":""}" data-s="${v}">${v==="B"?"Benar":"Salah"}</button>`).join("");
+ else h=q.o.map((o,j)=>`<div class="card" style="margin:8px 0;padding:10px"><div>${"abcdefgh"[j]}. ${esc(o)}</div><div class="row" style="margin-top:6px">${["B","S"].map(v=>`<button class="opt" style="flex:1;margin:0;text-align:center;${a&&a[j]===v?"border-color:var(--p);background:color-mix(in srgb,var(--p) 18%,var(--c))":""}" data-m="${j}${v}">${v==="B"?"Benar":"Salah"}</button>`).join("")}</div></div>`).join("");
+ $("#opts").innerHTML=h;grid()}
+$("#exam").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||locked||!inExam)return;const q=QS[i],d=b.dataset;
+ if(d.j!=null)A()[i]=+d.j;
+ else if(d.c!=null){const c=+d.c,a=A()[i]||[];A()[i]=a.includes(c)?a.filter(x=>x!==c):[...a,c].sort()}
+ else if(d.s)A()[i]=d.s;
+ else if(d.m){const a=A()[i]||Array(q.o.length).fill(null);a[+d.m[0]]=d.m[1];A()[i]=a}
+ else if(d.n!=null){i=+d.n;render();return}else return;
+ sync();render()});
+$("#opts").addEventListener("input",e=>{if(e.target.id==="isi"){A()[i]=e.target.value.trim()?e.target.value:null;grid();clearTimeout(sT);sT=setTimeout(sync,800)}});
+$("#nx").onclick=()=>{if(i<QS.length-1){i++;render()}};
 $("#pv").onclick=()=>{if(i>0){i--;render()}};
-$("#sub").onclick=()=>{const k=15-me.ans[cur].filter(v=>v!=null).length;if(confirm(k?`Masih ada ${k} soal belum dijawab. Selesaikan ${SB[cur]} sekarang?`:`Selesaikan ${SB[cur]} sekarang?`))finishSub(false)};
-function tick(){if(!cur)return;const r=DUR-Math.floor((Date.now()-me.t0[cur])/1000);if(r<=0){finishSub(false);return}$("#tm").textContent=String(Math.floor(r/60)).padStart(2,"0")+":"+String(r%60).padStart(2,"0")}
-function finishSub(auto){if(!inExam||!cur)return;const k=cur;me.fin[k]=auto?"auto":"done";me.sc[k]=score(k);inExam=false;locked=false;cur=null;clearInterval(tI);
- $("#lock").style.display="none";document.body.classList.remove("hid");try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}sync();route()}
+$("#sub").onclick=()=>{const k=QS.length-A().filter(dn).length;if(confirm(k?`Masih ada ${k} soal belum dijawab. Selesaikan ${SN(cur)} sekarang?`:`Selesaikan ${SN(cur)} sekarang?`))finishSub(false)};
+function tick(){if(!cur)return;const r=(me.d[cur]||120)*60-Math.floor((Date.now()-me.t0[cur])/1000);if(r<=0){finishSub(false);return}const h=Math.floor(r/3600),m=Math.floor(r%3600/60),s=r%60;$("#tm").textContent=(h?h+":":"")+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")}
+function finishSub(auto){if(!inExam||!cur)return;const k=cur;clearTimeout(sT);me.fin[k]=auto?"auto":"done";me.sc[k]=score(k);inExam=false;locked=false;cur=null;clearInterval(tI);
+ $("#lock").style.display="none";document.body.classList.remove("hid");try{isFS()&&(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}sync();route()}
 function showDone(){$("#dm").textContent="Semua mapel sudah dikerjakan. Terima kasih, "+me.name+"!";
- $("#res").innerHTML=ks.map(k=>`<div class="row sp" style="padding:6px 0;border-bottom:1px solid var(--b)"><span>${SB[k]}${me.fin[k]==="auto"?" (otomatis)":""}</span><b>${me.sc[k]}</b></div>`).join("")+`<div class="row sp" style="padding-top:10px"><span><b>Nilai Rata-rata</b></span><b style="font-size:22px">${avg(me.sc)}</b></div>`;show("done")}
+ $("#res").innerHTML=Object.keys(CFG.subs).map(k=>`<div class="row sp" style="padding:6px 0;border-bottom:1px solid var(--b)"><span>${esc(SN(k))}${me.fin[k]==="auto"?" (otomatis)":""}</span><b>${me.sc[k]}</b></div>`).join("")+`<div class="row sp" style="padding-top:10px"><span><b>Nilai Rata-rata</b></span><b style="font-size:22px">${avg(me.sc)}</b></div>`;show("done")}
+document.querySelectorAll(".lo").forEach(b=>b.onclick=()=>{if(inExam)return;if(confirm("Keluar dan masukkan nama ulang? Data ujian di perangkat ini akan dihapus (nilai yang sudah terkirim tetap tercatat di admin).")){try{localStorage.removeItem("cbt_me")}catch(e){}me=null;clearInterval(hI);$("#nm").value="";route()}});
 
 /* ---------- pelanggaran & blokir ---------- */
-function vio(why,force){if(!inExam||locked||!me||!cur)return;const n=Date.now();if(n<grace&&!force)return;if(n-last<1500)return;last=n;me.vio[cur]++;me.log.push(SB[cur]+": "+why);
- if(me.vio[cur]>=3){me.log.push(SB[cur]+": auto-selesai");finishSub(true);return}
- locked=true;sync();render();$("#lm").textContent=`Pelanggaran ${me.vio[cur]}/3 (${SB[cur]}): ${why}. Klik Lanjutkan Ujian untuk kembali. Pelanggaran ke-3 langsung mengakhiri ujian mapel ini.`;$("#lock").style.display="flex"}
-$("#lb").onclick=()=>{locked=false;$("#lock").style.display="none";document.body.classList.remove("hid");fsReq();fsAct=false;grace=Date.now()+4000;sync()};
+function vio(why,force){if(!inExam||locked||!me||!cur)return;const n=Date.now();if(n<grace&&!force)return;if(n-last<1500)return;last=n;me.vio[cur]=(me.vio[cur]||0)+1;me.log.push(SN(cur)+": "+why);
+ if(me.vio[cur]>=3){me.log.push(SN(cur)+": auto-selesai");finishSub(true);return}
+ locked=true;sync();grid();$("#lm").textContent=`Pelanggaran ${me.vio[cur]}/3 (${SN(cur)}): ${why}. Klik Lanjutkan Ujian untuk kembali. Pelanggaran ke-3 langsung mengakhiri ujian mapel ini.`;$("#lock").style.display="flex"}
+$("#lb").onclick=()=>{locked=false;$("#lock").style.display="none";document.body.classList.remove("hid");fsReq();fsAct=isFS();grace=Date.now()+4000;sync()};
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&inExam){document.body.classList.add("hid");vio("Pindah tab/aplikasi")}});
 addEventListener("blur",()=>{if(inExam&&!locked&&Date.now()>grace){document.body.classList.add("hid");vio("Jendela kehilangan fokus")}});
 addEventListener("focus",()=>{if(!locked)document.body.classList.remove("hid")});
@@ -166,24 +368,41 @@ document.addEventListener("keydown",e=>{if(!inExam)return;const k=e.key.toLowerC
 setInterval(()=>{if(inExam&&!locked&&fsAct&&isFS()&&Date.now()>grace&&(outerWidth-innerWidth>200||outerHeight-innerHeight>300))vio("DevTools terdeteksi")},2000);
 
 /* ---------- admin ---------- */
-let ck=[],rows=[],un=null,aI;
+let ck=[],rows=[],un=null,aI,edK=null;
 document.querySelectorAll(".ttl").forEach(t=>t.onclick=()=>{const n=Date.now();ck=ck.filter(x=>n-x<2500);ck.push(n);if(ck.length>=5){ck=[];$("#am").style.display="flex";$("#au").focus()}});
 $("#ac").onclick=()=>{$("#am").style.display="none"};
 $("#al").onclick=()=>{if($("#au").value==="110610"&&$("#ap").value==="110610"){$("#am").style.display="none";$("#au").value=$("#ap").value="";openAdmin()}else $("#ae").textContent="Username atau password salah."};
-function openAdmin(){show("admin");$("#mode").textContent=useFB?"Mode: Firebase (online)":db?"Mode: Claude db":"Mode: LOKAL (hanya perangkat ini)";un=watch(r=>{rows=r;draw()});clearInterval(aI);aI=setInterval(draw,5000)}
+function openAdmin(){show("admin");$("#mode").textContent=useFB?"Mode: Firebase (online)":db?"Mode: Claude db":"Mode: LOKAL (hanya perangkat ini)";
+ cfgLoad(()=>{renderSl();draw()});un=watch(r=>{rows=r.filter(x=>x.id!==CID);draw()});clearInterval(aI);aI=setInterval(draw,5000)}
 const closeAdmin=()=>{typeof un==="function"?un():clearInterval(un);clearInterval(aI)};
 $("#ax").onclick=()=>{closeAdmin();route()};
 $("#rd").onclick=()=>{if(confirm("Hapus data ujian di perangkat ini agar siswa baru bisa masuk?")){try{localStorage.removeItem("cbt_me")}catch(e){}me=null;clearInterval(hI);$("#nm").value="";closeAdmin();route()}};
-document.querySelectorAll(".lo").forEach(b=>b.onclick=()=>{if(inExam)return;if(confirm("Keluar dan masukkan nama ulang? Data ujian di perangkat ini akan dihapus (nilai yang sudah terkirim tetap tercatat di admin).")){try{localStorage.removeItem("cbt_me")}catch(e){}me=null;clearInterval(hI);$("#nm").value="";route()}});
 $("#ca").onclick=()=>{if(confirm("Hapus SEMUA data siswa?"))rows.forEach(r=>del(r.id))};
 $("#q").oninput=draw;
+
+/* pengaturan mapel & bank soal */
+function renderSl(){$("#sl").innerHTML=Object.keys(CFG.subs).map(k=>{const s=CFG.subs[k];return`<div class="sl row sp"><input data-nm="${esc(k)}" value="${esc(s.n)}" style="flex:2;min-width:140px"><label class="m row" style="gap:4px"><input data-d="${esc(k)}" type="number" min="1" max="600" value="${s.d||120}" style="width:80px"> menit</label><span class="m">${parse(s.t).length} soal</span><button data-e="${esc(k)}">Soal</button><button data-x="${esc(k)}" class="bad">Hapus</button></div>`}).join("")||`<div class="m">Belum ada mapel.</div>`}
+$("#sl").addEventListener("change",e=>{const t=e.target,k=t.dataset.nm||t.dataset.d;if(!k||!CFG.subs[k])return;
+ if(t.dataset.nm)CFG.subs[k].n=t.value.trim()||CFG.subs[k].n;else CFG.subs[k].d=Math.max(1,Math.min(600,+t.value||120));cfgSave();renderSl();draw()});
+$("#sl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.e){edK=b.dataset.e;$("#edt").textContent="Soal: "+SN(edK);$("#edx").value=CFG.subs[edK].t;$("#edm").textContent=parse(CFG.subs[edK].t).length+" soal saat ini. Tempel/ubah teks atau muat dari file, lalu Simpan.";$("#ed").style.display="block"}
+ else if(b.dataset.x&&confirm("Hapus mapel "+SN(b.dataset.x)+" beserta soalnya?")){delete CFG.subs[b.dataset.x];cfgSave();renderSl();$("#ed").style.display="none"}});
+$("#nsa").onclick=()=>{const n=$("#nsn").value.trim();if(!n)return;CFG.subs["m"+Date.now().toString(36)]={n,d:120,t:""};$("#nsn").value="";cfgSave();renderSl()};
+$("#edf").onchange=async e=>{const f=e.target.files[0];if(f){$("#edx").value=await f.text();$("#edm").textContent="File dimuat ("+parse($("#edx").value).length+" soal valid). Klik Simpan Soal."}};
+$("#eds").onclick=()=>{const raw=$("#edx").value,ln=raw.split("\n").filter(l=>l.trim()&&l.trim()[0]!=="#").length,n=parse(raw).length;
+ if(!n){$("#edm").textContent="Tidak ada soal valid. Periksa format.";return}
+ CFG.subs[edK].t=raw;cfgSave();renderSl();$("#edm").textContent=n+" soal valid disimpan."+(ln>n?" "+(ln-n)+" baris dilewati karena format salah.":"")};
+$("#edc").onclick=()=>{$("#ed").style.display="none"};
+
+/* daftar siswa */
 const stl={pilih:["Memilih Mapel","#7048e8"],ujian:["Mengerjakan","#1971c2"],lock:["Diblokir","#e8590c"],done:["Selesai","#2f9e44"],off:["Offline","#868e96"]};
-function draw(){if($("#admin").style.display!=="block")return;const f=$("#q").value.toLowerCase();
+function draw(){if($("#admin").style.display!=="block")return;const f=$("#q").value.toLowerCase(),ks=Object.keys(CFG.subs);
  rows.forEach(r=>r._s=(r.st!=="done"&&Date.now()-r.ts>45000)?"off":r.st);
  const all=[];rows.forEach(r=>ks.forEach(k=>r.sc&&r.sc[k]!=null&&all.push(r.sc[k])));
  const av=all.length?(all.reduce((a,b)=>a+b,0)/all.length).toFixed(1):"-";
  $("#stats").innerHTML=[["Total siswa",rows.length],["Mengerjakan",rows.filter(r=>r._s==="ujian").length],["Diblokir",rows.filter(r=>r._s==="lock").length],["Semua mapel selesai",rows.filter(r=>r._s==="done").length],["Rata-rata nilai",av]].map(x=>`<div><b>${x[1]}</b><span class="m">${x[0]}</span></div>`).join("");
- $("#tb").innerHTML=rows.filter(r=>(r.name||"").toLowerCase().includes(f)).sort((a,b)=>(b.ts||0)-(a.ts||0)).map(r=>{const t=stl[r._s]||stl.off,sc=r.sc||{},fn=r.fin||{},v=typeof r.vio==="object"&&r.vio?Object.values(r.vio).reduce((a,b)=>a+b,0):0,c=k=>sc[k]!=null?sc[k]+(fn[k]==="auto"?" ⚠":""):"-";
- return`<tr><td title="${esc((r.log||[]).join("; "))}">${esc(r.name)}</td><td><span class="st" style="background:${t[1]}">${t[0]}</span></td><td>${r.cur?SB[r.cur]||"-":"-"}</td><td>${r.prog||0}/60</td><td>${v}</td><td>${c("mat")}</td><td>${c("kim")}</td><td>${c("bio")}</td><td>${c("ind")}</td><td><b>${avg(sc)||"-"}</b></td><td><button data-d="${esc(r.id)}">Reset</button></td></tr>`}).join("")||`<tr><td colspan="11" class="m">Belum ada siswa.</td></tr>`}
+ $("#th").innerHTML="<tr><th>Nama</th><th>Status</th><th>Mapel</th><th>Progres</th><th>Langgar</th>"+ks.map(k=>`<th>${esc(SN(k))}</th>`).join("")+"<th>Rata²</th><th></th></tr>";
+ $("#tb").innerHTML=rows.filter(r=>(r.name||"").toLowerCase().includes(f)).sort((a,b)=>(b.ts||0)-(a.ts||0)).map(r=>{const t=stl[r._s]||stl.off,sc=r.sc||{},fn=r.fin||{},v=typeof r.vio==="object"&&r.vio?Object.values(r.vio).reduce((a,b)=>a+b,0):0;
+ return`<tr><td title="${esc((r.log||[]).join("; "))}">${esc(r.name)}</td><td><span class="st" style="background:${t[1]}">${t[0]}</span></td><td>${r.cur?esc(SN(r.cur)):"-"}</td><td>${r.prog||0}/${r.tot||0}</td><td>${v}</td>`+ks.map(k=>`<td>${sc[k]!=null?sc[k]+(fn[k]==="auto"?" ⚠":""):"-"}</td>`).join("")+`<td><b>${avg(sc)||"-"}</b></td><td><button data-d="${esc(r.id)}">Reset</button></td></tr>`}).join("")||`<tr><td colspan="${ks.length+7}" class="m">Belum ada siswa.</td></tr>`}
 $("#tb").onclick=e=>{const b=e.target.closest("[data-d]");if(b&&confirm("Hapus data siswa ini?"))del(b.dataset.d)};
 </script></body></html>
