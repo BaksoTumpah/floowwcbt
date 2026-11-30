@@ -102,7 +102,7 @@ Gunakan ^ untuk baris baru dalam soal. Baris berawalan # diabaikan. Jangan memak
 
 <script>
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const DEF_N={mat:"Matematika",fis:"Fisika",bin:"Bahasa Indonesia",pkn:"PPKn"};
+const DEF_N={mat:"Matematika",fis:"Fisika",bin:"Bahasa Indonesia",pkn:"PPKn",hin:"PA Hindu",bud:"PA Buddha",kri:"PA Kristen",kat:"PA Katolik",khu:"PA Khonghucu"};
 const DEF={
 mat:`k|AB|Perhatikan relasi-relasi dari himpunan A = {1, 2, 3} ke himpunan B = {p, q, r, s}. Pilih semua relasi yang merupakan fungsi dari A ke B!|Relasi I: 1 → p, 2 → q, 3 → r|Relasi II: 1 → p, 2 → p, 3 → q|Relasi III: 1 → p, 1 → q, 2 → r, 3 → s|Relasi IV: 1 → s, 2 → r (anggota 3 tidak memiliki pasangan)
 g|C|Daerah hasil (range) fungsi f(x) = x² − 4x + 3 dengan x ∈ R adalah …|y ≤ −1|y ≥ 1|y ≥ −1|y ≥ 3|y ≤ 3
@@ -248,7 +248,207 @@ s|S|Presiden dapat membekukan dan/atau membubarkan DPR.
 s|B|Setiap warga negara memiliki kedudukan yang sama di dalam hukum dan pemerintahan.
 s|B|Negara menjamin kemerdekaan penduduk untuk memeluk agama dan beribadat menurut agama dan kepercayaannya.
 s|B|Anggaran pendidikan dalam APBN dan APBD diprioritaskan sekurang-kurangnya dua puluh persen.
-s|S|Perubahan UUD dapat dilakukan oleh presiden seorang diri tanpa sidang MPR.`};
+s|S|Perubahan UUD dapat dilakukan oleh presiden seorang diri tanpa sidang MPR.`,
+hin:`g|D|Secara etimologis, kata Upaniṣad berasal dari upa, ni, dan ṣad yang berarti ....|melakukan persembahan api suci|mengembara mencari kebenaran|membaca mantra di tepi sungai suci|duduk dekat di bawah (kaki) guru untuk menerima ajaran rahasia
+g|A|Dalam pembagian isi Weda, Upaniṣad termasuk bagian ....|Jñāna Kāṇḍa (bagian pengetahuan) di akhir Weda|Itihāsa yang berisi kisah kepahlawanan|Karma Kāṇḍa yang berisi tata upacara|Saṁhitā yang berisi kumpulan mantra
+g|C|Karena terletak di akhir Weda dan memuat ajaran puncak, Upaniṣad juga disebut ....|Smṛti|Dharmaśāstra|Vedānta|Purāṇa
+g|B|Dalam ajaran Upaniṣad, percikan Brahman yang ada pada diri setiap makhluk hidup disebut ....|Māyā|Ātman|Karma|Prakṛti
+g|D|Mahāvākya Tat Tvam Asi mengandung makna ....|Tuhan dan manusia selamanya terpisah|segala perbuatan pasti berbuah|kebenaran akhirnya akan menang|engkau adalah itu, Ātman dan Brahman pada hakikatnya satu
+g|A|Mahāvākya Aham Brahmāsmi terdapat dalam kitab ....|Bṛhadāraṇyaka Upaniṣad|Aitareya Upaniṣad|Chāndogya Upaniṣad|Māṇḍūkya Upaniṣad
+g|C|Ajaran neti-neti (bukan ini, bukan itu) dalam Upaniṣad dimaksudkan untuk menunjukkan bahwa ....|Tuhan itu tidak ada|semua ritual harus ditinggalkan|Brahman tidak dapat dibatasi oleh sifat dan dijangkau oleh pikiran maupun kata-kata|Atman tidak dimiliki manusia
+g|B|Menurut Upaniṣad, mokṣa dicapai dengan ....|menyiksa diri dan menolak kehidupan|menyadari kesatuan Ātman dengan Brahman melalui pengetahuan sejati (jñāna)|mengumpulkan kekayaan sebanyak-banyaknya|menghafal seluruh mantra tanpa memahami
+g|D|Berikut ini yang termasuk Upaniṣad utama (Mukhya Upaniṣad) adalah ....|Manawa Dharmaśāstra|Sārasamuccaya|Ṛg Veda Saṁhitā|Chāndogya Upaniṣad
+g|A|Sad Darśana berarti ....|enam cara pandang (sistem filsafat) Hindu yang bersumber dari Weda|enam jenis yajña|enam kitab suci Weda|enam musuh dalam diri manusia
+g|C|Pendiri Nyāya Darśana adalah ....|Kapila|Kaṇāda|Gautama (Akṣapāda)|Patañjali
+g|B|Empat sumber pengetahuan benar (pramāṇa) dalam Nyāya adalah ....|brahmacāri, gṛhastha, wānaprastha, dan bhikṣuka|pratyakṣa, anumāna, upamāna, dan śabda|dharma, artha, kāma, dan mokṣa|yama, niyama, āsana, dan prāṇāyāma
+g|D|Ajaran pokok Vaiśeṣika yang dikembangkan Kaṇāda adalah ....|pembebasan dengan mengendalikan pikiran|kewajiban melaksanakan ritual Weda|alam berasal dari puruṣa dan prakṛti|realitas terdiri atas kategori (padārtha) dan alam tersusun dari atom (paramāṇu)
+g|A|Sāṁkhya mengajarkan dualisme realitas, yaitu ....|Puruṣa (kesadaran) dan Prakṛti (materi)|atom dan ruang|dharma dan adharma|sukha dan duḥkha
+g|C|Tiga guṇa dalam ajaran Sāṁkhya adalah ....|Utpatti, Sthiti, dan Pralīna|Dharma, Artha, dan Kāma|Sattwa, Rajas, dan Tamas|Satyam, Śiwam, dan Sundaram
+g|B|Menurut Yoga Sūtra Patañjali, yoga adalah ....|perdebatan filsafat tentang Brahman|pengendalian gejolak pikiran (citta vṛtti nirodha)|latihan fisik semata untuk kebugaran|pemujaan kepada dewa-dewa
+g|D|Urutan Aṣṭāṅga Yoga yang benar adalah ....|Niyama – Yama – Āsana – Prāṇāyāma – Pratyāhāra – Dhyāna – Dhāraṇā – Samādhi|Yama – Niyama – Prāṇāyāma – Āsana – Pratyāhāra – Dhāraṇā – Dhyāna – Samādhi|Yama – Niyama – Āsana – Pratyāhāra – Prāṇāyāma – Dhāraṇā – Dhyāna – Samādhi|Yama – Niyama – Āsana – Prāṇāyāma – Pratyāhāra – Dhāraṇā – Dhyāna – Samādhi
+g|A|Ajaran pokok Mīmāṁsā (Pūrva Mīmāṁsā) yang dikembangkan Jaiminī adalah ....|pelaksanaan dharma melalui ritual dan yajña sesuai Weda|teori atom sebagai dasar alam|pengetahuan tentang Brahman semata|dualisme puruṣa dan prakṛti
+g|C|Kitab dasar (sūtra) dari Vedānta Darśana adalah ....|Nyāya Sūtra|Yoga Sūtra|Brahma Sūtra karya Bādarāyaṇa|Mīmāṁsā Sūtra
+g|B|Hakikat Wiwaha menurut ajaran Hindu adalah ....|pesta pertemuan dua keluarga besar|ikatan lahir batin antara pria dan wanita sebagai suami istri yang disahkan secara agama untuk membentuk keluarga|perjanjian bisnis antara dua keluarga|kontrak sementara yang dapat diakhiri sesuka hati
+g|D|Tiga tujuan Wiwaha menurut ajaran Hindu adalah ....|Satya, Ahiṁsā, dan Brahmacarya|Dharma, Artha, dan Kāma|Dewa Yajña, Pitra Yajña, dan Manusa Yajña|Dharmasampati, Praja, dan Rati
+g|A|Keluarga sukinah adalah keluarga yang ....|bahagia dan sejahtera lahir batin berlandaskan dharma|kaya raya dan terkenal|tidak pernah menghadapi masalah|memiliki banyak anak
+g|C|Praja sebagai salah satu tujuan Wiwaha berarti ....|menambah jumlah anggota keluarga semata|mendapat kedudukan sosial|memperoleh keturunan yang suputra (anak berbudi luhur)|memperoleh harta warisan
+g|B|Dharmasampati sebagai tujuan Wiwaha berarti ....|suami istri hidup terpisah sesuai tugas|suami istri bersama-sama melaksanakan dharma (kewajiban suci)|suami istri saling bersaing dalam harta|pasangan hanya mengejar kesenangan
+g|D|Menurut ajaran Hindu, Wiwaha disaksikan oleh tiga saksi, yaitu ....|Raja Saksi, Menteri Saksi, dan Rakyat Saksi|Brahma Saksi, Wisnu Saksi, dan Siwa Saksi|Rsi Saksi, Pitra Saksi, dan Guru Saksi|Dewa Saksi, Manusa Saksi, dan Bhuta Saksi
+g|A|Tahap kehidupan (Catur Āśrama) tempat seseorang menjalani kehidupan berumah tangga adalah ....|Gṛhastha Āśrama|Bhikṣuka Āśrama|Wānaprastha Āśrama|Brahmacāri Āśrama
+g|C|Bentuk perkawinan yang paling dianjurkan (ideal) dalam Hindu adalah ....|Asura Wiwaha|Gandharwa Wiwaha|Brahma Wiwaha|Paisaca Wiwaha
+g|B|Dalam Catur Guru Bhakti, orang tua yang melahirkan dan membesarkan anak disebut ....|Guru Wisesa|Guru Rupaka|Guru Pengajian|Guru Swadhyāya
+g|D|Atma Kertih adalah upaya ....|menjaga kelestarian hutan|membersihkan sumber air danau|menjaga kelestarian laut|menyucikan Ātman (kesucian diri dan batin)
+g|A|Wana Kertih adalah upaya ....|menjaga kelestarian hutan|menyucikan roh leluhur|melestarikan sumber air danau|meningkatkan kualitas manusia
+k|ABC|Pilih semua pernyataan yang benar tentang Upaniṣad!|Terletak di bagian akhir Weda sehingga disebut Vedānta|Berisi ajaran filsafat tentang Brahman, Ātman, dan mokṣa|Berarti duduk dekat guru untuk menerima ajaran rahasia|Isinya terutama tata cara upacara kurban (Karma Kāṇḍa)|Termasuk kitab Smṛti, bukan Śruti
+k|ACD|Pilih semua pasangan darśana dan pendirinya yang benar!|Sāṁkhya – Kapila|Nyāya – Bādarāyaṇa|Mīmāṁsā – Jaiminī|Yoga – Patañjali|Vaiśeṣika – Gautama
+k|ABD|Pilih semua yang merupakan tujuan Wiwaha menurut ajaran Hindu!|Dharmasampati: bersama melaksanakan dharma|Rati: memperoleh kebahagiaan batin berdasarkan dharma|Memenuhi nafsu semata tanpa dharma|Praja: memperoleh keturunan suputra|Menumpuk harta sebanyak-banyaknya
+k|ACE|Pilih semua syarat Wiwaha yang sah menurut ajaran Hindu dan peraturan perkawinan!|Mendapat persetujuan kedua calon mempelai|Boleh dilakukan antara calon yang masih sedarah dekat|Dicatatkan sesuai peraturan perundang-undangan|Boleh tanpa persetujuan calon mempelai bila keluarga menghendaki|Dilaksanakan menurut hukum agama Hindu dan disahkan pemuka agama
+k|ABE|Pilih semua pasangan Sad Kertih dan maknanya yang benar!|Atma Kertih – penyucian Ātman|Jana Kertih – peningkatan kualitas manusia|Segara Kertih – pelestarian hutan|Wana Kertih – pelestarian laut|Danu Kertih – pelestarian danau dan sumber air
+m|BBSB|Perhatikan pernyataan tentang mahāvākya berikut!|Tat Tvam Asi terdapat dalam Chāndogya Upaniṣad.|Aham Brahmāsmi berarti “Aku adalah Brahman”.|Mahāvākya menyatakan bahwa Ātman dan Brahman berbeda dan tidak mungkin menyatu.|Ayam Ātmā Brahma terdapat dalam Māṇḍūkya Upaniṣad.
+m|BSBS|Perhatikan pernyataan tentang Sad Darśana berikut!|Nyāya menekankan logika dan cara memperoleh pengetahuan yang benar.|Sāṁkhya mengajarkan bahwa realitas hanya satu tanpa dualisme.|Yoga Darśana memuat delapan tahap yang disebut Aṣṭāṅga Yoga.|Mīmāṁsā disebut juga Uttara Mīmāṁsā.
+m|BBSS|Perhatikan pernyataan tentang bentuk-bentuk Wiwaha berikut!|Brahma Wiwaha: putri diserahkan kepada pria berbudi dan ahli Weda setelah dipinang dengan hormat.|Gandharwa Wiwaha: perkawinan atas dasar saling cinta tanpa restu orang tua.|Raksasa Wiwaha: dilakukan dengan restu penuh kedua keluarga.|Paisaca Wiwaha termasuk bentuk perkawinan yang dianjurkan.
+m|BSBS|Perhatikan pernyataan tentang kewajiban dalam keluarga sukinah berikut!|Catur Guru terdiri atas Guru Rupaka, Guru Pengajian, Guru Wisesa, dan Guru Swadhyāya.|Guru Wisesa adalah orang tua yang melahirkan dan membesarkan anak.|Berbakti kepada orang tua termasuk kewajiban anak dalam keluarga.|Mengurus rumah tangga hanya kewajiban istri, suami boleh lepas tangan.
+m|BBBS|Perhatikan pernyataan tentang Sad Kertih berikut!|Wana Kertih adalah upaya menjaga kelestarian hutan.|Segara Kertih berarti menjaga kesucian dan kelestarian laut.|Jagat Kertih bertujuan menjaga keharmonisan alam semesta.|Sad Kertih hanya mengatur hubungan manusia dengan manusia dan tidak menyangkut alam.`,
+bud:`g|A|Secara umum, Sīla berarti ....|moralitas atau perilaku bermoral sebagai dasar pembinaan diri|pemusatan pikiran|pembebasan dari kelahiran kembali|kebijaksanaan tertinggi
+g|C|Unsur Jalan Mulia Berunsur Delapan yang termasuk kelompok Sīla adalah ....|Ucapan Benar, Usaha Benar, dan Konsentrasi Benar|Usaha Benar, Perhatian Benar, dan Konsentrasi Benar|Ucapan Benar, Perbuatan Benar, dan Mata Pencaharian Benar|Pandangan Benar, Pikiran Benar, dan Perhatian Benar
+g|B|Kelompok Paññā (kebijaksanaan) dalam Jalan Mulia Berunsur Delapan terdiri dari ....|Mata Pencaharian Benar dan Konsentrasi Benar|Pandangan Benar dan Pikiran Benar|Usaha Benar dan Perhatian Benar|Ucapan Benar dan Perbuatan Benar
+g|D|Kelompok Samādhi (konsentrasi) dalam Jalan Mulia Berunsur Delapan terdiri dari ....|Pikiran Benar, Ucapan Benar, dan Perhatian Benar|Pandangan Benar, Pikiran Benar, dan Usaha Benar|Ucapan Benar, Perbuatan Benar, dan Mata Pencaharian Benar|Usaha Benar, Perhatian Benar, dan Konsentrasi Benar
+g|A|Sila pertama Pañcasīla Buddhis berisi latihan untuk ....|menghindari pembunuhan makhluk hidup|menghindari ucapan tidak benar|menghindari pengambilan barang yang tidak diberikan|menghindari minuman keras yang melemahkan kesadaran
+g|C|Menjauhi minuman keras dan narkoba termasuk dalam sila ke- ....|dua|satu|lima|tiga
+g|B|Berdana dan merawat orang tua dengan penuh kasih termasuk ....|Vāritta Sīla|Cāritta Sīla|Pātimokkha Sīla|Hīna Sīla
+g|D|Menahan diri untuk tidak mengambil barang milik orang lain termasuk ....|Cāritta Sīla|Paññā|Samādhi|Vāritta Sīla
+g|A|Latihan tambahan dalam Aṭṭhaṅga Sīla dibanding Pañcasīla adalah ....|tidak makan makanan setelah lewat tengah hari|menghindari pembunuhan|menghindari pencurian|menghindari ucapan tidak benar
+g|C|Dasa Sīla (sepuluh latihan sila) dijalankan oleh ....|setiap umat awam setiap hari|anak-anak sekolah minggu|sāmaṇera (calon bhikkhu)|penjaga vihara
+g|B|Urutan pelatihan dalam ajaran Buddha yang benar adalah ....|Paññā, Sīla, Samādhi|Sīla, Samādhi, Paññā|Paññā, Samādhi, Sīla|Samādhi, Sīla, Paññā
+g|D|Contoh penerapan Mata Pencaharian Benar adalah ....|berdagang senjata|memperdagangkan makhluk hidup|menjual minuman keras|bekerja atau berdagang secara jujur tanpa merugikan makhluk lain
+g|A|Kata Pūjā berarti ....|penghormatan|pengorbanan hewan|meditasi pandangan terang|permintaan kekayaan
+g|C|Āmisa Pūjā adalah penghormatan dengan cara ....|bermeditasi pandangan terang|melaksanakan ajaran Buddha dalam hidup|mempersembahkan benda seperti bunga, dupa, dan lilin|membaca Abhidhamma
+g|B|Belajar Dhamma dan bermeditasi merupakan contoh ....|Kathina|Paṭipatti Pūjā|Āmisa Pūjā|Pindapāta
+g|D|Persembahan bunga dalam puja melambangkan ....|kemakmuran|kebahagiaan abadi|kekuatan|ketidakkekalan (anicca) segala sesuatu
+g|A|Persembahan dupa atau wewangian dalam puja melambangkan ....|keharuman sīla dan perbuatan baik yang menyebar|kekuasaan|kemegahan|kekayaan
+g|C|Persembahan lilin atau pelita dalam puja melambangkan ....|kekuatan gaib|kemarahan|penerangan batin yang mengusir kegelapan kebodohan|panasnya api neraka
+g|B|Bacaan Namakkāra (Namo tassa Bhagavato Arahato Sammāsambuddhassa) bertujuan ....|mengusir roh jahat|menyatakan penghormatan kepada Sang Bhagavā, Arahant, Yang Telah Mencapai Penerangan Sempurna|memanggil roh leluhur|meminta berkah kepada para dewa
+g|D|Hari Waisak memperingati ....|pembentukan Sangha bhikkhunī|khotbah pertama kepada lima pertapa|persembahan jubah setelah Vassa|kelahiran, pencapaian penerangan sempurna, dan parinibbāna Buddha Gotama
+g|A|Hari Asadha memperingati ....|khotbah pertama Buddha (Dhammacakkappavattana Sutta) kepada lima pertapa|kelahiran Pangeran Siddhattha|parinibbāna Buddha|pencapaian penerangan sempurna
+g|C|Kathina adalah upacara ....|peringatan kelahiran Buddha|pembacaan Abhidhamma sepanjang malam|persembahan jubah kepada Sangha setelah masa Vassa|penahbisan sāmaṇera
+g|B|Semboyan Bhinneka Tunggal Ika terdapat dalam kitab ....|Nagarakertagama karya Mpu Prapanca|Kakawin Sutasoma karya Mpu Tantular|Arjunawiwaha karya Mpu Kanwa|Pararaton
+g|D|Raja India yang dalam prasastinya menganjurkan sikap saling menghormati antaragama adalah ....|Bimbisāra|Pasenadi|Ajātasattu|Asoka
+g|A|Pesan utama Kālāma Sutta bagi sikap dalam keberagaman adalah ....|tidak menerima sesuatu begitu saja, tetapi menyelidiki dan membuktikannya sendiri|hanya mempercayai kata guru|menolak ajaran orang lain|menerima semua ajaran tanpa memeriksa
+g|C|Empat sifat luhur (Brahmavihāra) adalah ....|sīla, samādhi, paññā, dan dāna|lobha, dosa, moha, dan māna|mettā, karuṇā, muditā, dan upekkhā|saddhā, viriya, sati, dan samādhi
+g|B|Sikap ramah dan tidak membeda-bedakan teman yang berbeda agama merupakan penerapan ....|dosa (kebencian)|mettā (cinta kasih universal)|lobha (keserakahan)|māna (kesombongan)
+g|D|Menanam pohon dan tidak membuang sampah sembarangan merupakan penerapan nilai Buddhis berupa ....|sikap acuh terhadap lingkungan|penyiksaan diri|keterikatan pada harta|mettā dan karuṇā terhadap semua makhluk dan lingkungan
+g|A|Pertapa Gotama mencapai penerangan sempurna di bawah pohon ....|Bodhi|Sāla|Jati|Kelapa
+g|C|Majjhima Paṭipadā (Jalan Tengah) berarti ....|hidup bermewah-mewahan|menyiksa diri agar suci|menghindari dua ekstrem, yaitu pemuasan nafsu dan penyiksaan diri|meninggalkan semua kegiatan
+k|ABD|Pilih semua pernyataan yang benar tentang Sīla!|Sīla menjadi dasar perkembangan Samādhi dan Paññā|Pañcasīla Buddhis adalah latihan kemoralan bagi umat awam|Sīla dijalankan karena takut dihukum oleh Tuhan|Ucapan Benar, Perbuatan Benar, dan Mata Pencaharian Benar termasuk kelompok Sīla|Sīla hanya wajib dijalankan oleh bhikkhu
+k|ABD|Pilih semua pernyataan yang benar tentang Hiri dan Ottappa!|Keduanya disebut Lokapāla Dhamma (pelindung dunia)|Hiri adalah rasa malu berbuat jahat|Ottappa adalah rasa senang melakukan perbuatan buruk|Ottappa adalah rasa takut terhadap akibat perbuatan jahat|Hiri adalah rasa bangga terhadap diri sendiri
+k|ACD|Pilih semua peristiwa yang terjadi pada hari Māgha Pūjā!|1.250 arahat berkumpul tanpa janji sebelumnya|Buddha membabarkan Dhammacakkappavattana Sutta kepada lima pertapa|Semua yang hadir adalah arahat dan ditahbiskan langsung oleh Buddha (Ehi Bhikkhu)|Buddha membabarkan Ovāda Pātimokkha|Buddha mencapai parinibbāna
+k|BCE|Pilih semua manfaat puja yang benar!|Menghapus akibat karma buruk tanpa perlu berbuat baik|Menumbuhkan keyakinan (saddhā)|Menenangkan pikiran|Membuat Buddha senang dan memberi kekayaan|Mengingatkan pada teladan dan ajaran Buddha
+k|ABD|Pilih semua contoh penerapan nilai Buddhis dalam keberagaman dan pelestarian lingkungan!|Tidak menebang pohon secara sembarangan|Bersikap mettā kepada teman yang berbeda agama|Membiarkan sampah menumpuk karena tidak berhubungan dengan Dhamma|Menjaga kebersihan lingkungan vihara dan sekitarnya|Menganggap agama sendiri paling benar dan merendahkan agama lain
+m|BSBS|Perhatikan pernyataan tentang Jalan Mulia Berunsur Delapan dan Pañcasīla berikut!|Sammā-vācā, Sammā-kammanta, dan Sammā-ājīva termasuk kelompok Sīla.|Sammā-diṭṭhi termasuk kelompok Samādhi.|Pāṇātipātā veramaṇī adalah latihan menghindari pembunuhan.|Pañcasīla Buddhis terdiri atas sepuluh latihan.
+m|BBBS|Perhatikan pernyataan tentang klasifikasi dan pelanggaran sila berikut!|Vāritta Sīla adalah menghindari perbuatan buruk.|Cāritta Sīla adalah melakukan perbuatan baik.|Mencuri termasuk pelanggaran sila kedua Pañcasīla.|Berbohong termasuk pelanggaran sila ketiga Pañcasīla.
+m|BBBS|Perhatikan pernyataan tentang puja dan budaya berikut!|Candi Borobudur merupakan warisan budaya Buddhis di Indonesia.|Pindapāta adalah tradisi bhikkhu menerima dana makanan dari umat.|Pradakkhiṇā dilakukan dengan mengelilingi objek suci searah jarum jam.|Kathina dirayakan sebelum masa Vassa.
+m|BSBS|Perhatikan pernyataan tentang keragaman dan moderasi berikut!|Kakawin Sutasoma memuat semboyan Bhinneka Tunggal Ika.|Mettā berarti membenci pihak yang berbeda keyakinan.|Raja Asoka mendukung sikap saling menghormati antaragama.|Kālāma Sutta mengajarkan agar menerima semua ajaran tanpa memeriksa.
+m|BBSB|Perhatikan pernyataan tentang pelestarian lingkungan berikut!|Membuang sampah sembarangan tidak sejalan dengan mettā dan karuṇā.|Buddha mencapai penerangan sempurna di bawah pohon Bodhi.|Pelestarian lingkungan tidak ada hubungannya dengan ajaran Buddha.|Menanam pohon dan merawat alam adalah perbuatan baik yang bermanfaat bagi banyak makhluk.`,
+kri:`g|C|Kebudayaan adalah ....|kebiasaan orang yang tidak beriman|hasil pekerjaan ilmuwan|hasil cipta, rasa, dan karsa manusia|peninggalan benda purbakala saja
+g|B|Mandat budaya yang diberikan Allah kepada manusia terdapat dalam ....|Keluaran 20:3|Kejadian 1:28|Roma 3:23|Yohanes 3:16
+g|D|Dalam mandat budaya, manusia berperan sebagai ....|penguasa yang bebas mengeksploitasi alam|pemilik mutlak bumi|penonton ciptaan|pengelola (penatalayan) ciptaan Allah
+g|A|Sikap iman Kristen yang tepat terhadap perkembangan Iptek adalah ....|menggunakannya secara bertanggung jawab untuk kemuliaan Allah dan kesejahteraan sesama|menggunakannya sesuka hati demi keuntungan pribadi|menolak semua teknologi karena dianggap duniawi|menganggap Iptek dapat menggantikan Allah
+g|C|“Ujilah segala sesuatu dan peganglah yang baik” terdapat dalam ....|Amsal 3:5|Filipi 4:13|1 Tesalonika 5:21|Mazmur 23:1
+g|B|Menurut Amsal 1:7, permulaan pengetahuan adalah ....|kekayaan|takut akan TUHAN|kecerdasan|pengalaman hidup
+g|D|Penggunaan gamelan atau wayang untuk memberitakan Injil merupakan contoh ....|pemurtadan|penolakan budaya|sinkretisme|kontekstualisasi
+g|A|Sinkretisme adalah ....|percampuran ajaran atau praktik iman Kristen dengan keyakinan lain sehingga kemurnian iman hilang|sikap menghargai budaya setempat|sikap menolak semua budaya|penggunaan alat musik daerah dalam ibadah
+g|C|Contoh dampak negatif Iptek bila disalahgunakan adalah ....|wawasan bertambah luas|komunikasi menjadi lebih mudah|kecanduan gawai dan penyebaran berita bohong (hoaks)|pengobatan penyakit lebih cepat
+g|B|Menurut Roma 12:2, orang percaya tidak boleh ....|mengembangkan budaya|menjadi serupa dengan dunia ini|menggunakan teknologi|belajar ilmu pengetahuan
+g|D|Menurut Kejadian 2:15, tugas manusia di taman Eden adalah ....|membangun menara yang tinggi|menaklukkan sesama manusia|menyembah ciptaan|mengusahakan dan memelihara taman itu
+g|A|Perumpamaan tentang talenta terdapat dalam ....|Matius 25:14-30|Matius 13:3-9|Lukas 15:11-32|Yohanes 10:1-18
+g|C|Dalam perumpamaan talenta, tuan membagikan talenta kepada tiga hamba sebanyak ....|sama banyak untuk setiap hamba|tiga, tiga, dan tiga talenta|lima, dua, dan satu talenta sesuai kemampuan masing-masing|sepuluh, lima, dan dua talenta
+g|B|Hamba yang menerima lima talenta ....|kehilangan talentanya|memperoleh laba lima talenta lagi|menukar talenta dengan harta lain|menyembunyikan talentanya
+g|D|Hamba yang menerima satu talenta ....|menjualnya kepada hamba lain|menggandakannya menjadi dua talenta|membagikannya kepada orang miskin|menyembunyikan talentanya dalam tanah
+g|A|Tuan menyebut hamba yang menyembunyikan talentanya sebagai hamba yang ....|jahat dan malas|bijaksana dan hemat|rendah hati dan sabar|baik dan setia
+g|C|Hamba yang mengembangkan talentanya menerima ....|hukuman dari tuannya|pengusiran dari rumah tuan|pujian dan tanggung jawab yang lebih besar dari tuannya|perintah untuk berhenti bekerja
+g|B|Menurut iman Kristen, talenta adalah ....|hasil kerja keras manusia semata|karunia atau kemampuan pemberian Allah yang harus dikembangkan dan dipertanggungjawabkan|milik pribadi yang bebas dipakai|kemampuan yang hanya dimiliki orang tertentu
+g|D|Hal yang menghalangi hamba bertalenta satu mengembangkan talentanya adalah ....|kekurangan modal|kurangnya waktu|larangan dari tuannya|rasa takut dan kemalasan
+g|A|Menurut 1 Petrus 4:10, karunia yang diterima dipakai untuk ....|melayani sesama sebagai pengurus yang baik dari kasih karunia Allah|bersaing dengan orang lain|mengumpulkan kekayaan|memamerkan kemampuan
+g|C|Sikap yang benar terhadap talenta orang lain adalah ....|meremehkan karunia orang lain|menyembunyikan talenta sendiri|bersyukur dan saling melengkapi seperti anggota-anggota satu tubuh|iri hati dan membandingkan diri
+g|B|Hedonisme adalah paham yang menjadikan ....|pelayanan sebagai kesenangan hidup|kesenangan atau kenikmatan sebagai tujuan utama hidup|kesederhanaan sebagai tujuan hidup|pekerjaan sebagai tujuan utama hidup
+g|D|Contoh gaya hidup hedonis adalah ....|berbagi dengan yang kekurangan|membeli barang sesuai kebutuhan|menabung untuk kebutuhan masa depan|membeli barang bermerek secara berlebihan demi gengsi dan kesenangan
+g|A|Keugaharian adalah sikap ....|hidup sederhana, secukupnya, dan mampu mengendalikan diri|menolak semua kenikmatan hidup|menumpuk harta untuk masa depan|hidup miskin dengan sengaja
+g|C|Ayat yang mengajarkan bahwa ibadah yang disertai rasa cukup memberi keuntungan besar adalah ....|Yohanes 3:16|Kejadian 1:1|1 Timotius 6:6|Mazmur 100:1
+g|B|Paulus menyatakan telah belajar ... dalam segala keadaan (Filipi 4:11).|menimbun harta|mencukupkan diri|menuntut hak|mengejar kesenangan
+g|D|Menurut Lukas 12:15, hidup seseorang tidak ditentukan oleh ....|kasih karunia Allah|kesetiaan kepada Tuhan|kebaikan hati kepada sesama|kelimpahan harta miliknya
+g|A|Orang kaya dalam Lukas 12:16-21 disebut bodoh karena ....|menimbun harta bagi diri sendiri tetapi tidak kaya di hadapan Allah|terlalu banyak bersedekah|bekerja terlalu keras|tidak memiliki lumbung
+g|C|Buah Roh yang menolong kita menghindari gaya hidup berlebihan adalah ....|kemurahan|damai sejahtera|penguasaan diri|kesetiaan
+g|B|Contoh penerapan keugaharian oleh pelajar adalah ....|mengikuti semua tren agar tidak ketinggalan|menyisihkan sebagian uang saku untuk membantu sesama|membeli gawai terbaru setiap ada model baru|berutang demi gaya hidup mewah
+k|ADE|Pilih semua sikap iman Kristen yang tepat terhadap budaya dan Iptek!|Menguji budaya dan Iptek dengan firman Tuhan|Menerima semua unsur budaya tanpa seleksi|Menolak seluruh kemajuan Iptek karena dianggap dosa|Menggunakan Iptek untuk melayani dan mensejahterakan sesama|Menjaga kelestarian alam sebagai pengelola ciptaan Allah
+k|ACD|Pilih semua pernyataan yang benar tentang talenta!|Talenta harus dikembangkan dan dipertanggungjawabkan|Hanya orang berbakat tertentu yang menerima talenta|Setiap orang memperoleh karunia dari Allah|Talenta diberikan menurut kemampuan setiap orang|Talenta cukup disimpan agar tidak hilang
+k|BCD|Pilih semua dampak hedonisme!|Hidup lebih bersyukur|Boros dan konsumtif|Tidak pernah merasa puas|Mengabaikan kepedulian pada sesama|Tumbuhnya rasa cukup
+k|BCE|Pilih semua ciri sikap keugaharian!|Mengikuti tren agar tidak dianggap ketinggalan|Bersyukur atas apa yang dimiliki|Berbagi dengan sesama|Menimbun harta sebanyak mungkin|Membeli barang sesuai kebutuhan
+k|BDE|Pilih semua pasangan ayat dan pokok ajarannya yang tepat!|Filipi 4:11 – anjuran mengejar kekayaan|Matius 25:14-30 – perumpamaan talenta|1 Petrus 4:10 – larangan memakai karunia untuk melayani|Lukas 12:15 – peringatan terhadap ketamakan|Kejadian 1:28 – mandat budaya
+m|BSBS|Perhatikan pernyataan tentang kebudayaan dan Iptek berikut!|Mandat budaya diberikan Allah kepada manusia sejak penciptaan.|Orang Kristen sebaiknya menolak semua produk budaya karena semuanya berdosa.|Teknologi adalah anugerah Allah yang dapat dipakai untuk kemuliaan-Nya.|Sinkretisme adalah sikap menerima budaya secara kritis sambil memelihara iman.
+m|BSBB|Perhatikan pernyataan tentang perumpamaan talenta berikut!|Hamba yang menerima satu talenta menyimpannya dan dicela tuannya.|Tuan membagikan talenta sama banyak kepada ketiga hamba.|Hamba yang menerima lima talenta memperoleh lima talenta lagi.|Hamba yang setia dalam perkara kecil dipercaya untuk tanggung jawab yang lebih besar.
+m|BSBS|Perhatikan pernyataan tentang hedonisme berikut!|Hedonisme berasal dari kata Yunani hēdonē yang berarti kesenangan.|Hedonisme sejalan dengan ajaran Kristen tentang rasa cukup.|Kitab Pengkhotbah menunjukkan bahwa mengejar kesenangan tanpa Allah akhirnya sia-sia.|Orang hedonis biasanya mudah merasa puas dan cukup.
+m|BSBS|Perhatikan pernyataan tentang keugaharian berikut!|Keugaharian berarti hidup sederhana dan secukupnya.|Keugaharian sama dengan hidup miskin dan menolak semua kenikmatan.|Penguasaan diri adalah salah satu buah Roh.|Berbagi dengan sesama tidak berkaitan dengan keugaharian.
+m|BSBB|Perhatikan pernyataan tentang ayat-ayat Alkitab berikut!|1 Tesalonika 5:21 menasihati kita menguji segala sesuatu dan memegang yang baik.|Lukas 12:15 mengajarkan agar kita menumpuk harta karena hidup bergantung pada kekayaan.|Amsal 1:7 menyatakan bahwa takut akan TUHAN adalah permulaan pengetahuan.|Dalam Filipi 4:11 Paulus belajar mencukupkan diri dalam segala keadaan.`,
+kat:`g|B|Kata “Gereja” berasal dari bahasa Yunani ekklesia yang berarti ....|rumah para imam|himpunan orang yang dipanggil (keluar)|kumpulan orang pandai|gedung tempat ibadat
+g|D|Gereja dalam arti yang sebenarnya adalah ....|lembaga sosial kemasyarakatan|hierarki: Paus, uskup, dan imam saja|gedung tempat beribadat|persekutuan umat beriman yang dipanggil Allah dalam Kristus
+g|A|Konsili Vatikan II berlangsung pada tahun ....|1962–1965|325|1869–1870|1545–1563
+g|C|Konsili Vatikan II dibuka oleh Paus ....|Paulus VI|Yohanes Paulus II|Yohanes XXIII|Pius XII
+g|B|Konstitusi Dogmatis Konsili Vatikan II tentang Gereja adalah ....|Dei Verbum|Lumen Gentium|Sacrosanctum Concilium|Gaudium et Spes
+g|D|Dokumen Gaudium et Spes membahas tentang ....|liturgi suci|wahyu ilahi|hubungan Gereja dengan agama non-Kristen|Gereja di dunia dewasa ini
+g|A|Gambaran Gereja sebagai Umat Allah menekankan bahwa ....|semua orang beriman, awam maupun tertahbis, sama-sama menjadi Gereja karena baptisan|imam lebih penting daripada umat|umat hanya penonton dalam Gereja|hanya hierarki yang disebut Gereja
+g|C|Sebelum Konsili Vatikan II, Gereja cenderung dipahami sebagai ....|persekutuan umat yang setara|komunitas yang terbuka dialog dengan dunia|lembaga hierarkis yang menekankan peran pemimpin (Paus, uskup, imam)|paguyuban umat tanpa pemimpin
+g|B|Dalam gambaran Gereja sebagai Tubuh Kristus, Kristus adalah ....|hamba umat|Kepala Gereja|salah satu anggota biasa|pendiri yang tidak lagi hadir
+g|D|Ayat yang menjadi dasar Yesus mendirikan Gereja di atas Petrus adalah ....|Matius 5:3|Lukas 2:11|Yohanes 3:16|Matius 16:18
+g|A|Gereja diperkenalkan kepada dunia secara nyata pada hari ....|Pentakosta (turunnya Roh Kudus)|Jumat Agung|Kenaikan Tuhan|Natal
+g|C|Perayaan Ekaristi dan sakramen-sakramen termasuk tugas Gereja ....|kenabian (kerygma)|rajawi (diakonia)|imamat (leiturgia)|persekutuan (koinonia)
+g|B|Kegiatan Gereja membantu korban bencana alam termasuk tugas ....|koinonia|diakonia (pelayanan)|leiturgia|kerygma
+g|D|Sikap Gereja Katolik terhadap agama lain setelah Konsili Vatikan II adalah ....|menganggap agama lain harus dihapuskan|menghindari kontak|menolak berdialog|terbuka dan menghargai nilai baik dan benar dalam agama lain melalui dialog
+g|A|Ciri hidup jemaat perdana menurut Kisah Para Rasul 2:42 adalah bertekun dalam ....|pengajaran para rasul, persekutuan, pemecahan roti, dan doa|perdagangan, pesta, dan perjalanan|penelitian, hiburan, dan olahraga|pemerintahan, perang, dan upacara
+g|C|Sifat-sifat Gereja menurut Syahadat Nicea-Konstantinopel adalah ....|satu, ekumenis, misioner, dan gembala|kudus, besar, kaya, dan jaya|satu, kudus, katolik, dan apostolik|satu, suci, rukun, dan setia
+g|B|“Satu Tuhan, satu iman, satu baptisan” (Efesus 4:5) menjadi dasar sifat Gereja yang ....|kudus|satu|katolik|apostolik
+g|D|Kesatuan Gereja diwujudkan antara lain melalui ....|penghindaran keberagaman|keseragaman budaya dalam segala hal|pemisahan diri bila berbeda pendapat|kebersamaan umat dalam iman, sakramen, dan kepemimpinan Paus serta para uskup
+g|A|Gereja disebut kudus terutama karena ....|Allah yang kudus (Kristus dan Roh Kudus) menguduskannya dan anggotanya dipanggil hidup kudus|bangunan gerejanya telah diberkati|jumlah umatnya sangat banyak|semua anggotanya tidak pernah berdosa
+g|C|Panggilan umat untuk hidup kudus didasarkan pada sabda ....|“Pergilah ke seluruh dunia dan beritakanlah Injil”|“Kasihilah musuhmu”|“Kuduslah kamu, sebab Aku kudus” (1 Petrus 1:16)|“Berjaga-jagalah, sebab kamu tidak tahu harinya”
+g|B|Kata “katolik” berasal dari bahasa Yunani katholikos yang berarti ....|kota Roma|umum, universal, atau menyeluruh|bersih|kuno
+g|D|Amanat “jadikanlah semua bangsa murid-Ku” (Matius 28:19) menunjukkan Gereja bersifat ....|apostolik|kudus|satu|katolik
+g|A|Perwujudan sifat katolik dalam kehidupan sehari-hari adalah ....|menerima dan melayani semua orang tanpa membedakan suku, ras, dan budaya|membatasi pergaulan pada suku sendiri|hanya melayani sesama umat|menolak budaya setempat
+g|C|Gereja disebut apostolik karena ....|dibangun di kota Yerusalem saja|didirikan oleh raja|dibangun atas dasar para rasul, ajarannya bersumber dari para rasul, dan dipimpin penerus mereka|hanya dipimpin kaum awam
+g|B|Kata rasul (apostolos) berarti ....|orang yang dipilih menjadi raja|orang yang diutus|orang yang berdoa|orang yang dibaptis
+g|D|Menurut Efesus 2:20, batu penjuru Gereja adalah ....|Petrus|Paulus|para uskup|Kristus Yesus
+g|A|Penerus para rasul dalam Gereja Katolik adalah ....|Paus dan para uskup|semua umat awam|para biarawan|para katekis
+g|C|Perwujudan sifat apostolik dalam hidup sehari-hari adalah ....|mengabaikan ajaran Gereja|menunggu orang lain mewartakan|ikut mewartakan Injil lewat kesaksian hidup dan setia pada ajaran Gereja|menutup diri dari orang lain
+g|B|Gerakan yang mengupayakan persatuan semua orang Kristen disebut ....|dialog antaragama|ekumene|evangelisasi|inkulturasi
+g|D|Seorang siswa Katolik menghormati teman yang berbeda suku dan agama serta mau bekerja sama dengan mereka. Sikap ini mewujudkan sifat Gereja yang ....|apostolik|satu dalam budaya|kudus|katolik
+k|BCE|Pilih semua pernyataan yang benar tentang paham Gereja menurut Konsili Vatikan II!|Gereja hanya terdiri dari Paus dan para imam|Gereja adalah Tubuh Kristus|Gereja terbuka untuk berdialog dengan agama lain|Gereja hanyalah gedung ibadat|Gereja adalah Umat Allah
+k|ABC|Pilih semua pasangan dokumen Konsili Vatikan II dan isinya yang benar!|Lumen Gentium – Konstitusi Dogmatis tentang Gereja|Gaudium et Spes – Gereja di dunia dewasa ini|Sacrosanctum Concilium – Konstitusi tentang Liturgi Suci|Dei Verbum – hubungan Gereja dengan agama-agama bukan Kristiani|Nostra Aetate – Konstitusi tentang Liturgi Suci
+k|ACE|Pilih semua pasangan tugas Gereja dan perwujudannya yang benar!|Rajawi – melayani dan menggembalakan umat|Rajawi – menguasai umat secara otoriter|Imamat – menguduskan umat lewat liturgi dan sakramen|Kenabian – mengurus administrasi paroki|Kenabian – mewartakan Injil
+k|ABE|Pilih semua pasangan sifat Gereja dan dasarnya yang benar!|Apostolik – Efesus 2:20|Satu – Efesus 4:5|Kudus – seluruh anggota Gereja bebas dari dosa|Katolik – Gereja hanya diperuntukkan bagi satu bangsa|Katolik – Matius 28:19
+k|ABE|Pilih semua contoh perwujudan sifat Gereja dalam hidup sehari-hari!|Menghormati teman yang berbeda suku dan agama (katolik)|Aktif berdoa dan menerima sakramen (kudus)|Menganggap hanya budaya sendiri yang layak masuk Gereja|Menolak bekerja sama dengan umat paroki lain (merusak kesatuan)|Ikut mewartakan kasih lewat kesaksian hidup (apostolik)
+m|BSBS|Perhatikan pernyataan tentang makna Gereja berikut!|Gereja berarti kumpulan orang yang dipanggil Allah.|Konsili Vatikan II diadakan pada abad ke-16.|Gereja disebut Umat Allah karena dipilih dan dipanggil Allah.|Gereja hanya terdiri dari para imam dan uskup.
+m|BBSB|Perhatikan pernyataan tentang Konsili Vatikan II berikut!|Konsili Vatikan II berlangsung pada tahun 1962–1965.|Lumen Gentium membahas tentang Gereja.|Gaudium et Spes membahas tentang liturgi suci.|Konsili Vatikan II membuka diri untuk berdialog dengan dunia modern dan agama lain.
+m|BSBS|Perhatikan pernyataan tentang sifat-sifat Gereja berikut!|Satu, kudus, katolik, dan apostolik adalah empat sifat Gereja.|“Katolik” berarti Gereja hanya untuk umat di kota Roma.|Apostolik berarti Gereja dibangun atas dasar para rasul.|Gereja disebut kudus karena semua anggotanya tidak pernah berdosa.
+m|BSBB|Perhatikan pernyataan tentang tugas Gereja berikut!|Karya amal bagi kaum miskin termasuk diakonia.|Perayaan Ekaristi termasuk tugas kenabian.|Mewartakan Injil termasuk tugas kenabian.|Tugas rajawi berarti Gereja melayani seperti Kristus Raja yang datang untuk melayani.
+m|BBBS|Perhatikan pernyataan tentang perwujudan sifat Gereja berikut!|Gerakan ekumene bertujuan mempersatukan umat Kristiani.|Menghormati keberagaman suku dan budaya mewujudkan sifat katolik.|Kesaksian hidup yang baik merupakan perwujudan sifat apostolik.|Sifat satu berarti semua umat harus sama dalam budaya dan bahasa.`,
+khu:`g|D|Kitab Daxue (Ajaran Besar) termasuk dalam kelompok kitab ....|Wu Jing (Lima Kitab Suci)|Yi Jing|Chun Qiu|Si Shu (Empat Kitab)
+g|A|Kitab Daxue diteruskan atau disusun oleh murid Kongzi bernama ....|Zengzi|Mengzi|Zi Si|Yan Hui
+g|C|Tiga prinsip (San Gang Ling) Kitab Daxue adalah ....|Xiao, Ti, dan Zhong|Ren, Yi, dan Li|Ming Ming De, Qin Min, dan Zhi Yu Zhi Shan|Ge Wu, Zhi Zhi, dan Cheng Yi
+g|B|Ming Ming De berarti ....|menghindari pergaulan|menegakkan dan menggemilangkan kebajikan yang gemilang|mengumpulkan kekayaan|menguasai orang lain
+g|D|Qin Min berarti ....|menguasai rakyat|menarik pajak dari rakyat|menjauhi rakyat|mengasihi rakyat dan membimbing sesama menuju kebajikan
+g|A|Prinsip “berhenti pada puncak kebaikan” dalam bahasa Mandarin disebut ....|Zhi Yu Zhi Shan|Qin Min|Xiu Shen|Ming Ming De
+g|C|Butir pertama dari Delapan Butir (Ba Tiao Mu) Daxue adalah ....|Xiu Shen (membina diri)|Zheng Xin (meluruskan hati)|Ge Wu (meneliti hakikat segala sesuatu)|Qi Jia (mengatur keluarga)
+g|B|Setelah Zheng Xin (meluruskan hati), butir berikutnya adalah ....|Zhi Zhi (mencapai pengetahuan)|Xiu Shen (membina diri)|Zhi Guo (mengatur negara)|Qi Jia (mengatur keluarga)
+g|D|Menurut Daxue, pokok bagi semua orang, dari raja hingga rakyat jelata, adalah ....|kekuasaan|kekayaan|keturunan|pembinaan diri (Xiu Shen)
+g|A|Junzi adalah ....|orang berbudi luhur (susilawan) yang menempuh jalan kebajikan|orang berkuasa|orang yang paling kaya|orang yang tidak pernah salah
+g|C|Menurut Lunyu, Junzi memahami Yi (kebenaran), sedangkan Xiaoren memahami ....|kebajikan|kesusilaan|keuntungan|kebenaran
+g|B|Lima kebajikan utama (Wu Chang) adalah ....|Xiao, Ti, Zhong, Xin, dan Li|Ren, Yi, Li, Zhi, dan Xin|Zhi, Xin, Lian, Chi, dan Xiao|Ren, Xiao, Ti, Zhong, dan Yi
+g|D|Cheng Yi dalam Delapan Butir Daxue berarti ....|mengatur keluarga|membina diri|meluruskan hati|memantapkan tekad (ketulusan niat)
+g|A|Contoh pembinaan diri yang dapat dilakukan pelajar adalah ....|rajin belajar, jujur, dan mengendalikan emosi|membalas dendam pada teman|menunda belajar sampai ujian tiba|mencontek agar nilai tinggi
+g|C|Zhi Zhi (mencapai pengetahuan) dicapai melalui ....|Zhi Guo|Qi Jia|Ge Wu (meneliti hakikat segala sesuatu)|Ping Tianxia
+g|B|Xiao berarti ....|kesetiaan kepada negara|bakti, terutama kepada orang tua|kesopanan dalam upacara|kebijaksanaan
+g|D|Kitab yang secara khusus membahas laku bakti adalah ....|Zhong Yong|Meng Zi|Daxue|Xiao Jing
+g|A|Berbakti kepada orang tua tidak cukup hanya merawat secara jasmani, tetapi harus disertai ....|rasa hormat dan kasih yang tulus|kepatuhan buta|ucapan manis|pemberian harta
+g|C|Lima hubungan sosial (Wu Lun) meliputi ayah-anak, pemimpin-bawahan, suami-istri, kakak-adik, dan ....|pedagang-pembeli|dokter-pasien|kawan atau sahabat|tetangga
+g|B|Dasar hubungan ayah dan anak dalam Wu Lun adalah ....|ketaatan|kasih sayang|kewibawaan|kesetiaan
+g|D|Dasar hubungan antar kawan dalam Wu Lun adalah ....|keturunan|kepentingan|kewibawaan|saling percaya (Xin)
+g|A|Berbakti kepada Tian (Tuhan) diwujudkan dengan ....|beriman dan menjalankan Dao (Jalan Suci) dalam hidup|memuja benda-benda|mengorbankan sesama manusia|menolak ajaran Nabi
+g|C|Tian Ming Zhi Wei Xing berarti ....|Tian tidak pernah bersabda|Manusia berkuasa atas Tian|Firman Tian itulah yang dinamakan watak sejati|Watak manusia ditentukan keturunan
+g|B|Menurut Mengzi, setelah mencintai orang tua dan mengasihi rakyat, manusia hendaknya ....|mengabaikan alam|menyayangi segala makhluk dan alam|menjauhi makhluk lain|menguasai alam
+g|D|Prinsip Ji suo bu yu, wu shi yu ren (apa yang diri sendiri tidak inginkan, jangan diberikan kepada orang lain) disebut ....|Xiao|Zhong|Xin|Shu (tepa selira)
+g|A|Kebajikan tertinggi dalam ajaran Kongzi yang berarti cinta kasih adalah ....|Ren|Zhi|Li|Yi
+g|C|Zhong berarti ....|tahu malu|hormat kepada kakak|setia dan tulus dengan segenap hati|dapat dipercaya
+g|B|Ti dalam Delapan Kebajikan (Ba De) berarti ....|tahu malu|hormat dan rendah hati kepada kakak atau yang lebih tua|setia kepada pemimpin|bakti kepada orang tua
+g|D|Li dalam Lima Kebajikan (Wu Chang) berarti ....|kebijaksanaan|dapat dipercaya|kebenaran|kesusilaan (tata krama dan upacara)
+g|A|Sembahyang kepada leluhur dalam ajaran Khonghucu merupakan wujud ....|bakti dan terima kasih dengan mengenang jasa leluhur|pemujaan benda|kewajiban tanpa makna|permintaan arwah memberi kekayaan
+k|ACE|Pilih semua pasangan butir Daxue dan maknanya yang benar!|Ge Wu – meneliti hakikat segala sesuatu|Zheng Xin – mengatur keluarga|Xiu Shen – membina diri|Zhi Guo – mendamaikan dunia|Qi Jia – mengatur keluarga
+k|ABE|Pilih semua pernyataan yang benar tentang Junzi!|Junzi terus belajar dan memperbaiki diri|Junzi berpegang pada Yi (kebenaran)|Junzi mengejar keuntungan semata|Junzi hanya diperuntukkan bagi bangsawan|Junzi mengutamakan pembinaan diri
+k|BDE|Pilih semua pasangan kebajikan Wu Chang dan maknanya yang benar!|Li – kebijaksanaan|Yi – kebenaran|Xin – kesusilaan|Zhi – bijaksana|Ren – cinta kasih
+k|BCD|Pilih semua contoh laku bakti yang benar!|Menjauhi orang tua setelah dewasa dan mandiri|Mengenang leluhur melalui sembahyang|Menjaga nama baik keluarga dengan perilaku mulia|Merawat orang tua dengan hormat|Menuruti kehendak orang tua walaupun salah tanpa memberi nasihat
+k|ABE|Pilih semua contoh penerapan hubungan baik dengan Tian, sesama, dan alam!|Menerapkan Shu (tepa selira) dalam bergaul|Beriman kepada Tian dan menjalankan Dao|Mengeksploitasi alam semaunya|Hanya mementingkan kepentingan diri sendiri|Menyayangi alam dan makhluk hidup lain
+m|BSBS|Perhatikan pernyataan tentang Kitab Daxue berikut!|Daxue termasuk kelompok Si Shu (Empat Kitab).|Tiga prinsip Daxue adalah Ren, Yi, dan Li.|Xiu Shen menjadi pokok bagi semua orang, dari raja hingga rakyat jelata.|Ge Wu adalah butir terakhir dari Delapan Butir Daxue.
+m|BBSS|Perhatikan pernyataan tentang Junzi berikut!|Junzi adalah orang berbudi luhur yang berpegang pada kebenaran.|Xiaoren digambarkan mengutamakan keuntungan pribadi.|Seseorang dapat menjadi Junzi hanya karena keturunan bangsawan.|Pembinaan diri tidak diperlukan karena manusia sudah sempurna sejak lahir.
+m|BSBB|Perhatikan pernyataan tentang laku bakti berikut!|Xiao Jing adalah kitab yang membahas bakti.|Berbakti cukup dengan memberi makan orang tua tanpa rasa hormat.|Wu Lun adalah lima hubungan sosial.|Dalam Wu Lun, hubungan antar kawan didasari saling percaya (Xin).
+m|BBBS|Perhatikan pernyataan tentang hubungan dengan Tian dan alam berikut!|Tian Ming Zhi Wei Xing bermakna Firman Tian itulah yang dinamakan watak sejati.|Sembahyang leluhur merupakan wujud pengenangan jasa dan bakti.|Menurut Mengzi, kasih dimulai dari keluarga lalu meluas kepada rakyat dan makhluk lain.|Umat Khonghucu boleh merusak alam karena manusia penguasa mutlak.
+m|BBSB|Perhatikan pernyataan tentang kebajikan berikut!|Ren berarti cinta kasih.|Shu berarti tepa selira, yaitu tidak melakukan kepada orang lain apa yang tidak diinginkan.|Zhong berarti dapat dipercaya, sedangkan Xin berarti setia.|Li berarti kesusilaan.`};
 
 /* ---------- parser soal & penilaian ---------- */
 const L5="ABCDE";
@@ -271,7 +471,7 @@ function qs(q,a){if(a==null)return 0;
 const dn=a=>a!=null&&(Array.isArray(a)?a.some(v=>v!=null):a!=="");
 
 /* ---------- konfigurasi (mapel, waktu, soal) ---------- */
-let CFG={subs:Object.fromEntries(Object.keys(DEF).map(k=>[k,{n:DEF_N[k],d:120,t:DEF[k]}]))};
+let CFG={agm:1,subs:Object.fromEntries(Object.keys(DEF).map(k=>[k,{n:DEF_N[k],d:120,t:DEF[k]}]))};
 const CID="zz-config",SN=k=>(CFG.subs[k]||{}).n||k;
 
 /* ---------- penyimpanan (Firebase REST / Claude db / lokal) ---------- */
@@ -286,7 +486,7 @@ const put=(id,o)=>{if(useFB)return fbPut(id,o);if(db)db.collection("sess").doc(i
 const del=id=>{if(useFB)return fbDel(id);if(db)db.collection("sess").doc(id).delete().catch(()=>{});else{const m=LS("cbt_s")||{};delete m[id];LS("cbt_s",m)}};
 function watch(cb){if(useFB){const f=()=>fbList().then(cb).catch(()=>{});f();return setInterval(f,4000)}if(db)return db.collection("sess").onSnapshot(s=>cb(s.docs.map(d=>({id:d.id,...d.data()}))),()=>{});const f=()=>cb(Object.entries(LS("cbt_s")||{}).map(([id,o])=>({id,...o})));f();return setInterval(f,3000)}
 let LEG=false;
-function cfgLoad(cb){const done=o=>{if(o&&o.cfg&&o.cfg.subs&&Object.keys(o.cfg.subs).length)CFG=o.cfg;["kim","bio","ind"].forEach(k=>{if(CFG.subs[k]){delete CFG.subs[k];LEG=true}});cb&&cb()};
+function cfgLoad(cb){const done=o=>{if(o&&o.cfg&&o.cfg.subs&&Object.keys(o.cfg.subs).length)CFG=o.cfg;if(!CFG.agm){CFG.agm=1;["hin","bud","kri","kat","khu"].forEach(k=>{if(!CFG.subs[k])CFG.subs[k]={n:DEF_N[k],d:120,t:DEF[k]}})}["kim","bio","ind"].forEach(k=>{if(CFG.subs[k]){delete CFG.subs[k];LEG=true}});cb&&cb()};
  if(useFB)fetch(`${FU}/${CID}?key=${FB.key}`).then(r=>r.json()).then(d=>done(d.fields&&JSON.parse(d.fields.j.stringValue))).catch(()=>done());
  else if(db)db.collection("sess").doc(CID).get().then(d=>done(d.exists?d.data():null)).catch(()=>done());
  else done((LS("cbt_s")||{})[CID])}
