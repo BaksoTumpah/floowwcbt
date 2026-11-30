@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Flooww CBT Test</title>
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Flooww CBT Test</title>
 <style>
 :root{--bg:#f2f5fb;--c:#fff;--t:#16213a;--m:#667089;--p:#3b5bdb;--ok:#2f9e44;--bad:#e03131;--b:#d9e0f0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1424;--c:#18203a;--t:#e8ecf8;--m:#94a0c0;--p:#748ffc;--b:#2a3558}}
@@ -275,11 +275,20 @@ const LS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k))
 const put=(id,o)=>{if(useFB)return fbPut(id,o);if(db)db.collection("sess").doc(id).set(o).catch(()=>{});else{const m=LS("cbt_s")||{};m[id]=o;LS("cbt_s",m)}};
 const del=id=>{if(useFB)return fbDel(id);if(db)db.collection("sess").doc(id).delete().catch(()=>{});else{const m=LS("cbt_s")||{};delete m[id];LS("cbt_s",m)}};
 function watch(cb){if(useFB){const f=()=>fbList().then(cb).catch(()=>{});f();return setInterval(f,4000)}if(db)return db.collection("sess").onSnapshot(s=>cb(s.docs.map(d=>({id:d.id,...d.data()}))),()=>{});const f=()=>cb(Object.entries(LS("cbt_s")||{}).map(([id,o])=>({id,...o})));f();return setInterval(f,3000)}
-function cfgLoad(cb){const done=o=>{if(o&&o.cfg&&o.cfg.subs&&Object.keys(o.cfg.subs).length)CFG=o.cfg;cb&&cb()};
+let LEG=false;
+function cfgLoad(cb){const done=o=>{if(o&&o.cfg&&o.cfg.subs&&Object.keys(o.cfg.subs).length)CFG=o.cfg;["kim","bio","ind"].forEach(k=>{if(CFG.subs[k]){delete CFG.subs[k];LEG=true}});cb&&cb()};
  if(useFB)fetch(`${FU}/${CID}?key=${FB.key}`).then(r=>r.json()).then(d=>done(d.fields&&JSON.parse(d.fields.j.stringValue))).catch(()=>done());
  else if(db)db.collection("sess").doc(CID).get().then(d=>done(d.exists?d.data():null)).catch(()=>done());
  else done((LS("cbt_s")||{})[CID])}
 const cfgSave=()=>put(CID,{cfg:CFG,ts:Date.now()});
+const nkey=n=>n.trim().toLowerCase().replace(/\s+/g," ");
+const hsh=s=>{let h=5381;for(const c of s)h=(h*33^c.charCodeAt(0))>>>0;return h.toString(36)};
+const sid=n=>{const k=nkey(n);return (k.replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,30)||"siswa")+"-"+hsh(k)};
+function shuf(n){const a=[...Array(n).keys()],r=new Uint32Array(n);(crypto.getRandomValues?crypto.getRandomValues(r):r.forEach((_,x)=>r[x]=Math.random()*4e9));for(let x=n-1;x>0;x--){const y=r[x]%(x+1);[a[x],a[y]]=[a[y],a[x]]}return a}
+function getDoc(id,cb){const f=o=>cb(o||null);
+ if(useFB)fetch(`${FU}/${encodeURIComponent(id)}?key=${FB.key}`).then(r=>r.json()).then(d=>f(d.fields&&JSON.parse(d.fields.j.stringValue))).catch(()=>f());
+ else if(db)db.collection("sess").doc(id).get().then(d=>f(d.exists?d.data():null)).catch(()=>f());
+ else f((LS("cbt_s")||{})[id])}
 
 /* ---------- state siswa ---------- */
 let me=null,inExam=false,locked=false,cur=null,QS=[],i=0,last=0,fsOK=false,fsFail=false,grace=0,fsAct=false,tI,hI,sT;
@@ -289,21 +298,24 @@ const cnt=()=>Object.values(me.ans).reduce((a,x)=>a+x.filter(dn).length,0);
 const tot=()=>Object.values(me.ans).reduce((a,x)=>a+x.length,0);
 const allDone=()=>{const ks=Object.keys(CFG.subs);return ks.length>0&&ks.every(k=>me.fin[k])};
 const avg=sc=>{const v=Object.keys(CFG.subs).filter(k=>sc&&sc[k]!=null).map(k=>sc[k]);return v.length?+(v.reduce((a,b)=>a+b,0)/v.length).toFixed(1):0};
-const score=k=>{const Q=parse(me.qt[k]),a=me.ans[k]||[];return Q.length?+(Q.reduce((s,q,n)=>s+qs(q,a[n]),0)*100/Q.length).toFixed(1):0};
-function sync(){me.ts=Date.now();LS("cbt_me",me);put(me.id,{name:me.name,st:allDone()?"done":inExam?(locked?"lock":"ujian"):"pilih",cur:cur||"",vio:me.vio,log:me.log,ts:me.ts,prog:cnt(),tot:tot(),sc:me.sc,fin:me.fin})}
+const score=k=>{const b=parse(me.qt[k]),o=me.ord[k],Q=o&&o.length===b.length?o.map(x=>b[x]):b,a=me.ans[k]||[];return Q.length?+(Q.reduce((s,q,n)=>s+qs(q,a[n]),0)*100/Q.length).toFixed(1):0};
+function sync(){me.ts=Date.now();LS("cbt_me",me);put(me.id,{name:me.name,st:allDone()?"done":inExam?(locked?"lock":"ujian"):"pilih",cur:cur||"",vio:me.vio,log:me.log,ts:me.ts,prog:cnt(),tot:tot(),sc:me.sc,fin:me.fin,ans:me.ans,t0:me.t0,d:me.d,ord:me.ord})}
 const isFS=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
 const fsReq=()=>{const e=document.documentElement,f=e.requestFullscreen||e.webkitRequestFullscreen;fsOK=!!f;fsFail=false;try{const p=f&&f.call(e);if(p&&p.catch)p.catch(()=>{fsFail=true})}catch(x){fsFail=true}};
 const startHB=()=>{clearInterval(hI);hI=setInterval(()=>{if(me&&!allDone())sync()},10000)};
 
 /* ---------- login & pilih mapel ---------- */
-function route(){if(!me){show("login");return}$("#wm").textContent=(me.name+" · ").repeat(300);$("#pw").textContent="Memuat daftar mapel…";$("#pc").innerHTML="";show("pick");
+function route(){$("#wm").textContent="";if(!me){show("login");return}$("#pw").textContent="Memuat daftar mapel…";$("#pc").innerHTML="";show("pick");
  cfgLoad(()=>{if(allDone())showDone();else{renderPick();show("pick")}})}
 const old=LS("cbt_me");
-if(old&&old.fin&&old.qt&&old.ans){me=old;startHB()}
+if(old&&old.fin&&old.qt&&old.ans&&old.ord){me=old;startHB()}
 route();
-$("#go").onclick=()=>{const n=$("#nm").value.trim();if(n.length<2){$("#nm").focus();return}
- me={id:n.toLowerCase().replace(/\W+/g,"-")+"-"+Math.random().toString(36).slice(2,6),name:n,ans:{},fin:{},vio:{},t0:{},d:{},qt:{},sc:{},log:[]};
- sync();startHB();route()};
+$("#go").onclick=()=>{const n=$("#nm").value.trim().replace(/\s+/g," ");if(n.length<2){$("#nm").focus();return}
+ const id=sid(n);$("#go").disabled=true;
+ cfgLoad(()=>getDoc(id,o=>{$("#go").disabled=false;const ok=o&&o.ans&&o.fin&&o.t0&&o.ord;
+  me=ok?{id,name:o.name||n,ans:o.ans,fin:o.fin,vio:o.vio||{},t0:o.t0,d:o.d||{},ord:o.ord,qt:{},sc:o.sc||{},log:o.log||[]}:{id,name:n,ans:{},fin:{},vio:{},t0:{},d:{},ord:{},qt:{},sc:{},log:[]};
+  Object.keys(me.t0).forEach(k=>{if(!me.fin[k]&&CFG.subs[k])me.qt[k]=CFG.subs[k].t});
+  if(ok)me.log.push("Login ulang");sync();startHB();route()}))};
 function renderPick(){$("#pw").textContent="Halo, "+me.name+". Pilih mata pelajaran yang akan dikerjakan.";
  $("#pc").innerHTML=Object.keys(CFG.subs).map(k=>{const s=CFG.subs[k],f=me.fin[k],dm=me.d[k]||s.d||120,nq=parse(me.qt[k]||s.t).length,t=f?`Selesai · Nilai ${me.sc[k]}${f==="auto"?" (otomatis)":""}`:me.t0[k]?"Belum selesai · waktu terus berjalan":"Belum dikerjakan";
  return`<div class="card row sp"><div><b>${esc(s.n)}</b><div class="m">${nq} soal · ${dm} menit · ${t}</div></div>${f||!nq?"":`<button class="pri" data-k="${esc(k)}">${me.t0[k]?"Lanjutkan":"Mulai"}</button>`}</div>`}).join("")||`<div class="card m">Belum ada mapel.</div>`}
@@ -312,8 +324,9 @@ $("#pc").onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;const k=b
 /* ---------- ujian per mapel ---------- */
 function startExam(k){const s=CFG.subs[k];if(!s)return;const res=!!me.t0[k];
  if(!res){me.t0[k]=Date.now();me.d[k]=s.d||120;me.qt[k]=s.t;me.vio[k]=0}
- cur=k;QS=parse(me.qt[k]);if(!me.ans[k]||me.ans[k].length!==QS.length)me.ans[k]=Array(QS.length).fill(null);
- i=0;grace=Date.now()+4000;fsAct=isFS();inExam=true;locked=false;history.pushState(0,"");
+ const base=parse(me.qt[k]);if(!me.ord[k]||me.ord[k].length!==base.length){me.ord[k]=shuf(base.length);me.ans[k]=Array(base.length).fill(null)}
+ QS=me.ord[k].map(x=>base[x]);cur=k;if(!me.ans[k]||me.ans[k].length!==QS.length)me.ans[k]=Array(QS.length).fill(null);
+ i=0;grace=Date.now()+4000;fsAct=isFS();inExam=true;locked=false;for(let x=0;x<3;x++)history.pushState(0,"");$("#wm").textContent=(me.name+" · ").repeat(300);
  $("#who").textContent=me.name+" · "+SN(k);show("exam");render();sync();clearInterval(tI);tI=setInterval(tick,1000);tick();
  if(res)setTimeout(()=>vio("Keluar/memuat ulang halaman",true),600)}
 function grid(){$("#grid").innerHTML=QS.map((_,n)=>`<button class="g ${dn(A()[n])?"d":""} ${n==i?"on":""}" data-n="${n}">${n+1}</button>`).join("");
@@ -354,17 +367,22 @@ addEventListener("blur",()=>{if(inExam&&!locked&&Date.now()>grace){document.body
 addEventListener("focus",()=>{if(!locked)document.body.classList.remove("hid")});
 const fsChg=()=>{if(isFS()){fsAct=true;return}if(inExam&&fsAct){fsAct=false;vio("Keluar layar penuh")}};
 document.addEventListener("fullscreenchange",fsChg);document.addEventListener("webkitfullscreenchange",fsChg);
-setInterval(()=>{if(inExam&&!locked&&fsOK&&!fsFail&&!isFS()&&Date.now()>grace){fsAct=false;vio("Keluar layar penuh")}},700);
+setInterval(()=>{if(!inExam||locked||Date.now()<grace)return;
+ if(fsOK&&!fsFail&&!isFS()){fsAct=false;vio("Keluar layar penuh");return}
+ if(!document.hasFocus()){vio("Fokus layar hilang");return}
+ if(fsOK&&isFS()&&document.activeElement.tagName!=="INPUT"&&innerHeight<screen.height*0.88)vio("Layar tidak penuh")},600);
+document.addEventListener("touchstart",e=>{if(inExam&&e.touches.length>1)e.preventDefault()},{passive:false});
+["gesturestart","gesturechange"].forEach(t=>document.addEventListener(t,e=>{if(inExam)e.preventDefault()}));
 addEventListener("beforeprint",()=>vio("Mencoba mencetak"));
-addEventListener("popstate",()=>{if(inExam)history.pushState(0,"")});
+addEventListener("popstate",()=>{if(inExam){history.pushState(0,"");history.pushState(0,"");vio("Tombol Back")}});
 addEventListener("beforeunload",e=>{if(inExam){e.preventDefault();e.returnValue=""}});
 ["contextmenu","copy","cut","paste","dragstart","selectstart"].forEach(t=>document.addEventListener(t,e=>{if(inExam&&!(t==="selectstart"&&e.target.tagName==="INPUT"))e.preventDefault()}));
 function shot(){try{navigator.clipboard.writeText(" ")}catch(e){}document.body.classList.add("hid");vio("Screenshot/PrintScreen")}
 document.addEventListener("keyup",e=>{if(inExam&&e.key==="PrintScreen")shot()});
 document.addEventListener("keydown",e=>{if(!inExam)return;const k=e.key.toLowerCase(),c=e.ctrlKey||e.metaKey;
  if(k==="printscreen"){e.preventDefault();shot();return}
- if(k==="f12"||(c&&e.shiftKey&&["i","j","c","s"].includes(k))||(e.metaKey&&e.shiftKey)){e.preventDefault();vio("Tombol terlarang (DevTools/Screenshot)");return}
- if(c&&["u","s","p","c","v","x","a","f","r"].includes(k)||k==="f5"||k==="meta"||k==="os"||(e.altKey&&k==="tab")){e.preventDefault();if(k==="meta"||k==="os"||k==="tab")vio("Tombol Windows/Alt+Tab")}});
+ if(k==="f12"||k==="f11"||(c&&e.shiftKey&&["i","j","c","s"].includes(k))||(e.metaKey&&e.shiftKey)){e.preventDefault();vio("Tombol terlarang (DevTools/Screenshot)");return}
+ if(c&&["u","s","p","c","v","x","a","f","r","w","t","n","l","d","h","j","g","o","k","e"].includes(k)||k==="f5"||k==="meta"||k==="os"||(e.altKey&&k==="tab")){e.preventDefault();if(k==="meta"||k==="os"||k==="tab")vio("Tombol Windows/Alt+Tab")}});
 setInterval(()=>{if(inExam&&!locked&&fsAct&&isFS()&&Date.now()>grace&&(outerWidth-innerWidth>200||outerHeight-innerHeight>300))vio("DevTools terdeteksi")},2000);
 
 /* ---------- admin ---------- */
@@ -373,7 +391,8 @@ document.querySelectorAll(".ttl").forEach(t=>t.onclick=()=>{const n=Date.now();c
 $("#ac").onclick=()=>{$("#am").style.display="none"};
 $("#al").onclick=()=>{if($("#au").value==="110610"&&$("#ap").value==="110610"){$("#am").style.display="none";$("#au").value=$("#ap").value="";openAdmin()}else $("#ae").textContent="Username atau password salah."};
 function openAdmin(){show("admin");$("#mode").textContent=useFB?"Mode: Firebase (online)":db?"Mode: Claude db":"Mode: LOKAL (hanya perangkat ini)";
- cfgLoad(()=>{renderSl();draw()});un=watch(r=>{rows=r.filter(x=>x.id!==CID);draw()});clearInterval(aI);aI=setInterval(draw,5000)}
+ cfgLoad(()=>{if(LEG){LEG=false;cfgSave()}renderSl();draw()});window.LD=window.LD||{};
+ un=watch(r=>{r.filter(x=>x.id!==CID&&x.tot==null&&!window.LD[x.id]).forEach(x=>{window.LD[x.id]=1;del(x.id)});rows=r.filter(x=>x.id!==CID&&x.tot!=null);draw()});clearInterval(aI);aI=setInterval(draw,5000)}
 const closeAdmin=()=>{typeof un==="function"?un():clearInterval(un);clearInterval(aI)};
 $("#ax").onclick=()=>{closeAdmin();route()};
 $("#rd").onclick=()=>{if(confirm("Hapus data ujian di perangkat ini agar siswa baru bisa masuk?")){try{localStorage.removeItem("cbt_me")}catch(e){}me=null;clearInterval(hI);$("#nm").value="";closeAdmin();route()}};
