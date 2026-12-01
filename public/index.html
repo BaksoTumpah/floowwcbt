@@ -99,6 +99,9 @@ pre{white-space:pre-wrap;font-size:12px;background:var(--soft);padding:10px;bord
 .g.d{background:var(--br);color:#fff;border-color:var(--br)}
 :root[data-theme="dark"] .g.d,:root:not([data-theme="light"]) .g.d{color:#06232b}
 @media(prefers-color-scheme:light){:root:not([data-theme="dark"]) .g.d{color:#fff}}
+.g.r,.g.d.r{background:var(--wn);border-color:var(--wn);color:#1d1400}
+.lg3{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:12.5px;color:var(--mut);margin-top:12px}.lg3 span{display:inline-flex;align-items:center;gap:6px}.lg3 i{width:12px;height:12px;border-radius:3px;border:1.5px solid var(--line);display:inline-block}.lg3 .d i{background:var(--br);border-color:var(--br)}.lg3 .r i{background:var(--wn);border-color:var(--wn)}
+#rgb{display:flex;align-items:center;gap:10px;width:100%;justify-content:flex-start;background:var(--sf);color:var(--ink);border:1.5px solid var(--line);min-height:46px;margin:0 0 4px}#rgb .ck{width:22px;height:22px;border-radius:6px;border:2px solid var(--mut);display:grid;place-items:center;flex:none}#rgb.on{border-color:var(--wn);background:color-mix(in srgb,var(--wn) 14%,var(--sf))}#rgb.on .ck{background:var(--wn);border-color:var(--wn)}#rgb.on .ck::after{content:"";width:6px;height:11px;border:solid #1d1400;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
 .g.on{outline:2px solid var(--ink);outline-offset:2px}
 .xn{display:flex;justify-content:space-between;gap:10px;position:sticky;bottom:0;background:var(--bg);padding:12px 0;margin-top:8px}
 .xn button{min-width:130px;min-height:46px}
@@ -201,8 +204,9 @@ summary{cursor:pointer}.lg{font-size:12.5px;color:var(--mut);margin:6px 0;paddin
  <div class="xh"><svg class="mk" aria-hidden="true"><use href="#lgm"/></svg><div class="xi"><b id="who"></b><div class="m" id="vc"></div></div>
   <button id="nlb" aria-label="Buka daftar soal">Daftar soal</button><div class="xt" id="xt"><small>Sisa waktu</small><b id="tm">--:--</b></div></div>
  <div class="card q"><div class="m" id="qn"></div><h2 id="qt"></h2><div id="opts"></div></div>
+ <button id="rgb" type="button" data-r="1" aria-pressed="false"><span class="ck"></span>Ragu-ragu</button>
  <div class="xn"><button id="pv">Sebelumnya</button><button id="nx" class="pri">Berikutnya</button></div>
- <div id="nl" class="ov"><div class="card"><div class="hd"><h2>Daftar soal</h2><button id="nlc">Tutup</button></div><div class="row" id="grid"></div><button id="sub">Selesaikan mapel ini</button></div></div>
+ <div id="nl" class="ov"><div class="card"><div class="hd"><h2>Daftar soal</h2><button id="nlc">Tutup</button></div><div class="row" id="grid"></div><div class="lg3"><span class="d"><i></i>Terjawab</span><span class="r"><i></i>Ragu-ragu</span><span><i></i>Belum dijawab</span></div><button id="sub">Selesaikan mapel ini</button></div></div>
 </div>
 
 <div id="done" class="scr">
@@ -704,7 +708,7 @@ function getDoc(id,cb){const f=o=>cb(o||null);
 /* ---------- state siswa ---------- */
 let me=null,inExam=false,locked=false,cur=null,QS=[],i=0,last=0,fsOK=false,fsFail=false,grace=0,fsAct=false,tI,hI,sT,sending=false,pend=null,pendAuto=false,lockMode="warn",lastWhy="",hc=0,PTAB="todo";
 const show=id=>{document.querySelectorAll(".scr").forEach(e=>e.style.display="none");$("#"+id).style.display="block";scrollTo(0,0)};
-const A=()=>me.ans[cur];
+const A=()=>me.ans[cur];const DB=()=>((me.dbt=me.dbt||{})[cur]=me.dbt[cur]||[]);
 const cnt=()=>Object.values(me.ans).reduce((a,x)=>a+x.filter(dn).length,0);
 const tot=()=>Object.values(me.ans).reduce((a,x)=>a+x.length,0);
 const allDone=()=>{const ks=vks(me.kls,me.fin,me.t0);return ks.length>0&&ks.every(k=>me.fin[k])};
@@ -760,7 +764,7 @@ function startExam(k){const s=CFG.subs[k];if(!s)return;const res=!!me.t0[k];
  i=0;grace=Date.now()+4000;fsAct=isFS();inExam=true;locked=false;for(let x=0;x<3;x++)history.pushState(0,"");$("#wm").textContent=(me.name+" · ").repeat(300);
  $("#who").textContent=SN(k);show("exam");render();sync();clearInterval(tI);tI=setInterval(tick,1000);tick();
  if(res)setTimeout(()=>vio("Keluar/memuat ulang halaman",true),600)}
-function grid(){$("#grid").innerHTML=QS.map((_,n)=>`<button class="g ${dn(A()[n])?"d":""} ${n==i?"on":""}" data-n="${n}">${n+1}</button>`).join("");
+function grid(){$("#grid").innerHTML=QS.map((_,n)=>`<button class="g ${dn(A()[n])?"d":""} ${DB()[n]?"r":""} ${n==i?"on":""}" data-n="${n}">${n+1}</button>`).join("");
  $("#vc").textContent=`${me.name}: pelanggaran ${me.vio[cur]||0} dari 3, terjawab ${A().filter(dn).length} dari ${QS.length}`;const vn=me.vio[cur]||0;$("#vc").className="m"+(vn?" vbad":"");document.querySelector(".xh").classList.toggle("vw",vn>0)}
 function render(){const q=QS[i],a=A()[i],lab=(o,j)=>`<b>${L5[j]}.</b> ${esc(o)}`;
  $("#qn").textContent=`${SN(cur)}, soal ${i+1} dari ${QS.length}`;$("#qt").innerHTML=esc(q.q).replace(/\n/g,"<br>");let h="";
@@ -769,10 +773,11 @@ function render(){const q=QS[i],a=A()[i],lab=(o,j)=>`<b>${L5[j]}.</b> ${esc(o)}`
  else if(q.t==="i")h=`<input id="isi" placeholder="Ketik jawabanmu di sini" value="${esc(a||"")}" autocomplete="off">`;
  else if(q.t==="s")h=["B","S"].map(v=>`<button class="opt ${a===v?"on":""}" data-s="${v}">${v==="B"?"Benar":"Salah"}</button>`).join("");
  else h=q.o.map((o,j)=>`<div class="ms"><div class="mq">${"abcdefgh"[j]}. ${esc(o)}</div><div class="mo">${["B","S"].map(v=>`<button class="opt ${a&&a[j]===v?"on":""}" data-m="${j}${v}">${v==="B"?"Benar":"Salah"}</button>`).join("")}</div></div>`).join("");
- $("#opts").innerHTML=h;grid();const ls=i===QS.length-1;$("#nx").textContent=ls?"Selesai":"Berikutnya";$("#nx").classList.toggle("fin",ls)}
+ $("#opts").innerHTML=h;grid();$("#rgb").classList.toggle("on",!!DB()[i]);$("#rgb").setAttribute("aria-pressed",!!DB()[i]);const ls=i===QS.length-1;$("#nx").textContent=ls?"Selesai":"Berikutnya";$("#nx").classList.toggle("fin",ls)}
 $("#exam").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||locked||sending||!inExam)return;const q=QS[i],d=b.dataset;
  if(d.j!=null)A()[i]=+d.j;
  else if(d.c!=null){const c=+d.c,a=A()[i]||[];A()[i]=a.includes(c)?a.filter(x=>x!==c):[...a,c].sort()}
+ else if(d.r){DB()[i]=!DB()[i]}
  else if(d.s)A()[i]=d.s;
  else if(d.m){const a=A()[i]||Array(q.o.length).fill(null);a[+d.m[0]]=d.m[1];A()[i]=a}
  else if(d.n!=null){i=+d.n;$("#nl").style.display="none";render();return}else return;
