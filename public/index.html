@@ -288,7 +288,7 @@ img,svg,video{max-width:100%}
    <details style="margin:8px 0"><summary class="m">Edit teks mentah / tempel banyak soal sekaligus</summary><textarea id="edx" rows="8" spellcheck="false"></textarea></details>
    <div class="row"><button id="eds" class="pri">Simpan soal</button><button id="edc">Tutup</button></div>
    <div class="m" id="edm" style="margin-top:6px"></div></div>
-  <details style="margin-top:10px"><summary class="m">Format file soal (satu soal per baris)</summary><pre>g|B|Pertanyaan|Opsi A|Opsi B|Opsi C|Opsi D|Opsi E     pilihan ganda, kunci B
+  <details style="margin-top:10px"><summary class="m">Format file soal (satu soal per baris)</summary><div style="margin:8px 0"><button id="cpf" type="button">Salin format</button> <span class="m" id="cpm"></span></div><pre id="fmt">g|B|Pertanyaan|Opsi A|Opsi B|Opsi C|Opsi D|Opsi E     pilihan ganda, kunci B
 k|ACD|Pertanyaan|Opsi A|Opsi B|Opsi C|Opsi D          pilihan ganda kompleks, kunci A, C, D
 i|3;3 m/s2|Pertanyaan                                 isian singkat, kunci boleh lebih dari satu (pisah ;)
 s|B|Pernyataan                                        benar/salah satu pernyataan, kunci B atau S
@@ -927,6 +927,8 @@ $("#sl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
  else if(b.dataset.x&&confirm("Hapus mapel "+SN(b.dataset.x)+" beserta soalnya?")){delete CFG.subs[b.dataset.x];cfgSave();renderSl();$("#ed").style.display="none"}});
 $("#ksn").onclick=()=>{$("#kso").style.display="none"};
 $("#ksy").onclick=()=>{const sb=CFG.subs[ksK];if(sb){const v=[...document.querySelectorAll("#ksl [data-ks]")].filter(x=>x.checked).map(x=>x.dataset.ks);if(v.length)sb.kl=v;else delete sb.kl;cfgSave();renderSl()}$("#kso").style.display="none"};
+$("#cpf").onclick=async()=>{const t=$("#fmt").textContent,m=$("#cpm");let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){try{const a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0;top:0;left:0";document.body.appendChild(a);a.select();ok=document.execCommand("copy");a.remove()}catch(x){}}
+ m.style.color=ok?"var(--ok)":"var(--bad)";m.textContent=ok?"Format tersalin.":"Gagal menyalin. Blok teks lalu salin manual.";setTimeout(()=>m.textContent="",2500)};
 $("#nsa").onclick=()=>{const n=$("#nsn").value.trim();if(!n)return;CFG.subs["m"+Date.now().toString(36)]={n,d:120,t:""};$("#nsn").value="";cfgSave();renderSl()};
 $("#edf").onchange=async e=>{const f=e.target.files[0];if(f){$("#edx").value=await f.text();edDirty=true;EP=0;renderQ();$("#edm").textContent="File dimuat ("+parse($("#edx").value).length+" soal valid). Klik Simpan Soal."}};
 $("#edk").onchange=()=>{const nv=$("#edk").value;if(edDirty&&!confirm("Perubahan yang belum disimpan akan hilang. Lanjut ganti kelas?")){$("#edk").value=EC;return}EC=nv;const sb=CFG.subs[edK];$("#edx").value=EC?((sb.c||{})[EC]||""):sb.t;edDirty=false;EP=0;$("#eq").value="";renderQ();$("#edh").textContent=EC?"Soal khusus "+KN(EC)+". Jika dikosongkan, kelas ini memakai soal umum.":"Soal umum dipakai semua kelas yang tidak punya soal khusus.";$("#edm").textContent=parse($("#edx").value).length+" soal pada pilihan ini."};
