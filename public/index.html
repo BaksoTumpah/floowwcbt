@@ -227,6 +227,7 @@ summary{cursor:pointer}.lg{font-size:12.5px;color:var(--mut);margin:6px 0;paddin
    <button data-tab="nl">Rekap nilai</button>
    <button data-tab="mp">Mapel &amp; bank soal</button>
    <button data-tab="kl">Data kelas</button>
+   <button data-tab="pw">Akun pengawas</button>
   </nav>
   <div class="sf"><button id="rd">Reset perangkat ini</button><button id="ax">Keluar</button></div>
  </aside>
@@ -277,6 +278,14 @@ i|3;3 m/s2|Pertanyaan                                 isian singkat, kunci boleh
 s|B|Pernyataan                                        benar/salah satu pernyataan, kunci B atau S
 m|BSB|Pertanyaan|Pernyataan a|Pernyataan b|Pernyataan c   benar/salah beberapa pernyataan
 Gunakan ^ untuk baris baru dalam soal. Baris berawalan # diabaikan. Jangan memakai tanda | di dalam teks.</pre></details></div>
+  </section>
+  <section id="tab-pw" style="display:none">
+   <div class="card"><div class="hd"><h2>Akun pengawas</h2></div>
+    <div class="m">Buat pasangan username dan password untuk tiap pengawas. Pengawas login lewat form login admin yang sama dan dapat memakai panel ini, kecuali menu Akun pengawas. Bisa membuat banyak akun.</div>
+    <div class="tw" id="pw-list" style="margin-top:8px"></div>
+    <div class="row" style="margin-top:12px"><input id="pwu" placeholder="Username baru" autocomplete="off" autocapitalize="off" style="max-width:220px;margin:0"><input id="pwp" type="text" placeholder="Password baru" autocomplete="off" style="max-width:220px;margin:0"><button id="pwa" class="pri">Tambah pengawas</button></div>
+    <div class="m" id="pwm" style="margin-top:8px;min-height:20px"></div>
+   </div>
   </section>
   <section id="tab-kl" style="display:none">
    <div class="card"><div class="hd"><h2>Daftar kelas</h2></div>
@@ -851,9 +860,24 @@ setInterval(()=>{if(inExam&&!locked&&fsAct&&isFS()&&Date.now()>grace&&(outerWidt
 let ck=[],rows=[],un=null,aI,edK=null;
 document.querySelectorAll(".ttl").forEach(t=>t.onclick=()=>{const n=Date.now();ck=ck.filter(x=>n-x<2500);ck.push(n);if(ck.length>=5){ck=[];$("#am").style.display="flex";$("#au").focus()}});
 $("#ac").onclick=()=>{$("#am").style.display="none"};
-$("#al").onclick=()=>{if($("#au").value==="110610"&&$("#ap").value==="110610"){$("#am").style.display="none";$("#au").value=$("#ap").value="";openAdmin()}else $("#ae").textContent="Username atau password salah."};
+const sha=async t=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,"0")).join("");
+let ROLE="admin";const pwKey=(a,u,p)=>sha(a+"|"+u.toLowerCase()+"|"+p);
+const loginOK=r=>{ROLE=r;$("#am").style.display="none";$("#au").value=$("#ap").value="";$("#ae").textContent="";openAdmin()};
+$("#al").onclick=()=>{const u=$("#au").value.trim(),p=$("#ap").value;$("#ae").textContent="";
+ if(u==="110610"&&p==="110610"){loginOK("admin");return}
+ cfgLoad(async()=>{try{const a=(CFG.pw||[]).find(x=>x.u.toLowerCase()===u.toLowerCase());if(a&&await pwKey(a.s,a.u,p)===a.h)loginOK("pengawas");else $("#ae").textContent="Username atau password salah."}catch(e){$("#ae").textContent="Username atau password salah."}})};
+function renderPw(){const L=CFG.pw||[];$("#pw-list").innerHTML=L.length?`<table class="dt"><thead><tr><th>No</th><th>Username</th><th>Dibuat</th><th>Aksi</th></tr></thead><tbody>${L.map((x,i)=>`<tr><td>${i+1}</td><td><b>${esc(x.u)}</b></td><td class="m">${x.t?new Date(x.t).toLocaleString("id-ID"):"-"}</td><td style="white-space:nowrap"><button data-pc="${esc(x.u)}">Ganti password</button> <button data-px="${esc(x.u)}" class="bad">Hapus</button></td></tr>`).join("")}</tbody></table>`:`<div class="m">Belum ada akun pengawas.</div>`}
+const rndS=()=>[...crypto.getRandomValues(new Uint8Array(8))].map(b=>b.toString(16).padStart(2,"0")).join("");
+$("#pwa").onclick=async()=>{const u=$("#pwu").value.trim(),p=$("#pwp").value,m=$("#pwm");m.style.color="var(--bad)";
+ if(u.length<3){m.textContent="Username minimal 3 karakter.";return}if(/\s/.test(u)){m.textContent="Username tidak boleh memakai spasi.";return}if(p.length<4){m.textContent="Password minimal 4 karakter.";return}
+ if(u==="110610"||(CFG.pw||[]).some(x=>x.u.toLowerCase()===u.toLowerCase())){m.textContent="Username sudah dipakai.";return}
+ const sl=rndS();CFG.pw=(CFG.pw||[]).concat({u,s:sl,h:await pwKey(sl,u,p),t:Date.now()});cfgSave();renderPw();$("#pwu").value=$("#pwp").value="";m.style.color="var(--ok)";m.textContent="Akun "+u+" ditambahkan. Catat passwordnya, tidak bisa dilihat lagi."};
+$("#pw-list").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.px){if(confirm("Hapus akun pengawas "+b.dataset.px+"?")){CFG.pw=(CFG.pw||[]).filter(x=>x.u!==b.dataset.px);cfgSave();renderPw()}}
+ else if(b.dataset.pc){const a=(CFG.pw||[]).find(x=>x.u===b.dataset.pc),n=prompt("Password baru untuk "+b.dataset.pc+" (minimal 4 karakter):");if(a&&n&&n.length>=4){a.s=rndS();a.h=await pwKey(a.s,a.u,n);cfgSave();alert("Password "+a.u+" diganti.")}else if(n)alert("Password minimal 4 karakter.")}});
 function openAdmin(){show("admin");$("#mode").textContent=useFB?"Mode: Firebase (online)":db?"Mode: Claude db":"Mode: LOKAL (hanya perangkat ini)";
- cfgLoad(()=>{if(LEG){LEG=false;cfgSave()}renderSl();renderKl();fillKf();draw()});window.LD=window.LD||{};
+ const pb=document.querySelector('#nv [data-tab="pw"]');pb.style.display=ROLE==="admin"?"":"none";if(ROLE!=="admin"&&$("#tab-pw").style.display!=="none")document.querySelector('#nv [data-tab="dash"]').click();
+ cfgLoad(()=>{if(LEG){LEG=false;cfgSave()}renderPw();renderSl();renderKl();fillKf();draw()});window.LD=window.LD||{};
  un=watch(r=>{r.filter(x=>x.id!==CID&&x.tot==null&&!window.LD[x.id]).forEach(x=>{window.LD[x.id]=1;del(x.id)});rows=r.filter(x=>x.id!==CID&&x.tot!=null);draw()});clearInterval(aI);aI=setInterval(draw,5000)}
 const closeAdmin=()=>{typeof un==="function"?un():clearInterval(un);clearInterval(aI)};
 $("#ax").onclick=()=>{closeAdmin();route()};
@@ -905,7 +929,7 @@ function renderQ(){const raw=$("#edx").value,f=$("#eq").value.toLowerCase(),all=
 $("#ep").onclick=e=>{const b=e.target.closest("[data-pg]");if(b){EP+=+b.dataset.pg;renderQ()}};
 $("#el").onclick=e=>{const b=e.target.closest("[data-qd]");if(!b||!confirm("Hapus soal ini dari daftar? (Klik Simpan Soal untuk menyimpan)"))return;const ls=$("#edx").value.split("\n");ls.splice(+b.dataset.qd,1);$("#edx").value=ls.join("\n");renderQ();edDirty=true;$("#edm").textContent="Perubahan belum disimpan. Klik Simpan Soal."};
 $("#eq").oninput=()=>{EP=0;renderQ()};$("#edx").oninput=()=>{renderQ();edDirty=true;$("#edm").textContent="Perubahan belum disimpan. Klik Simpan Soal."};
-const PT={dash:["Dashboard","Ringkasan pelaksanaan ujian"],mon:["Monitoring ujian","Pantau peserta secara langsung"],nl:["Rekap nilai","Nilai seluruh peserta per mata pelajaran"],mp:["Mapel & bank soal","Atur mapel, durasi, dan soal ujian"],kl:["Data kelas","Atur daftar kelas untuk siswa"]};
+const PT={dash:["Dashboard","Ringkasan pelaksanaan ujian"],mon:["Monitoring ujian","Pantau peserta secara langsung"],nl:["Rekap nilai","Nilai seluruh peserta per mata pelajaran"],mp:["Mapel & bank soal","Atur mapel, durasi, dan soal ujian"],kl:["Data kelas","Atur daftar kelas untuk siswa"],pw:["Akun pengawas","Kelola username dan password pengawas"]};
 $("#nv").onclick=e=>{const b=e.target.closest("[data-tab]");if(!b)return;const t=b.dataset.tab;document.querySelectorAll("#nv [data-tab]").forEach(x=>x.classList.toggle("on",x===b));Object.keys(PT).forEach(k=>$("#tab-"+k).style.display=k===t?"block":"none");$("#pt").textContent=PT[t][0];$("#ps").textContent=PT[t][1];scrollTo(0,0)};
 
 /* daftar siswa */
