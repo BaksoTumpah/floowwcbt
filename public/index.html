@@ -123,7 +123,6 @@ pre{white-space:pre-wrap;font-size:12px;background:var(--soft);padding:10px;bord
 .rc button{width:100%;background:#fff;color:#a61e24;border:0;font-weight:700;font-size:16px;padding:14px;border-radius:8px}
 .spin{width:40px;height:40px;border:4px solid var(--line);border-top-color:var(--br);border-radius:50%;margin:0 auto 12px;animation:rot 1s linear infinite}@keyframes rot{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.spin{animation-duration:3s}}
-#wm{position:fixed;inset:0;pointer-events:none;z-index:40;opacity:.06;overflow:hidden;font-weight:700;font-size:18px;line-height:60px;transform:rotate(-20deg);word-break:break-all}
 /* admin */
 #admin.scr{max-width:none;padding:0;margin:0}
 .ad{display:flex;min-height:100vh}
@@ -320,9 +319,8 @@ Gunakan ^ untuk baris baru dalam soal. Baris berawalan # diabaikan. Jangan memak
 <div id="snd" class="ov"><div class="card" style="max-width:440px;width:100%;text-align:center"><div class="spin" id="spn"></div><h2 id="sndt">Mengirim jawaban…</h2><p id="sndm" class="m"></p><button id="sndr" class="pri" style="display:none">Coba kirim lagi</button></div></div>
 <div id="lock" class="ov red"><div class="rc"><div class="ri">!</div><h1 id="lt">Peringatan kecurangan</h1><div class="rn" id="ln"></div><div class="rm" id="lm"></div><p id="lh"></p><button id="lb">Saya mengerti, lanjutkan ujian</button></div></div>
 
-<div id="am" class="ov"><div class="card"><div class="brand sm" style="margin-bottom:12px"><svg class="mk" aria-hidden="true"><use href="#lgm"/></svg><span>Login admin</span></div><input id="au" placeholder="Username" autocomplete="off"><input id="ap" type="password" placeholder="Password"><div class="m" id="ae" style="color:var(--bad);min-height:20px"></div>
+<div id="am" class="ov"><div class="card"><div class="brand sm" style="margin-bottom:12px"><svg class="mk" aria-hidden="true"><use href="#lgm"/></svg><span>Login admin</span></div><input id="au" placeholder="Username" autocomplete="off"><input id="ap" type="password" placeholder="Password"><label for="arm" style="display:flex;align-items:center;gap:8px;margin:8px 0 2px;font-weight:500;cursor:pointer"><input type="checkbox" id="arm" style="width:18px;height:18px;margin:0;accent-color:var(--br)">Ingat saya</label><div class="m" id="ae" style="color:var(--bad);min-height:20px"></div>
  <div class="row"><button id="ac" style="flex:1">Batal</button><button id="al" class="pri" style="flex:1">Masuk</button></div></div></div>
-<div id="wm"></div>
 
 <script>
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -757,7 +755,7 @@ const PAL=["#0b6b7e","#4b5bb0","#7a5aa6","#1f7a4c","#a85a12","#b03a5c","#2f6fa8"
 const ico=n=>{const nm=String(n).trim(),w=nm.split(/\s+/).filter(Boolean),b2=x=>x.length>1?x[0][0]+x[1][0]:nm.slice(0,2),dup=Object.values(CFG.subs).some(s=>s.n&&s.n.trim()!==nm&&b2(s.n.trim().split(/\s+/).filter(Boolean)).toLowerCase()===b2(w).toLowerCase());let m=b2(w);if(dup&&w.length>1)m=w[0][0]+w[1].slice(0,3);return esc(m.charAt(0).toUpperCase()+m.slice(1))};
 function fillKl(){const w=$("#klw"),v=$("#kl").value,c=CFG.cls||[];w.style.display=c.length?"block":"none";$("#kl").innerHTML=`<option value="">— Pilih kelas —</option>`+c.map(x=>`<option value="${esc(x.id)}">${esc(x.n)}</option>`).join("");if(c.some(x=>x.id===v))$("#kl").value=v}
 /* ---------- login & pilih mapel ---------- */
-function route(){$("#wm").textContent="";if(!me){show("login");cfgLoad(fillKl);return}$("#pw").textContent="Memuat daftar mapel…";$("#pc").innerHTML="";show("pick");
+function route(){if(!me){show("login");cfgLoad(fillKl);return}$("#pw").textContent="Memuat daftar mapel…";$("#pc").innerHTML="";show("pick");
  cfgLoad(()=>{if(allDone())showDone();else{renderPick();show("pick")}})}
 const IS_ADM=/^\/admin\/?$/.test(location.pathname);
 const adminPage=()=>{document.querySelectorAll(".scr").forEach(e=>e.style.display="none");$("#am").style.display="flex";$("#au").focus()};
@@ -800,7 +798,7 @@ function startExam(k){const s=CFG.subs[k];if(!s)return;const res=!!me.t0[k];
  if(!res){me.t0[k]=Date.now();me.d[k]=s.d||120;me.qt[k]=bank(s,me.kls);me.vio[k]=0}
  const base=parse(me.qt[k]);if(!me.ord[k]||me.ord[k].length!==base.length){me.ord[k]=shuf(base.length);me.ans[k]=Array(base.length).fill(null)}
  QS=me.ord[k].map(x=>base[x]);cur=k;if(!me.ans[k]||me.ans[k].length!==QS.length)me.ans[k]=Array(QS.length).fill(null);
- i=0;grace=Date.now()+4000;fsAct=isFS();inExam=true;locked=false;for(let x=0;x<3;x++)history.pushState(0,"");$("#wm").textContent=(me.name+" · ").repeat(300);
+ i=0;grace=Date.now()+4000;fsAct=isFS();inExam=true;locked=false;for(let x=0;x<3;x++)history.pushState(0,"");
  $("#who").textContent=SN(k);show("exam");render();sync();clearInterval(tI);tI=setInterval(tick,1000);tick();
  if(res)setTimeout(()=>vio("Keluar/memuat ulang halaman",true),600)}
 const mj=el=>{try{if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false})}catch(e){}};
@@ -881,10 +879,14 @@ let ck=[],rows=[],un=null,aI,edK=null;
 $("#ac").onclick=()=>{if(IS_ADM)location.href="/";else $("#am").style.display="none"};
 const sha=async t=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,"0")).join("");
 let ROLE="admin";const pwKey=(a,u,p)=>sha(a+"|"+u.toLowerCase()+"|"+p);
-const loginOK=r=>{ROLE=r;$("#am").style.display="none";$("#au").value=$("#ap").value="";$("#ae").textContent="";openAdmin()};
+const loginOK=(r,u,h)=>{ROLE=r;if(h&&$("#arm").checked)LS("cbt_adm",{r,u,h});$("#am").style.display="none";$("#au").value=$("#ap").value="";$("#ae").textContent="";openAdmin()};
+const ADMH=()=>sha("adm|110610|110610");
+async function admRestore(){const a=LS("cbt_adm");if(!a||!a.r||!a.h)return;const drop=()=>{try{localStorage.removeItem("cbt_adm")}catch(e){}};
+ try{if(a.r==="admin"){if(a.h===await ADMH()){ROLE="admin";$("#am").style.display="none";openAdmin()}else drop();return}
+  cfgLoad(()=>{const x=(CFG.pw||[]).find(y=>y.u===a.u);if(x&&x.h===a.h){ROLE="pengawas";$("#am").style.display="none";openAdmin()}else drop()})}catch(e){drop()}}
 $("#al").onclick=()=>{const u=$("#au").value.trim(),p=$("#ap").value;$("#ae").textContent="";
- if(u==="110610"&&p==="110610"){loginOK("admin");return}
- cfgLoad(async()=>{try{const a=(CFG.pw||[]).find(x=>x.u.toLowerCase()===u.toLowerCase());if(a&&await pwKey(a.s,a.u,p)===a.h)loginOK("pengawas");else $("#ae").textContent="Username atau password salah."}catch(e){$("#ae").textContent="Username atau password salah."}})};
+ if(u==="110610"&&p==="110610"){ADMH().then(h=>loginOK("admin","admin",h));return}
+ cfgLoad(async()=>{try{const a=(CFG.pw||[]).find(x=>x.u.toLowerCase()===u.toLowerCase());if(a&&await pwKey(a.s,a.u,p)===a.h)loginOK("pengawas",a.u,a.h);else $("#ae").textContent="Username atau password salah."}catch(e){$("#ae").textContent="Username atau password salah."}})};
 function renderPw(){const L=CFG.pw||[];$("#pw-list").innerHTML=L.length?`<table class="dt"><thead><tr><th>No</th><th>Username</th><th>Dibuat</th><th>Aksi</th></tr></thead><tbody>${L.map((x,i)=>`<tr><td>${i+1}</td><td><b>${esc(x.u)}</b></td><td class="m">${x.t?new Date(x.t).toLocaleString("id-ID"):"-"}</td><td style="white-space:nowrap"><button data-pc="${esc(x.u)}">Ganti password</button> <button data-px="${esc(x.u)}" class="bad">Hapus</button></td></tr>`).join("")}</tbody></table>`:`<div class="m">Belum ada akun pengawas.</div>`}
 const rndS=()=>[...crypto.getRandomValues(new Uint8Array(8))].map(b=>b.toString(16).padStart(2,"0")).join("");
 $("#pwa").onclick=async()=>{const u=$("#pwu").value.trim(),p=$("#pwp").value,m=$("#pwm");m.style.color="var(--bad)";
@@ -899,7 +901,7 @@ function openAdmin(){show("admin");$("#mode").textContent=useFB?"Mode: Firebase 
  cfgLoad(()=>{if(LEG){LEG=false;cfgSave()}renderPw();renderSl();renderKl();fillKf();draw()});window.LD=window.LD||{};
  un=watch(r=>{r.filter(x=>x.id!==CID&&x.tot==null&&!window.LD[x.id]).forEach(x=>{window.LD[x.id]=1;del(x.id)});rows=r.filter(x=>x.id!==CID&&x.tot!=null);draw()});clearInterval(aI);aI=setInterval(draw,5000)}
 const closeAdmin=()=>{typeof un==="function"?un():clearInterval(un);clearInterval(aI)};
-$("#ax").onclick=()=>{closeAdmin();IS_ADM?adminPage():route()};
+$("#ax").onclick=()=>{try{localStorage.removeItem("cbt_adm")}catch(e){}closeAdmin();IS_ADM?adminPage():route()};
 $("#rd").onclick=()=>{if(confirm("Hapus data ujian di perangkat ini agar siswa baru bisa masuk?")){try{localStorage.removeItem("cbt_me")}catch(e){}me=null;clearInterval(hI);$("#nm").value="";closeAdmin();IS_ADM?adminPage():route()}};
 $("#ca").onclick=()=>{if(confirm("Hapus SEMUA data siswa?"))rows.forEach(r=>del(r.id))};
 $("#q").oninput=draw;
@@ -994,4 +996,5 @@ $("#fl").onclick=e=>{const b=e.target.closest("[data-f]");if(b){FLT=b.dataset.f;
 $("#smb").onclick=()=>{LIM+=24;draw()};
 $("#ex").onclick=()=>{const ks=Object.keys(CFG.subs),q=v=>{v=String(v);if(/^[=+\-@]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'},H=["No","Nama","Kelas",...ks.map(SN),"Rata-rata","Pelanggaran"],R=rows.filter(r=>!KFL||r.kls===KFL).sort((a,b)=>(a.name||"").localeCompare(b.name||"")).map((r,i)=>[i+1,r.name,KN(r.kls),...ks.map(k=>r.sc&&r.sc[k]!=null?r.sc[k]:""),avg(r.sc)||"",vsum(r)]),csv="\ufeff"+[H,...R].map(l=>l.map(q).join(",")).join("\r\n"),a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="rekap-nilai-"+new Date().toISOString().slice(0,10)+".csv";document.body.appendChild(a);a.click();a.remove()};
 $("#so").onchange=draw;
+if(IS_ADM)admRestore();
 </script></body></html>
