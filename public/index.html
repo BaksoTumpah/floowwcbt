@@ -54,6 +54,7 @@ pre{white-space:pre-wrap;font-size:12px;background:var(--soft);padding:10px;bord
 /* pilih mapel */
 #pick.scr,#done.scr{max-width:900px}
 .lead{margin:0 0 14px;color:var(--mut)}
+.rkc{display:flex;align-items:center;gap:14px;background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0 14px}.rkc .rn{flex:none;min-width:56px;height:56px;padding:0 8px;border-radius:12px;background:var(--br);color:#fff;display:grid;place-items:center;font:700 24px var(--fd)}:root[data-theme="dark"] .rkc .rn,:root:not([data-theme="light"]) .rkc .rn{color:#06232b}@media(prefers-color-scheme:light){:root:not([data-theme="dark"]) .rkc .rn{color:#fff}}.rkc b{display:block;font:600 16px var(--fd)}.rkc .m{font-size:13px}
 .pks{display:flex;gap:14px;align-items:center;padding:4px 0 6px}
 .av{width:44px;height:44px;border-radius:12px;background:var(--br);color:#fff;display:grid;place-items:center;font:700 19px var(--fd);flex:none}
 :root[data-theme="dark"] .av,:root:not([data-theme="light"]) .av{color:#06232b}
@@ -196,6 +197,7 @@ summary{cursor:pointer}.lg{font-size:12.5px;color:var(--mut);margin:6px 0;paddin
  <header class="top"><div class="brand sm"><svg class="mk" aria-hidden="true"><use href="#lgm"/></svg><span class="ttl">Flooww CBT Test</span></div><button class="lo">Keluar</button></header>
  <p class="lead" id="pw"></p>
  <div class="pks" id="pk2"></div>
+ <div class="rkc" id="rkp" style="display:none"></div>
  <div id="ptabs" class="cat"></div>
  <div id="pc" class="pgrid"></div>
 </div>
@@ -212,6 +214,7 @@ summary{cursor:pointer}.lg{font-size:12.5px;color:var(--mut);margin:6px 0;paddin
 <div id="done" class="scr">
  <header class="top"><div class="brand sm"><svg class="mk" aria-hidden="true"><use href="#lgm"/></svg><span class="ttl">Flooww CBT Test</span></div><button class="lo">Keluar</button></header>
  <h1>Ujian selesai</h1><p class="m" id="dm" style="margin:6px 0 18px"></p>
+ <div class="rkc" id="rkd" style="display:none"></div>
  <div class="card"><h2>Hasil</h2><div id="res"></div></div>
 </div>
 
@@ -742,7 +745,15 @@ $("#go").onclick=()=>{const n=$("#nm").value.trim().replace(/\s+/g," ");if(n.len
   if(lk&&kv&&kv!==o.kls)alert("Kelas kamu sudah tercatat: "+KN(o.kls)+". Soal mengikuti kelas tersebut.");
   Object.keys(me.t0).forEach(k=>{if(!me.fin[k]&&CFG.subs[k])me.qt[k]=bank(CFG.subs[k],me.kls)});
   if(ok)me.log.push("Login ulang");sync();startHB();route()}))};
-function renderPick(){const all=vks(me.kls,me.fin,me.t0),nd=all.filter(k=>me.fin[k]).length,pct=all.length?Math.round(nd*100/all.length):0;
+let rkT=0;
+function loadRank(force){if(!me)return;const n=Date.now();if(!force&&n-rkT<20000)return;rkT=n;
+ const done=rs=>{try{const ks=Object.keys(CFG.subs),av=sc=>{const v=ks.filter(k=>sc&&sc[k]!=null).map(k=>+sc[k]);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null};
+  const L=rs.filter(x=>x.id!==CID&&x.id!==me.id&&x.tot!=null).map(x=>av(x.sc)).filter(x=>x!=null),m=av(me.sc);
+  let h;if(m==null)h=`<div class="rn">-</div><div><b>Peringkat belum tersedia</b><div class="m">Selesaikan minimal satu mapel untuk masuk peringkat.</div></div>`;
+  else{const all=L.concat(m),rk=1+all.filter(x=>+x.toFixed(1)>+m.toFixed(1)).length;h=`<div class="rn">#${rk}</div><div><b>Peringkat ${rk} dari ${all.length} siswa</b><div class="m">Rata-rata nilaimu ${+m.toFixed(1)} (dihitung dari semua siswa yang sudah punya nilai)</div></div>`}
+  ["#rkp","#rkd"].forEach(q=>{const e=$(q);e.innerHTML=h;e.style.display="flex"})}catch(e){}};
+ try{if(useFB)fbList().then(done).catch(()=>{});else if(db)db.collection("sess").get().then(s=>done(s.docs.map(d=>({id:d.id,...d.data()})))).catch(()=>{});else done(Object.entries(LS("cbt_s")||{}).map(([id,o])=>({id,...o})))}catch(e){}}
+function renderPick(){loadRank();const all=vks(me.kls,me.fin,me.t0),nd=all.filter(k=>me.fin[k]).length,pct=all.length?Math.round(nd*100/all.length):0;
  $("#pw").textContent="Pilih mata pelajaran yang akan dikerjakan sekarang.";
  $("#pk2").innerHTML=`<div class="av">${esc((me.name||"?").trim().charAt(0).toUpperCase())}</div><div class="pi"><div><b>${esc(me.name)}</b>${me.kls?`<span class="kc">${esc(KN(me.kls))}</span>`:""}</div><div class="bar" style="margin:8px 0 4px"><i style="width:${pct}%"></i></div><div class="m">${nd} dari ${all.length} mapel selesai</div></div>`;
  const todo=all.filter(k=>!me.fin[k]).sort((a,b)=>(me.t0[b]?1:0)-(me.t0[a]?1:0)),dd=all.filter(k=>me.fin[k]);
@@ -805,7 +816,7 @@ async function sendFinal(){$("#sndt").textContent="Mengirim jawaban…";$("#sndm
  sync();route();if(auto)showStop(k)}
 $("#sndr").onclick=()=>{if(sending&&pend)sendFinal()};
 function showDone(){$("#dm").textContent="Semua mapel sudah dikerjakan. Terima kasih, "+me.name+"!";
- $("#res").innerHTML=vks(me.kls,me.fin,me.t0).map(k=>`<div class="row sp" style="padding:6px 0;border-bottom:1px solid var(--b)"><span>${esc(SN(k))}${me.fin[k]==="auto"?" (otomatis)":""}</span><b>${me.sc[k]}</b></div>`).join("")+`<div class="row sp" style="padding-top:10px"><span><b>Nilai Rata-rata</b></span><b style="font-size:22px">${avg(me.sc)}</b></div>`;show("done")}
+ loadRank(true);$("#res").innerHTML=vks(me.kls,me.fin,me.t0).map(k=>`<div class="row sp" style="padding:6px 0;border-bottom:1px solid var(--b)"><span>${esc(SN(k))}${me.fin[k]==="auto"?" (otomatis)":""}</span><b>${me.sc[k]}</b></div>`).join("")+`<div class="row sp" style="padding-top:10px"><span><b>Nilai Rata-rata</b></span><b style="font-size:22px">${avg(me.sc)}</b></div>`;show("done")}
 document.querySelectorAll(".lo").forEach(b=>b.onclick=()=>{if(inExam)return;if(confirm("Keluar dan masukkan nama ulang? Data ujian di perangkat ini akan dihapus (nilai yang sudah terkirim tetap tercatat di admin).")){try{localStorage.removeItem("cbt_me")}catch(e){}me=null;clearInterval(hI);$("#nm").value="";route()}});
 
 /* ---------- pelanggaran & blokir ---------- */
