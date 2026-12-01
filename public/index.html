@@ -26,7 +26,7 @@ button{font:inherit;cursor:pointer;border:1px solid var(--b);background:var(--c)
 #wm{position:fixed;inset:0;pointer-events:none;z-index:40;opacity:.07;overflow:hidden;font-weight:700;font-size:18px;line-height:60px;transform:rotate(-20deg);word-break:break-all}
 table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:7px 6px;border-bottom:1px solid var(--b);text-align:left}
 .tw{overflow-x:auto}.st{padding:2px 8px;border-radius:99px;font-size:12px;color:#fff}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}.stats b{font-size:22px;display:block}
+
 .sl{padding:8px 0;border-bottom:1px solid var(--b)}.sl input{margin:0}
 .sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
 .sc{border:1px solid var(--b);border-radius:12px;padding:12px;background:var(--bg);display:flex;flex-direction:column;gap:8px}
@@ -35,13 +35,74 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:7px 6px;b
 .chip{display:inline-block;padding:2px 9px;border-radius:8px;font-size:12px;border:1px solid var(--b);margin:2px 4px 2px 0;background:var(--c)}
 .fc{padding:6px 12px;border-radius:99px;font-size:13px}.fc.on{background:var(--p);color:#fff;border-color:var(--p)}
 select{padding:10px;border-radius:10px;border:1px solid var(--b);background:var(--bg);color:var(--t);font:inherit}
+#sl{max-height:320px;overflow:auto;border:1px solid var(--b);border-radius:10px;padding:0 10px}
+.qi{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--b)}.qi.bd{background:color-mix(in srgb,var(--bad) 10%,transparent)}
+.qn{min-width:30px;font-weight:700;color:var(--m)}.qb{flex:1;min-width:0;font-size:13px;overflow-wrap:anywhere}.qb small{display:block;color:var(--m)}
+.tp{display:inline-block;padding:1px 7px;border-radius:6px;font-size:11px;background:var(--p);color:#fff;margin-right:6px}
+.qi button{padding:4px 9px;font-size:12px}.pg{display:flex;gap:8px;align-items:center;justify-content:center;margin:10px 0}
 .sc summary{cursor:pointer}.lg{font-size:12px;color:var(--m);margin:6px 0;padding-left:16px}
+
+/* ---- layout admin ala CBT sekolah ---- */
+#admin.scr{max-width:none;padding:0;margin:0}
+.ad{display:flex;min-height:100vh}
+.sb{width:236px;flex:none;background:#15203b;color:#dfe6f7;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;padding:16px 12px}
+.br{padding:4px 8px 16px;border-bottom:1px solid #2a3558;margin-bottom:12px}.br b{display:block;font-size:19px;color:#fff}.br small{color:#94a0c0}
+.nv{display:flex;flex-direction:column;gap:4px;flex:1}
+.nv button,.sf button{background:transparent;border:0;color:inherit;text-align:left;padding:11px 12px;border-radius:10px;font-size:14px;width:100%}
+.nv button:hover,.sf button:hover{background:#1f2c4d}.nv button.on{background:var(--p);color:#fff;font-weight:600}
+.sf{display:flex;flex-direction:column;gap:4px;border-top:1px solid #2a3558;padding-top:10px}
+.mn{flex:1;min-width:0;padding:18px 24px}
+.tb{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px;flex-wrap:wrap}.tb h2{font-size:22px;margin:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
+.sx{background:var(--c);border:1px solid var(--b);border-left:5px solid var(--cl,var(--p));border-radius:12px;padding:14px;display:flex;gap:12px;align-items:center}
+.sx i{font-style:normal;font-size:26px}.sx b{font-size:24px;display:block;line-height:1.1}.sx span{color:var(--m);font-size:12px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.hd h2{margin:0}
+.dt{width:100%;min-width:640px;border-collapse:collapse;font-size:13px}
+.dt th{background:color-mix(in srgb,var(--p) 9%,var(--c));font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--m);white-space:nowrap}
+.dt th,.dt td{padding:9px 10px;border-bottom:1px solid var(--b);text-align:left;vertical-align:middle}
+.dt tbody tr:hover td{background:color-mix(in srgb,var(--p) 5%,transparent)}.dt tr.wr td:first-child{box-shadow:inset 3px 0 var(--bad)}
+.dt tr.dtl td{background:var(--bg)}.dt button{padding:5px 10px;font-size:12px}.dt input{margin:0;padding:7px 9px;font-size:14px}
+.nb{display:inline-block;min-width:38px;text-align:center;padding:2px 8px;border-radius:7px;color:#fff;font-weight:700;font-size:12px}
+.two{display:grid;grid-template-columns:1fr;gap:14px}@media(min-width:1100px){.two{grid-template-columns:3fr 2fr}}
+@media(max-width:820px){.ad{flex-direction:column}.sb{width:auto;height:auto;position:static;padding:10px}.br{display:none}.nv{flex-direction:row;overflow-x:auto}.nv button{white-space:nowrap;width:auto}.sf{flex-direction:row;border-top:0;padding-top:4px}.sf button{width:auto}.mn{padding:12px}}
+
+/* ---- halaman siswa ---- */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+#login select{width:100%;padding:12px;font-size:16px;margin:6px 0}
+.hero{display:flex;justify-content:space-between;align-items:center;gap:12px;background:linear-gradient(135deg,#3b5bdb,#7048e8);color:#fff;border-radius:20px;padding:22px;margin-bottom:14px;box-shadow:0 10px 26px rgba(59,91,219,.28)}
+.hero h1{color:#fff;margin:0 0 4px}.hero .hs{opacity:.92;font-size:14px}
+.hero .lo{background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.4)}
+.pks{display:flex;gap:14px;align-items:center;background:var(--c);border:1px solid var(--b);border-radius:16px;padding:14px 16px;margin-bottom:16px}
+.av{width:46px;height:46px;border-radius:50%;background:var(--p);color:#fff;display:grid;place-items:center;font-weight:700;font-size:20px;flex:none}
+.pi{flex:1;min-width:0}.pi b{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
+.kc{display:inline-block;background:color-mix(in srgb,var(--p) 14%,var(--c));color:var(--p);border-radius:99px;padding:2px 10px;font-size:12px;font-weight:600;margin-left:6px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.mc{background:var(--c);border:1px solid var(--b);border-top:5px solid var(--ac);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;transition:transform .15s,box-shadow .15s}
+.mc:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(20,30,70,.12)}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mi{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;font-size:26px;background:color-mix(in srgb,var(--ac) 16%,var(--c))}
+.mt{font-size:18px}.mm{display:flex;gap:12px;flex-wrap:wrap;color:var(--m);font-size:13px}
+.pl{font-size:12px;padding:3px 10px;border-radius:99px;background:var(--bg);color:var(--m);border:1px solid var(--b)}
+.pl.ok{background:#e6f6ea;color:#1e7a35;border-color:#b7e2c1}.pl.wn{background:#fff3d6;color:#9a6700;border-color:#f3dc9b}
+.mc button{width:100%;padding:12px;font-size:15px;border-radius:12px;margin-top:auto}.mc .wn2{background:#f08c00;border-color:#f08c00;color:#fff;font-weight:600}
+.sc2{margin-top:auto;display:flex;align-items:baseline;gap:8px}.sc2 small{color:var(--m)}.sc2 b{font-size:30px}
+/* ---- header ujian + timer besar ---- */
+.xh{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--c);border:1px solid var(--b);border-radius:16px;padding:12px 14px;margin-bottom:14px;box-shadow:0 6px 18px rgba(20,30,70,.12)}
+.xi{min-width:0;flex:1}.xi b{display:block;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xt{flex:none;text-align:center;background:linear-gradient(135deg,#3b5bdb,#5c7cfa);color:#fff;border-radius:14px;padding:8px 18px;min-width:150px}
+.xt small{display:block;font-size:11px;letter-spacing:.14em;opacity:.88}
+.xt b{display:block;font-size:clamp(30px,9vw,46px);line-height:1.1;font-variant-numeric:tabular-nums;font-family:ui-monospace,Menlo,Consolas,monospace}
+.xt.warn{background:linear-gradient(135deg,#e8890c,#f59f00)}
+.xt.crit{background:linear-gradient(135deg,#c92a2a,#e03131);animation:pl 1s infinite}
+@keyframes pl{50%{box-shadow:0 0 0 6px rgba(224,49,49,.3)}}
 </style><script src="config.js"></script></head><body>
 
 <div id="login" class="scr">
  <div class="card"><h1 class="ttl">Flooww CBT Test</h1><div class="m">Computer Based Test · Mode Pengawasan Ketat</div></div>
  <div class="card"><h2>Masuk Ujian</h2>
   <label class="m">Nama lengkap</label><input id="nm" maxlength="40" placeholder="Ketik nama kamu" autocomplete="off">
+  <div id="klw"><label class="m">Kelas</label><select id="kl"><option value="">Memuat kelas…</option></select></div>
+  <div class="m" id="ke" style="color:var(--bad)"></div>
   <button class="pri" id="go" style="width:100%;margin-top:8px">Mulai Ujian</button></div>
  <div class="card"><h2>Tata Tertib</h2><div class="m">
   • Setelah masuk, pilih mapel. Tiap mapel adalah ujian terpisah dengan waktu sendiri (diatur admin, bawaan 120 menit).<br>
@@ -50,14 +111,15 @@ select{padding:10px;border-radius:10px;border:1px solid var(--b);background:var(
   • <b>Pelanggaran ke-3: ujian mapel tersebut langsung diselesaikan otomatis.</b></div></div>
 </div>
 
-<div id="pick" class="scr">
- <div class="card row sp"><div><h1 class="ttl">Flooww CBT Test</h1><div class="m" id="pw"></div></div><button class="lo">Keluar</button></div>
- <div id="pc"></div>
+<div id="pick" class="scr" style="max-width:980px">
+ <div class="hero"><div><h1 class="ttl">Flooww CBT Test</h1><div class="hs" id="pw"></div></div><button class="lo">Keluar</button></div>
+ <div class="pks" id="pk2"></div>
+ <div id="pc" class="pgrid"></div>
 </div>
 
 <div id="exam" class="scr">
- <div class="card row sp"><div><b>Flooww CBT Test</b><div class="m" id="who"></div></div>
-  <div class="row"><span class="m" id="vc"></span><b id="tm">--:--</b></div></div>
+ <div class="xh"><div class="xi"><b id="who"></b><div class="m" id="vc"></div></div>
+  <div class="xt" id="xt"><small>SISA WAKTU</small><b id="tm">--:--</b></div></div>
  <div class="card"><div class="m" id="qn"></div><h2 id="qt" style="margin-top:8px;font-weight:600;line-height:1.5"></h2><div id="opts"></div></div>
  <div class="card"><div class="row" id="grid"></div></div>
  <div class="row sp"><button id="pv">← Sebelumnya</button><button id="nx" class="pri">Berikutnya →</button></div>
@@ -69,17 +131,59 @@ select{padding:10px;border-radius:10px;border:1px solid var(--b);background:var(
  <div class="card"><h2>Hasil</h2><div id="res"></div></div>
 </div>
 
-<div id="admin" class="scr" style="max-width:1100px">
- <div class="card row sp"><div><h2 style="margin:0">Panel Admin · Flooww CBT Test</h2><div class="m">Pantau siswa &amp; nilai secara langsung · <b id="mode"></b></div></div>
-  <div class="row"><button id="rd">Reset perangkat ini</button><button id="ax">Keluar</button></div></div>
- <div class="stats card" id="stats"></div>
- <div class="card"><h2>Mapel, Waktu &amp; Bank Soal</h2>
-  <div class="m">Ubah waktu (menit) dan nama langsung di kolom; tersimpan otomatis. Perubahan berlaku untuk siswa yang memulai mapel setelahnya.</div>
-  <div id="sl"></div>
-  <div class="row" style="margin-top:10px"><input id="nsn" placeholder="Nama mapel baru" style="max-width:220px;margin:0"><button id="nsa">+ Tambah Mapel</button></div>
+<div id="admin" class="scr">
+<div class="ad">
+ <aside class="sb">
+  <div class="br"><b>Flooww CBT</b><small>Panel Administrator</small></div>
+  <nav class="nv" id="nv">
+   <button class="on" data-tab="dash">📊 Dashboard</button>
+   <button data-tab="mon">🖥️ Monitoring Ujian</button>
+   <button data-tab="nl">📝 Rekap Nilai</button>
+   <button data-tab="mp">📚 Mapel &amp; Bank Soal</button>
+   <button data-tab="kl">🏫 Data Kelas</button>
+  </nav>
+  <div class="sf"><button id="rd">♻️ Reset perangkat ini</button><button id="ax">⏻ Keluar</button></div>
+ </aside>
+ <main class="mn">
+  <header class="tb"><div><h2 id="pt">Dashboard</h2><div class="m" id="ps">Ringkasan pelaksanaan ujian</div></div>
+   <div class="m" style="text-align:right"><b id="mode"></b><br>Diperbarui <b id="up">-</b></div></header>
+
+  <section id="tab-dash">
+   <div class="stats" id="stats"></div>
+   <div class="two">
+    <div class="card"><div class="hd"><h2>Ringkasan per Mata Pelajaran</h2></div><div class="tw"><table class="dt"><thead><tr><th>No</th><th>Mata Pelajaran</th><th>Soal</th><th>Durasi</th><th>Mengerjakan</th><th>Selesai</th><th>Rata²</th><th>Tertinggi</th><th>Terendah</th></tr></thead><tbody id="dbm"></tbody></table></div></div>
+    <div class="card"><div class="hd"><h2>Perlu Perhatian</h2></div><div id="dbw"></div></div>
+   </div>
+  </section>
+
+  <section id="tab-mon" style="display:none">
+   <div class="card">
+    <div class="hd"><h2>Daftar Peserta Ujian</h2><button id="ca" class="bad">Hapus semua</button></div>
+    <div class="row" style="margin:0 0 10px"><input id="q" placeholder="Cari nama peserta…" style="flex:1;min-width:160px;margin:0"><select id="kf"></select><select id="so"><option value="t">Terbaru aktif</option><option value="n">Nama A–Z</option><option value="s">Nilai tertinggi</option><option value="v">Pelanggaran terbanyak</option></select></div>
+    <div class="row" id="fl" style="margin-bottom:12px"></div>
+    <div class="tw"><table class="dt"><thead><tr><th>No</th><th>Nama Peserta</th><th>Kelas</th><th>Status</th><th>Mapel Aktif</th><th>Progres Jawaban</th><th>Rata²</th><th>Pelanggaran</th><th>Aktif</th><th>Aksi</th></tr></thead><tbody id="sg"></tbody></table></div>
+    <div class="pg" id="sm" style="display:none"><button id="smb">Tampilkan lebih banyak</button></div>
+   </div>
+  </section>
+
+  <section id="tab-nl" style="display:none">
+   <div class="card">
+    <div class="hd"><h2>Rekap Nilai Peserta</h2><div class="row"><select id="kf2"></select><button id="ex" class="pri">⬇ Unduh CSV (Excel)</button></div></div>
+    <div class="tw"><table class="dt"><thead id="rkh"></thead><tbody id="rk"></tbody></table></div>
+   </div>
+  </section>
+
+  <section id="tab-mp" style="display:none">
+   <div class="card"><div class="hd"><h2>Mata Pelajaran, Waktu &amp; Bank Soal</h2></div>
+    <div class="m">Ubah nama dan waktu (menit) langsung di tabel; tersimpan otomatis. Berlaku untuk siswa yang memulai mapel setelahnya.</div>
+    <div id="sl" class="tw" style="margin-top:8px"></div>
+    <div class="row" style="margin-top:10px"><input id="nsn" placeholder="Nama mapel baru" style="max-width:240px;margin:0"><button id="nsa">+ Tambah Mapel</button></div>
   <div id="ed" style="display:none;margin-top:14px"><b id="edt"></b>
-   <textarea id="edx" rows="10" spellcheck="false"></textarea>
-   <div class="row"><input type="file" id="edf" accept=".txt,.csv,text/plain" style="width:auto;margin:0"><button id="eds" class="pri">Simpan Soal</button><button id="edc">Tutup</button></div>
+   <div class="row" style="margin:8px 0"><label class="m">Soal untuk:</label><select id="edk"></select></div><div class="m" id="edh">Soal umum dipakai semua kelas yang tidak punya soal khusus.</div>
+   <div class="row" style="margin:8px 0"><input id="eq" placeholder="Cari soal…" style="flex:1;min-width:150px;margin:0"><input type="file" id="edf" accept=".txt,.csv,text/plain" style="width:auto;margin:0"></div>
+   <div id="el"></div><div class="pg" id="ep"></div>
+   <details style="margin:8px 0"><summary class="m">Edit teks mentah / tempel banyak soal sekaligus</summary><textarea id="edx" rows="8" spellcheck="false"></textarea></details>
+   <div class="row"><button id="eds" class="pri">Simpan Soal</button><button id="edc">Tutup</button></div>
    <div class="m" id="edm" style="margin-top:6px"></div></div>
   <details style="margin-top:10px"><summary class="m">Format file soal (satu soal per baris)</summary><pre>g|B|Pertanyaan|Opsi A|Opsi B|Opsi C|Opsi D|Opsi E     pilihan ganda, kunci B
 k|ACD|Pertanyaan|Opsi A|Opsi B|Opsi C|Opsi D          pilihan ganda kompleks, kunci A, C, D
@@ -87,10 +191,16 @@ i|3;3 m/s2|Pertanyaan                                 isian singkat, kunci boleh
 s|B|Pernyataan                                        benar/salah satu pernyataan, kunci B atau S
 m|BSB|Pertanyaan|Pernyataan a|Pernyataan b|Pernyataan c   benar/salah beberapa pernyataan
 Gunakan ^ untuk baris baru dalam soal. Baris berawalan # diabaikan. Jangan memakai tanda | di dalam teks.</pre></details></div>
- <div class="card"><div class="row sp"><h2 style="margin:0">Daftar Siswa</h2><button id="ca" class="bad">Hapus semua</button></div>
-  <div class="row" style="margin:10px 0"><input id="q" placeholder="Cari nama…" style="flex:1;min-width:150px;margin:0"><select id="so"><option value="t">Terbaru aktif</option><option value="n">Nama A–Z</option><option value="s">Nilai tertinggi</option><option value="v">Pelanggaran terbanyak</option></select></div>
-  <div class="row" id="fl" style="margin-bottom:12px"></div>
-  <div id="sg" class="sg"></div></div>
+  </section>
+  <section id="tab-kl" style="display:none">
+   <div class="card"><div class="hd"><h2>Daftar Kelas</h2></div>
+    <div class="m">Menu ini hanya untuk mengatur daftar kelas yang muncul di pilihan saat siswa masuk. Kelas hanya menentukan soal yang keluar di halaman mapel (atur soal per kelas di menu Mapel &amp; Bank Soal, pilih "Soal untuk").</div>
+    <div class="tw" id="kl-list" style="margin-top:8px"></div>
+    <div class="row" style="margin-top:10px"><input id="kna" placeholder="Nama kelas baru (mis. XI IPA 1)" style="max-width:280px;margin:0"><button id="kad">+ Tambah Kelas</button></div>
+   </div>
+  </section>
+ </main>
+</div>
 </div>
 
 <div id="lock" class="ov"><div class="card"><h2 style="color:var(--bad)">🔒 Layar Diblokir</h2><p id="lm"></p>
@@ -102,7 +212,7 @@ Gunakan ^ untuk baris baru dalam soal. Baris berawalan # diabaikan. Jangan memak
 
 <script>
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const DEF_N={mat:"Matematika",fis:"Fisika",bin:"Bahasa Indonesia",pkn:"PPKn"};
+const DEF_N={mat:"Matematika",fis:"Fisika",bin:"Bahasa Indonesia",pkn:"PPKn",hin:"PA Hindu",bud:"PA Buddha",kri:"PA Kristen",kat:"PA Katolik",khu:"PA Khonghucu"};
 const DEF={
 mat:`k|AB|Perhatikan relasi-relasi dari himpunan A = {1, 2, 3} ke himpunan B = {p, q, r, s}. Pilih semua relasi yang merupakan fungsi dari A ke B!|Relasi I: 1 → p, 2 → q, 3 → r|Relasi II: 1 → p, 2 → p, 3 → q|Relasi III: 1 → p, 1 → q, 2 → r, 3 → s|Relasi IV: 1 → s, 2 → r (anggota 3 tidak memiliki pasangan)
 g|C|Daerah hasil (range) fungsi f(x) = x² − 4x + 3 dengan x ∈ R adalah …|y ≤ −1|y ≥ 1|y ≥ −1|y ≥ 3|y ≤ 3
@@ -209,45 +319,246 @@ m|BSB|Pernyataan tentang teks argumentasi:|Teks argumentasi bertujuan meyakinkan
 m|BBS|Bacalah berita berikut!^Hujan deras selama empat jam menyebabkan Sungai Cempaka meluap pada Rabu malam. Air memasuki 40 rumah di Desa Harapan. Petugas mengevakuasi warga ke balai desa dan tidak ada korban jiwa yang dilaporkan.^Tentukan Benar atau Salah!|Peristiwa utama dalam berita adalah banjir akibat luapan sungai.|Hujan deras menjadi salah satu penyebab peristiwa.|Berita menyebutkan adanya korban jiwa.
 m|BBS|Deskripsi poster: Poster menampilkan gambar keran air yang tertutup dan tulisan “Hemat Air, Selamatkan Masa Depan”. Di bagian bawah terdapat ajakan untuk menggunakan air seperlunya.^Tentukan Benar atau Salah!|Poster bertujuan mengajak masyarakat menghemat air.|Pesan poster bersifat persuasif.|Poster tersebut terutama bertujuan menjual produk air minum kemasan.
 m|BSB|Bacalah kutipan cerpen berikut!^Laras menemukan dompet di koridor sekolah. Meski tidak ada yang melihat, ia menyerahkannya kepada guru piket. “Semoga pemiliknya segera ditemukan,” katanya. Pemilik dompet itu kemudian datang dan berterima kasih.^Tentukan Benar atau Salah!|Laras digambarkan sebagai tokoh yang jujur.|Amanat kutipan adalah kita boleh mengambil barang yang bukan milik kita.|Salah satu amanat kutipan adalah mengembalikan barang yang ditemukan kepada pemiliknya.`,
-pkn:`g|A|Tujuan didirikannya Negara Republik Indonesia adalah mewujudkan masyarakat yang adil dan makmur. Dalam hal ini, Pancasila berkedudukan sebagai ideologi Negara Republik Indonesia karena …|Pancasila merupakan cita-cita pendiri bangsa Indonesia|Pancasila merupakan alat pemersatu bangsa Indonesia|Pancasila merupakan kepribadian bangsa Indonesia|Pancasila merupakan pandangan hidup suku bangsa Indonesia|Pancasila merupakan pandangan mulia bangsa Indonesia
-g|B|Ideologi secara harfiah mengandung arti …|Suatu keyakinan terhadap sebuah ide|Ilmu tentang gagasan atau cita-cita|Seperangkat gagasan yang membentuk landasan teori|Pedoman suatu bangsa untuk menentukan sebuah gagasan|Dasar sebuah negara
-g|D|Menurut Koento Wibisono ada tiga unsur esensial yang termuat di dalam ideologi, dimana unsur Keyakinan memiliki arti bahwa …|Setiap konsep ideologi selalu memitoskan suatu ajaran yang secara optimistis pasti akan menjamin tercapainya tujuan melalui cara-cara yang juga telah ditentukan|Merupakan seperangkat gagasan yang dipegang oleh seseorang atau sekelompok orang atau suatu bangsa|Setiap ideologi selalu menuntut keterlibatan optimal atas dasar loyalitas dari para subjek pendukungnya|Setiap ideologi selalu menunjuk adanya gagasan-gagasan vital yang sudah diyakini kebenarannya untuk dijadikan dasar dan strategi bagi tercapainya tujuan yang telah ditentukan|Seperangkat gagasan atau keyakinan yang dapat menjadi pegangan dalam kehidupan manusia
-g|D|Ideologi memiliki landasan bagi pemikiran dan tindakan serta berfungsi menuntun dalam memahami dan berperilaku. Ciri umum ideologi yang mengandung nilai dan tujuan adalah …|Ideologi tidak kebal terhadap perubahan dan perkembangan yang terjadi. Dalam hal ini, ideologi mampu merespons tantangan-tantangan tanpa mengubahnya menjadi sesuatu yang lain|Ideologi memengaruhi pembentukan kebijakan dan pengambilan keputusan politik yang menyangkut hajat hidup orang banyak. Ideologi, misalnya, dapat memengaruhi bagaimana bentuk dan peran pemerintahan, pembagian kekuasaan, distribusi kesejahteraan, pengelolaan lingkungan, dan pemanfaatan sumber daya alam|Ideologi memberikan suatu cara pandang terhadap manusia, masyarakat, budaya, ekonomi, agama, dan kekuasaan secara konsisten, terpadu, dan menyeluruh|Ideologi selalu mengandung nilai-nilai dan tujuan yang ingin dicapai atau diwujudkan. Biasanya nilai-nilai ini berkaitan dengan kebangsaan, kemanusiaan, keadilan, kebebasan, kesetaraan, dan keamanan|Ideologi sering kali menjadi pendorong perubahan tatanan sosial dan politik. Dalam hal ini, berkaitan dengan ciri mengandung nilai dan tujuan, ideologi dapat dijadikan landasan bagi gerakan sosial atau politik yang ingin mencapai atau mewujudkan perubahan dalam masyarakat
-g|D|Salah satu ciri dari ideologi terbuka yang dikemukakan oleh Frans Magnis Suseno adalah …|Setiap orang memiliki peluang secara terbuka untuk memaksakan ideologi tersebut|Ideologi tersebut terbuka lebar untuk menyerap semua budaya asing|Terbuka bagi setiap bangsa di dunia yang ingin mendalami ideologi tersebut|Ideologi tersebut digali dari moral budaya masyarakatnya sendiri|Ideologi tersebut memberi peluang untuk pasar global
-g|C|Menurut Prof. Dr. Drs. Mr. Notonegoro, SH, nilai dibagi menjadi tiga, yaitu …|Nilai kebenaran, nilai vital, dan nilai kesucian|Nilai material, nilai spiritual, dan nilai mutlak|Nilai vital, nilai kerokhanian, dan nilai material|Nilai konstan, nilai keindahan, dan nilai moral|Nilai pribadi, nilai sosial, dan nilai kerja sama
-g|D|Pancasila sebagai suatu ideologi memiliki beberapa fungsi seperti di bawah ini, kecuali …|Orientasi dasar dengan membuka wawasan yang memberikan makna serta menunjukkan tujuan dalam kehidupan manusia|Norma-norma yang menjadi pedoman dan pegangan bagi seseorang untuk melangkah dan bertindak|Bekal dan jalan bagi seseorang untuk menemukan identitasnya|Untuk mencapai tujuan akhirat|Struktur kognitif, artinya keseluruhan pengetahuan yang dapat dijadikan landasan untuk memahami dan menafsirkan dunia dan kejadian-kejadian alam
-g|D|Pancasila yang dipergunakan untuk mengatur tingkah laku pribadi seseorang dan cara-cara untuk mencari kebenaran merupakan pengertian Pancasila sebagai …|Sumber dari segala sumber hukum|Pandangan hidup bangsa|Dasar negara|Etis filosofis|Kepribadian bangsa
-g|A|Pancasila sebagai dasar negara yang autentik termaktub dalam Pembukaan UUD Negara RI Tahun 1945. Inti esensi nilai-nilai Pancasila tersebut, yaitu …|Ketuhanan, kemanusiaan, persatuan, kerakyatan, dan keadilan sosial|Bangsa Indonesia semestinya telah dapat mewujudkan keadilan sosial bagi seluruh rakyat Indonesia sebagaimana yang dicita-citakan|Pembukaan UUD Negara RI Tahun 1945 tidak dapat diubah karena adanya nilai Pancasila|Merupakan tantangan bagi generasi untuk berpartisipasi berjuang mewujudkan tujuan negara|Agar partisipasi di masa yang akan datang efektif, maka perlu perluasan dan pendalaman wawasan akademik mengenai dasar negara melalui pendidikan Pancasila
-g|B|Nilai instrumen yang berkembang dinamis dari Pancasila adalah …|Nilai kehidupan bangsa Indonesia bersumber pada Pancasila|Nilai Pancasila disesuaikan dengan perkembangan zaman|Nilai Pancasila harus dijabarkan menjadi butir-butir yang lebih terinci|Nilai dasar Pembukaan UUD 1945 harus dijabarkan lebih rinci dalam peraturan perundangan|Nilai Pancasila yang satu dengan yang lainnya saling berhubungan
-g|B|Pelafalan sila-sila Pancasila adalah sebagai berikut. Satu: Ketuhanan Yang Maha Esa, Dua: Kemanusiaan yang adil dan beradab, Tiga: Persatuan Indonesia, Empat: Kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam Permusyawaratan/Perwakilan, Lima: Keadilan sosial bagi seluruh rakyat Indonesia. Hal ini telah diatur secara resmi berdasarkan peraturan perundang-undangan yaitu …|Ketetapan MPR Nomor XVIII/MPR/1998|Instruksi Presiden Nomor 12 Tahun 1968|Ketetapan MPR Nomor II/MPR/1978|Ketetapan MPR Nomor II/MPR/1998|Keputusan Presiden Nomor 12 Tahun 1968
-g|D|Keterkaitan sila-sila dalam Pancasila karena sila yang satu menjiwai sila yang lainnya, begitu juga sila yang lainnya dijiwai oleh sila yang lainnya. Sila Kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan/perwakilan menjiwai …|Semua sila dalam Pancasila|Kemanusiaan yang adil dan beradab|Ketuhanan Yang Maha Esa|Keadilan sosial bagi seluruh rakyat Indonesia|Persatuan Indonesia
-g|A|Sila pertama, Ketuhanan Yang Maha Esa, hadir menjadi sila yang memimpin atau menjiwai seluruh sila-sila lainnya. Untuk itu, pengamalan sila ketuhanan di dalam Pancasila adalah …|Jawaban di atas semua benar|Membangun persatuan bangsa|Dalam bentuk sikap mengasihi sesama manusia|Aktif berdemokrasi, hingga mewujudkan kesejahteraan bersama sebagaimana diajarkan oleh sila kedua sampai kelima|Tidak hanya dilihat sebatas pada bentuk-bentuk peribadatan agama/keyakinan seseorang
-g|E|Nilai-nilai Pancasila, sebagai penuntun (guiding principles) dalam kehidupan berbangsa dan bernegara, sudah seharusnya diimplementasikan oleh seluruh warga negara Indonesia. Nilai-nilai Pancasila tersebut memberikan pedoman dan norma untuk membangun karakter warga negara, sehingga dapat menjadi warga negara yang baik (good citizenship). Di bawah ini yang merupakan pengamalan atau tindakan dalam nilai sila pertama Pancasila adalah …|Keputusan yang diambil harus dapat dipertanggungjawabkan secara moral kepada Tuhan Yang Maha Esa|Mengembangkan sikap adil terhadap sesama|Memelihara ketertiban dunia yang berdasarkan kemerdekaan, perdamaian abadi dan keadilan sosial|Mengakui dan memperlakukan manusia sesuai dengan harkat dan martabatnya sebagai makhluk Tuhan Yang Maha Esa|Mengembangkan sikap saling menghormati kebebasan menjalankan ibadah sesuai dengan agama dan kepercayaannya masing-masing
-g|C|Makna yang terkandung dalam nilai-nilai Pancasila sebetulnya membentuk karakter bangsa Indonesia, sekaligus membedakannya dengan bangsa-bangsa lain di dunia. Sebagai warga sekolah, warga masyarakat, bangsa dan negara yang wajib kita lakukan adalah …|Menumbuhkan sikap dan perilaku sesuai nilai-nilai Pancasila|Mengajarkan nilai-nilai Pancasila terhadap teman terdekat|Menghayati dan mengamalkan nilai-nilai Pancasila dalam kehidupan sehari-hari|Mengajak orang-orang yang sering membuat onar dan kekacauan untuk sadar|Mengamankan nilai-nilai Pancasila dari rongrongan ideologi dari luar
-g|E|Negara menyelenggarakan pendidikan bagi seluruh warga negara tanpa membedakan status sosial, suku, agama, maupun kondisi ekonomi. Kebijakan tersebut mencerminkan keterkaitan nilai Pancasila dengan UUD NRI Tahun 1945, terutama …|Sila keempat dan Pasal 22E ayat (1)|Sila ketiga dan Pasal 30 ayat (1)|Sila kedua dan Pasal 27 ayat (3)|Sila pertama dan Pasal 29 ayat (2)|Sila kelima dan Pasal 31 ayat (1)
-g|C|Kebebasan berdemokrasi di Indonesia dijamin dan dilindungi oleh Undang-Undang Dasar Negara Republik Indonesia Tahun 1945, tepatnya Pasal 28 yang menegaskan: …|Setiap orang berhak atas kebebasan berserikat dan berkumpul untuk menentukan sikap politiknya|Setiap orang berhak atas kebebasan berserikat, berkumpul, dan mengeluarkan pendapat|Kemerdekaan berserikat dan berkumpul, mengeluarkan pikiran dengan lisan dan tulisan dan sebagainya ditetapkan dengan undang-undang|Setiap orang berhak atas kebebasan berserikat dan berkumpul untuk menentukan sikap dalam berdemokrasi
-g|B|Di dalam sila keempat Pancasila kita menjumpai rumusan Demokrasi Pancasila yaitu: Kerakyatan yang dipimpin oleh hikmah kebijaksanaan dalam permusyawaratan/perwakilan. Rumusan sila keempat ini diliputi oleh sila pertama, kedua, dan ketiga dan meliputi sila kelima, ini berarti sila-sila Pancasila merupakan satu kesatuan yang bulat dan utuh. Menurut Prof. S. Pamudji, yang tidak termasuk aspek formal dalam demokrasi Pancasila adalah …|Cara pengambilan keputusan|Adanya pengakuan harkat dan martabat manusia|Berhubungan dengan kekuasaan pemerintahan|Proses pemilihan wakil rakyat|Permusyawaratan wakil-wakil rakyat
-g|C|Perhatikan beberapa pernyataan berikut ini!^(1) Hak dapat bermakna semua hal yang harus diperoleh atau didapatkan^(2) Hak bisa berbentuk kewenangan atau kekuasaan untuk melakukan sesuatu^(3) Hak yang diperoleh merupakan akibat dari dilaksanakannya kewajiban^(4) Hak baru bisa diperoleh apabila kewajiban sudah dilakukan^(5) Setiap orang bebas melakukan apa saja karena merupakan haknya^Berdasarkan pernyataan-pernyataan tersebut di atas, yang merupakan prinsip dalam tata cara musyawarah dalam berbagai kehidupan dapat ditunjukkan pada nomor …|(1), (2), (4), dan (5)|(1), (2), (3), dan (5)|(1), (2), (3), dan (4)|(2), (3), (4), dan (5)|(1), (3), (4), dan (5)
-g|B|Undang-Undang Dasar Sementara Tahun 1950 Pasal 1 Ayat (1): Republik Indonesia yang merdeka dan berdaulat ialah suatu negara hukum yang demokratis dan berbentuk kesatuan. Sedang Pasal 1 Ayat (2): Kedaulatan Republik Indonesia adalah di tangan rakyat dan dilakukan oleh …|Perdana Menteri, Dewan Perwakilan Rakyat dan Senat|Pemerintah bersama-sama dengan Dewan Perwakilan Rakyat|Pemerintah bersama-sama Dewan Perwakilan Rakyat dan Senat|Pemerintah bersama lembaga perwakilan rakyat|Pemerintah atau Perdana Menteri dan Dewan Perwakilan Rakyat
-g|A|Perubahan Konstitusi RIS ke Undang-Undang Dasar Sementara (UUDS 1950) dituangkan dalam Undang-Undang Federal No. 7 Tahun 1950 tentang …|Perubahan Konstitusi Republik Indonesia Serikat menjadi Undang-Undang Dasar Sementara Republik Indonesia|Perubahan Konstitusi Republik Indonesia Serikat menjadi Undang-Undang Dasar Sementara yang berkedaulatan rakyat|Perubahan Konstitusi Republik Indonesia Serikat menjadi Undang-Undang Dasar 1945|Perubahan Konstitusi Republik Indonesia Serikat menjadi Undang-Undang Dasar Sementara Republik Indonesia untuk menjaga kedaulatan negara
-k|BCD|Perjalanan sejarah penerapan demokrasi di Indonesia mengalami berbagai fase dengan karakteristik yang berbeda. Dari pilihan di bawah ini, manakah pernyataan yang benar mengenai ciri-ciri utama pelaksanaan sistem demokrasi yang pernah berlaku di Indonesia pada periode tertentu? (Jawaban benar lebih dari satu)|Demokrasi Era Reformasi (1998–sekarang) merupakan periode kembalinya dominasi peran militer dalam politik, pembatasan hak-hak sipil, dan dilakukannya pengekangan terhadap lembaga-lembaga independen|Demokrasi Parlementer (1945–1959) ditandai dengan seringnya pergantian kabinet karena tidak adanya dukungan mayoritas yang stabil di parlemen, serta kuatnya peranan Dewan Perwakilan Rakyat (DPR)|Demokrasi Terpimpin (1959–1965) bercirikan dominasi kekuasaan Presiden, terbatasnya peran partai politik, dan meluasnya pengaruh militer sebagai kekuatan sosial-politik|Demokrasi Parlementer (1945–1959) bercirikan Presiden hanya sebagai kepala negara, sementara kepala pemerintahan dipegang oleh Perdana Menteri, yang bertanggung jawab kepada parlemen|Demokrasi Pancasila Era Orde Baru (1966–1998) ditandai dengan kebebasan pers yang sangat luas, pelaksanaan pemilu yang selalu kompetitif dan transparan, serta kuatnya supremasi hukum
-g|D|Perhatikan beberapa pernyataan berikut ini!^(1) UUD Negara RI Tahun 1945 membentuk struktur ketatanegaraan yang bertumpu pada kekuasaan tertinggi di tangan MPR yang sepenuhnya melakukan kedaulatan rakyat, yang mengakibatkan tidak adanya saling mengawasi dan saling mengimbangi (checks and balances) pada institusi-institusi kenegaraan.^(2) UUD Negara RI Tahun 1945 memberikan kekuasaan yang sangat terbatas kepada pemegang kekuasaan eksekutif (Presiden).^(3) UUD Negara RI Tahun 1945 mengandung pasal-pasal yang multitafsir atau arti ganda.^(4) UUD Negara RI Tahun 1945 memberikan kewenangan sangat besar kepada Presiden untuk mengatur hal-hal penting dengan Undang-Undang.^(5) Rumusan UUD Negara RI Tahun 1945 tentang kehidupan yang demokratis, supremasi hukum, pemberdayaan rakyat, penghormatan HAM, dan otonomi daerah belum cukup didukung dengan ketentuan konstitusi (MPR RI, 2022: 9–11).^Berdasarkan pernyataan-pernyataan tersebut di atas, yang merupakan dasar pemikiran yang melatarbelakangi dilakukannya perubahan Undang-Undang Dasar Negara Republik Indonesia Tahun 1945 dapat ditunjukkan pada nomor …|(2), (3), (4), dan (5)|(1), (2), (3), dan (5)|(1), (2), (3), dan (4)|(1), (3), (4), dan (5)|(1), (2), (4), dan (5)
-k|CDE|Salah satu perubahan penting hasil amandemen UUD 1945 adalah pergeseran kedaulatan dari yang semula “di tangan rakyat dan dilaksanakan sepenuhnya oleh Majelis Permusyawaratan Rakyat” menjadi “kedaulatan berada di tangan rakyat dan dilaksanakan menurut Undang-Undang Dasar”. Makna dan dampak perubahan tersebut adalah … (Jawaban benar lebih dari satu)|Kekuasaan MPR menjadi tidak terbatas sehingga dapat mengatur segala urusan negara|Kedaulatan rakyat dapat diabaikan jika situasi negara dianggap sedang dalam bahaya|Rakyat tidak hanya menyerahkan kedaulatannya kepada wakil-wakilnya, tetapi juga terlibat langsung melalui pemilu dan pengawasan terhadap penyelenggara negara|Semua lembaga negara berada di bawah kendali hukum dan konstitusi, tidak ada kekuasaan yang mutlak|Pembagian kekuasaan antar lembaga negara menjadi lebih jelas dan saling mengawasi serta mengimbangi
-m|SBB|Tentukan benar atau salah untuk setiap pernyataan (Demokrasi Terpimpin dan UUD 1945).|Pada masa Demokrasi Terpimpin, UUD 1945 sudah dilaksanakan sepenuhnya sesuai amanat konstitusi dan pemilu dilaksanakan secara teratur setiap lima tahun.|Sesuai Pasal 1 ayat (2) UUD 1945 hasil amandemen, kedaulatan berada di tangan rakyat dan dilaksanakan menurut Undang-Undang Dasar.|Amandemen UUD 1945 dilakukan antara lain untuk membatasi kekuasaan lembaga negara, memperkuat jaminan hak asasi manusia, dan menjadikan semua lembaga negara tunduk pada hukum.
-m|BBS|Tentukan benar atau salah setiap pernyataan tersebut (Demokrasi Pancasila dan penerapan demokrasi).|Demokrasi Pancasila berbeda dengan demokrasi liberal karena lebih mengutamakan musyawarah untuk mencapai mufakat daripada sekadar pemaksaan kehendak mayoritas melalui suara terbanyak.|Salah satu tantangan terbesar penerapan demokrasi di Indonesia saat ini adalah meningkatkan kesadaran hukum masyarakat serta transparansi dan akuntabilitas lembaga-lembaga negara.|Sepanjang sejarah kemerdekaan Indonesia, penerapan demokrasi selalu berjalan sesuai ketentuan UUD 1945 tanpa pernah mengalami penyimpangan atau kendala apa pun.
-g|E|Dekrit Presiden 5 Juli 1959 dikeluarkan karena Dewan Konstituante gagal menetapkan Undang-Undang Dasar yang baru. Berikut ini yang bukan isi Dekrit Presiden 5 Juli 1959 adalah …|Pembubaran Konstituante|Berlakunya kembali UUD 1945|Tidak berlakunya lagi UUDS 1950|Pembentukan MPRS dan DPAS dalam waktu sesingkat-singkatnya|Pembentukan negara federal berdasarkan Konstitusi RIS
-g|B|Perubahan (amandemen) UUD Negara RI Tahun 1945 dilakukan secara bertahap oleh MPR sebanyak empat kali. Perubahan pertama dilakukan pada tahun …|1998|1999|2000|2001|2002
-g|B|Lembaga negara baru hasil amandemen UUD 1945 yang berwenang menguji undang-undang terhadap UUD, memutus sengketa kewenangan lembaga negara, dan memutus pembubaran partai politik adalah …|Mahkamah Agung|Mahkamah Konstitusi|Komisi Yudisial|Dewan Perwakilan Daerah|Badan Pemeriksa Keuangan
-k|BC|Perubahan UUD 1945 membawa sejumlah perubahan pada sistem ketatanegaraan Indonesia. Dari pernyataan berikut, manakah dua (2) pernyataan yang benar mengenai hasil amandemen UUD 1945? (Jawaban benar lebih dari satu)|MPR tetap berkedudukan sebagai lembaga tertinggi negara yang melaksanakan sepenuhnya kedaulatan rakyat|Presiden dan Wakil Presiden dipilih langsung oleh rakyat dalam satu pasangan calon|Dibentuk Dewan Perwakilan Daerah (DPD) sebagai lembaga perwakilan yang mewakili daerah|Penjelasan UUD 1945 tetap dipertahankan sebagai bagian yang tidak terpisahkan dari UUD|Presiden berwenang membubarkan DPR apabila kebijakannya tidak didukung
-m|SBB|Tentukan benar atau salah setiap pernyataan tersebut (Pemilihan Umum menurut UUD NRI Tahun 1945).|Peserta pemilihan umum untuk memilih anggota DPR dan DPRD adalah perseorangan.|Pemilihan umum dilaksanakan secara langsung, umum, bebas, rahasia, jujur, dan adil setiap lima tahun sekali.|Pemilihan umum diselenggarakan oleh suatu komisi pemilihan umum yang bersifat nasional, tetap, dan mandiri.
-g|E|Perhatikan beberapa pernyataan berikut ini!^(1) Menyempurnakan aturan dasar mengenai tatanan negara dalam mencapai tujuan nasional^(2) Menyempurnakan aturan dasar mengenai jaminan pelaksanaan kedaulatan rakyat serta mempertegas negara hukum^(3) Menyempurnakan aturan dasar mengenai jaminan perlindungan hak asasi manusia sesuai perkembangan zaman^(4) Menyempurnakan aturan dasar mengenai penyelenggaraan negara secara demokratis dan modern^(5) Mengubah bentuk Negara Kesatuan menjadi negara federal^Berdasarkan pernyataan-pernyataan tersebut di atas, yang merupakan tujuan dilakukannya perubahan UUD Negara RI Tahun 1945 dapat ditunjukkan pada nomor …|(1), (2), (3), dan (5)|(1), (2), (4), dan (5)|(1), (3), (4), dan (5)|(2), (3), (4), dan (5)|(1), (2), (3), dan (4)
-m|BSB|Tentukan benar atau salah setiap pernyataan tersebut (Pancasila sebagai ideologi terbuka).|Dalam ideologi terbuka Pancasila, nilai dasarnya bersifat tetap, sedangkan nilai instrumentalnya dapat disesuaikan dengan perkembangan zaman.|Keterbukaan Pancasila berarti Pancasila boleh diganti dengan ideologi lain apabila masyarakat menghendakinya.|Keterbukaan Pancasila tetap harus berpegang pada nilai dasarnya dan memperhatikan nilai-nilai budaya bangsa.
-k|ACE|Berikut ini yang merupakan contoh pengamalan sila keempat Pancasila dalam kehidupan sehari-hari adalah tiga (3) pernyataan berikut. (Jawaban benar lebih dari satu)|Menghormati pendapat teman yang berbeda saat bermusyawarah di kelas|Memaksakan kehendak karena kelompoknya merupakan kelompok mayoritas|Menerima hasil keputusan musyawarah dengan itikad baik dan melaksanakannya dengan penuh tanggung jawab|Mengutamakan kepentingan pribadi dalam pengambilan keputusan bersama|Menggunakan hak pilih dalam pemilihan ketua OSIS secara jujur tanpa paksaan
-m|BBS|Tentukan benar atau salah setiap pernyataan tersebut (Perkembangan demokrasi di Indonesia).|Pemilihan umum pertama di Indonesia diselenggarakan pada tahun 1955 pada masa Demokrasi Parlementer untuk memilih anggota DPR dan Konstituante.|Pada masa Demokrasi Terpimpin, Presiden Soekarno diangkat sebagai presiden seumur hidup melalui Ketetapan MPRS.|Pada masa Orde Baru, praktik demokrasi sepenuhnya berjalan sesuai UUD 1945 tanpa penyimpangan, termasuk dalam hal pembatasan masa jabatan presiden.
-g|B|Perhatikan beberapa pernyataan berikut ini!^(1) Kedaulatan berada di tangan rakyat dan dilaksanakan menurut Undang-Undang Dasar^(2) Keputusan selalu ditentukan oleh suara terbanyak tanpa perlu musyawarah^(3) Pengambilan keputusan mengutamakan musyawarah untuk mencapai mufakat^(4) Kebebasan individu dijalankan tanpa batas dan tanpa memperhatikan kepentingan orang lain^(5) Keputusan dapat dipertanggungjawabkan secara moral kepada Tuhan Yang Maha Esa^Berdasarkan pernyataan-pernyataan tersebut di atas, yang merupakan prinsip demokrasi Pancasila dapat ditunjukkan pada nomor …|(1), (2), dan (3)|(1), (3), dan (5)|(2), (4), dan (5)|(2), (3), dan (4)|(1), (4), dan (5)
-m|SSB|Tentukan benar atau salah setiap pernyataan tersebut (Ketentuan Pasal 1 UUD NRI Tahun 1945).|Setelah amandemen, MPR tetap berkedudukan sebagai lembaga tertinggi negara yang dapat memberhentikan Presiden kapan saja menurut kehendaknya.|Menurut Pasal 1 ayat (1), Negara Indonesia ialah negara serikat (federal) yang berbentuk republik.|Menurut Pasal 1 ayat (3), Negara Indonesia adalah negara hukum.
-k|AC|Pancasila berkedudukan sebagai sumber dari segala sumber hukum negara. Dari pernyataan berikut, manakah dua (2) pernyataan yang tepat mengenai makna kedudukan tersebut? (Jawaban benar lebih dari satu)|Semua peraturan perundang-undangan tidak boleh bertentangan dengan nilai-nilai Pancasila|Pancasila berada di bawah UUD dalam hierarki peraturan sehingga dapat dikesampingkan|Pancasila menjadi sumber nilai dan landasan dalam pembentukan hukum nasional|Hanya undang-undang buatan DPR yang bersumber dari Pancasila, sedangkan peraturan daerah tidak|Pancasila hanya mengikat penyelenggara negara, tidak mengikat warga negara
-m|SBS|Tentukan benar atau salah setiap pernyataan tersebut (Tantangan dan pengamalan Pancasila).|Pancasila tidak perlu lagi dipelajari karena sudah final dan otomatis dihayati oleh seluruh warga negara.|Globalisasi dapat menjadi tantangan bagi Pancasila karena arus nilai asing seperti individualisme, konsumerisme, dan hedonisme dapat melunturkan nilai-nilai bangsa.|Mengutamakan kepentingan kelompok sendiri dan menolak perbedaan merupakan wujud pengamalan sila ketiga.`};
+pkn:`g|B|Berdasarkan Pasal 1 ayat (1) UUD NRI Tahun 1945, bentuk negara Indonesia adalah …|Negara serikat berbentuk kerajaan|Negara kesatuan yang berbentuk republik|Negara kesatuan berbentuk monarki|Negara federal berbentuk republik
+g|C|Makna kedaulatan berada di tangan rakyat dan dilaksanakan menurut UUD adalah …|Kekuasaan tertinggi dijalankan tanpa batas oleh presiden|Rakyat dapat menjalankan pemerintahan tanpa aturan|Kekuasaan berasal dari rakyat dan pelaksanaannya dibatasi konstitusi|Seluruh keputusan negara harus diputuskan melalui referendum
+g|A|Pernyataan bahwa Indonesia adalah negara hukum tercantum dalam …|Pasal 1 ayat (3)|Pasal 2 ayat (1)|Pasal 3 ayat (2)|Pasal 4 ayat (1)
+g|D|Lembaga yang berwenang mengubah dan menetapkan UUD adalah …|DPR|Presiden|Mahkamah Agung|MPR
+g|A|Anggota MPR terdiri atas …|Anggota DPR dan anggota DPD|Presiden dan para menteri|Anggota DPR dan seluruh gubernur|Anggota MA dan MK
+g|B|Presiden memegang kekuasaan pemerintahan menurut UUD. Dalam menjalankan tugasnya, presiden dibantu oleh …|Ketua DPR|Wakil presiden|Ketua MA|Ketua BPK
+g|B|Masa jabatan presiden dan wakil presiden menurut UUD adalah …|4 tahun dan dapat dipilih tanpa batas|5 tahun dan dapat dipilih kembali satu kali|6 tahun dan dapat dipilih kembali dua kali|7 tahun tanpa pemilihan kembali
+g|A|Lembaga yang memegang kekuasaan membentuk undang-undang adalah …|DPR|DPD|MPR|BPK
+g|B|Fungsi DPR yang disebutkan secara tegas dalam UUD meliputi …|Yudikatif, eksekutif, dan audit|Legislasi, anggaran, dan pengawasan|Moneter, kehakiman, dan diplomasi|Pertahanan, keamanan, dan peradilan
+g|A|Pemilihan umum di Indonesia dilaksanakan secara …|Langsung, umum, bebas, rahasia, jujur, dan adil|Terbuka dan wajib diikuti semua warga tanpa pengecualian|Tidak langsung dan terbatas|Rahasia tetapi tidak harus adil
+g|C|Lembaga yang memeriksa pengelolaan dan tanggung jawab keuangan negara adalah …|Komisi Yudisial|Bank Indonesia|Badan Pemeriksa Keuangan|Mahkamah Konstitusi
+g|B|Kekuasaan kehakiman merupakan kekuasaan yang …|Berada di bawah presiden|Merdeka untuk menyelenggarakan peradilan|Dijalankan oleh DPR|Dapat diintervensi partai politik
+g|A|Persamaan kedudukan warga negara di dalam hukum dan pemerintahan tercantum dalam …|Pasal 27 ayat (1)|Pasal 29 ayat (1)|Pasal 31 ayat (2)|Pasal 33 ayat (3)
+g|C|Hak setiap warga negara untuk memperoleh pendidikan diatur dalam …|Pasal 28|Pasal 30|Pasal 31|Pasal 34
+g|B|Ketentuan bahwa negara menjamin kemerdekaan tiap-tiap penduduk untuk memeluk agama dan beribadat menurut agamanya terdapat pada …|Pasal 27|Pasal 29 ayat (2)|Pasal 32|Pasal 35
+g|B|Perekonomian disusun sebagai usaha bersama berdasar atas asas …|Persaingan bebas|Kekeluargaan|Individualisme|Monopoli
+g|C|Bumi, air, dan kekayaan alam yang terkandung di dalamnya dikuasai oleh negara dan dipergunakan untuk …|Kepentingan pejabat negara|Kepentingan pemilik modal saja|Sebesar-besar kemakmuran rakyat|Kepentingan pemerintah pusat saja
+g|A|Bendera Negara Indonesia adalah …|Merah Putih|Merah Biru|Sang Merah|Putih Hijau
+g|C|Bahasa negara ialah …|Bahasa daerah|Bahasa Melayu|Bahasa Indonesia|Bahasa persatuan daerah
+g|B|Lambang negara Indonesia adalah …|Bintang Nusantara|Garuda Pancasila dengan semboyan Bhinneka Tunggal Ika|Burung Rajawali Merah|Pohon Beringin
+k|ABCD|Pilih semua pernyataan yang benar tentang Pasal 1 UUD NRI Tahun 1945.|Indonesia adalah negara kesatuan.|Bentuk pemerintahan Indonesia adalah republik.|Kedaulatan berada di tangan rakyat dan dilaksanakan menurut UUD.|Indonesia adalah negara hukum.
+k|ABC|Hal-hal yang merupakan kewenangan MPR menurut UUD adalah …|Mengubah dan menetapkan UUD|Melantik presiden dan/atau wakil presiden|Memberhentikan presiden dan/atau wakil presiden menurut UUD|Mengangkat seluruh menteri secara langsung
+k|ABC|Pernyataan yang benar mengenai presiden dan wakil presiden adalah …|Presiden memegang kekuasaan pemerintahan menurut UUD.|Presiden dan wakil presiden dipilih dalam satu pasangan secara langsung oleh rakyat.|Masa jabatan presiden lima tahun.|Presiden dapat membekukan atau membubarkan DPR.
+k|ABC|Yang termasuk hak DPR menurut UUD adalah …|Hak interpelasi|Hak angket|Hak menyatakan pendapat|Hak mengadili perkara pidana
+k|ABCD|Pernyataan yang tepat tentang pemilihan umum adalah …|Dilaksanakan setiap lima tahun sekali.|Diselenggarakan untuk memilih anggota DPR, DPD, presiden/wakil presiden, dan DPRD.|Dilaksanakan secara langsung, umum, bebas, rahasia, jujur, dan adil.|Diselenggarakan oleh Komisi Pemilihan Umum yang bersifat nasional, tetap, dan mandiri.
+k|ABC|Yang termasuk lingkungan kekuasaan kehakiman menurut UUD adalah …|Mahkamah Agung|Mahkamah Konstitusi|Badan peradilan di bawah Mahkamah Agung|Dewan Perwakilan Rakyat
+k|ABCD|Pilih pernyataan yang sesuai dengan hak asasi manusia dalam Pasal 28A–28J.|Setiap orang berhak untuk hidup serta mempertahankan hidup dan kehidupannya.|Setiap orang berhak membentuk keluarga dan melanjutkan keturunan melalui perkawinan yang sah.|Setiap orang bebas dari perlakuan diskriminatif atas dasar apa pun.|Dalam menjalankan hak dan kebebasannya, setiap orang wajib tunduk pada pembatasan yang ditetapkan dengan undang-undang untuk menghormati hak orang lain.
+k|ABC|Pernyataan yang benar tentang pertahanan dan keamanan negara adalah …|Tiap-tiap warga negara berhak dan wajib ikut serta dalam usaha pertahanan dan keamanan negara.|TNI dan Polri merupakan kekuatan utama dalam sistem pertahanan dan keamanan rakyat semesta.|Rakyat merupakan kekuatan pendukung.|Pertahanan dan keamanan hanya menjadi tanggung jawab presiden.
+k|ABC|Ketentuan yang sesuai dengan Pasal 31 tentang pendidikan adalah …|Setiap warga negara berhak mendapat pendidikan.|Setiap warga negara wajib mengikuti pendidikan dasar dan pemerintah wajib membiayainya.|Negara memprioritaskan anggaran pendidikan sekurang-kurangnya 20 persen dari APBN dan APBD.|Pendidikan nasional harus menghapus nilai keagamaan dan kebudayaan.
+k|ABC|Pernyataan yang sesuai dengan Pasal 33 dan Pasal 34 adalah …|Perekonomian disusun sebagai usaha bersama berdasar asas kekeluargaan.|Cabang produksi yang penting bagi negara dan menguasai hajat hidup orang banyak dikuasai oleh negara.|Fakir miskin dan anak-anak terlantar dipelihara oleh negara.|Negara tidak perlu mengembangkan sistem jaminan sosial.
+k|ABCD|Yang termasuk identitas negara yang diatur dalam UUD adalah …|Bendera negara Sang Merah Putih|Bahasa negara Bahasa Indonesia|Lambang negara Garuda Pancasila dengan semboyan Bhinneka Tunggal Ika|Lagu kebangsaan Indonesia Raya
+k|ABC|Pilih pernyataan yang benar tentang pemerintah daerah dan otonomi daerah.|Pemerintahan daerah mengatur dan mengurus sendiri urusan pemerintahan menurut asas otonomi dan tugas pembantuan.|Gubernur, bupati, dan wali kota masing-masing sebagai kepala pemerintah daerah dipilih secara demokratis.|Negara mengakui dan menghormati satuan pemerintahan daerah yang bersifat khusus atau istimewa.|Semua urusan pemerintahan daerah harus selalu diputuskan langsung oleh presiden.
+s|B|Indonesia adalah negara kesatuan yang berbentuk republik.
+s|S|Kedaulatan Indonesia berada di tangan presiden dan tidak dibatasi UUD.
+s|B|MPR terdiri atas anggota DPR dan anggota DPD yang dipilih melalui pemilihan umum.
+s|S|Presiden dapat membekukan dan/atau membubarkan DPR.
+s|B|Setiap warga negara memiliki kedudukan yang sama di dalam hukum dan pemerintahan.
+s|B|Negara menjamin kemerdekaan penduduk untuk memeluk agama dan beribadat menurut agama dan kepercayaannya.
+s|B|Anggaran pendidikan dalam APBN dan APBD diprioritaskan sekurang-kurangnya dua puluh persen.
+s|S|Perubahan UUD dapat dilakukan oleh presiden seorang diri tanpa sidang MPR.`,
+hin:`g|D|Secara etimologis, kata Upaniṣad berasal dari upa, ni, dan ṣad yang berarti ....|melakukan persembahan api suci|mengembara mencari kebenaran|membaca mantra di tepi sungai suci|duduk dekat di bawah (kaki) guru untuk menerima ajaran rahasia
+g|A|Dalam pembagian isi Weda, Upaniṣad termasuk bagian ....|Jñāna Kāṇḍa (bagian pengetahuan) di akhir Weda|Itihāsa yang berisi kisah kepahlawanan|Karma Kāṇḍa yang berisi tata upacara|Saṁhitā yang berisi kumpulan mantra
+g|C|Karena terletak di akhir Weda dan memuat ajaran puncak, Upaniṣad juga disebut ....|Smṛti|Dharmaśāstra|Vedānta|Purāṇa
+g|B|Dalam ajaran Upaniṣad, percikan Brahman yang ada pada diri setiap makhluk hidup disebut ....|Māyā|Ātman|Karma|Prakṛti
+g|D|Mahāvākya Tat Tvam Asi mengandung makna ....|Tuhan dan manusia selamanya terpisah|segala perbuatan pasti berbuah|kebenaran akhirnya akan menang|engkau adalah itu, Ātman dan Brahman pada hakikatnya satu
+g|A|Mahāvākya Aham Brahmāsmi terdapat dalam kitab ....|Bṛhadāraṇyaka Upaniṣad|Aitareya Upaniṣad|Chāndogya Upaniṣad|Māṇḍūkya Upaniṣad
+g|C|Ajaran neti-neti (bukan ini, bukan itu) dalam Upaniṣad dimaksudkan untuk menunjukkan bahwa ....|Tuhan itu tidak ada|semua ritual harus ditinggalkan|Brahman tidak dapat dibatasi oleh sifat dan dijangkau oleh pikiran maupun kata-kata|Atman tidak dimiliki manusia
+g|B|Menurut Upaniṣad, mokṣa dicapai dengan ....|menyiksa diri dan menolak kehidupan|menyadari kesatuan Ātman dengan Brahman melalui pengetahuan sejati (jñāna)|mengumpulkan kekayaan sebanyak-banyaknya|menghafal seluruh mantra tanpa memahami
+g|D|Berikut ini yang termasuk Upaniṣad utama (Mukhya Upaniṣad) adalah ....|Manawa Dharmaśāstra|Sārasamuccaya|Ṛg Veda Saṁhitā|Chāndogya Upaniṣad
+g|A|Sad Darśana berarti ....|enam cara pandang (sistem filsafat) Hindu yang bersumber dari Weda|enam jenis yajña|enam kitab suci Weda|enam musuh dalam diri manusia
+g|C|Pendiri Nyāya Darśana adalah ....|Kapila|Kaṇāda|Gautama (Akṣapāda)|Patañjali
+g|B|Empat sumber pengetahuan benar (pramāṇa) dalam Nyāya adalah ....|brahmacāri, gṛhastha, wānaprastha, dan bhikṣuka|pratyakṣa, anumāna, upamāna, dan śabda|dharma, artha, kāma, dan mokṣa|yama, niyama, āsana, dan prāṇāyāma
+g|D|Ajaran pokok Vaiśeṣika yang dikembangkan Kaṇāda adalah ....|pembebasan dengan mengendalikan pikiran|kewajiban melaksanakan ritual Weda|alam berasal dari puruṣa dan prakṛti|realitas terdiri atas kategori (padārtha) dan alam tersusun dari atom (paramāṇu)
+g|A|Sāṁkhya mengajarkan dualisme realitas, yaitu ....|Puruṣa (kesadaran) dan Prakṛti (materi)|atom dan ruang|dharma dan adharma|sukha dan duḥkha
+g|C|Tiga guṇa dalam ajaran Sāṁkhya adalah ....|Utpatti, Sthiti, dan Pralīna|Dharma, Artha, dan Kāma|Sattwa, Rajas, dan Tamas|Satyam, Śiwam, dan Sundaram
+g|B|Menurut Yoga Sūtra Patañjali, yoga adalah ....|perdebatan filsafat tentang Brahman|pengendalian gejolak pikiran (citta vṛtti nirodha)|latihan fisik semata untuk kebugaran|pemujaan kepada dewa-dewa
+g|D|Urutan Aṣṭāṅga Yoga yang benar adalah ....|Niyama – Yama – Āsana – Prāṇāyāma – Pratyāhāra – Dhyāna – Dhāraṇā – Samādhi|Yama – Niyama – Prāṇāyāma – Āsana – Pratyāhāra – Dhāraṇā – Dhyāna – Samādhi|Yama – Niyama – Āsana – Pratyāhāra – Prāṇāyāma – Dhāraṇā – Dhyāna – Samādhi|Yama – Niyama – Āsana – Prāṇāyāma – Pratyāhāra – Dhāraṇā – Dhyāna – Samādhi
+g|A|Ajaran pokok Mīmāṁsā (Pūrva Mīmāṁsā) yang dikembangkan Jaiminī adalah ....|pelaksanaan dharma melalui ritual dan yajña sesuai Weda|teori atom sebagai dasar alam|pengetahuan tentang Brahman semata|dualisme puruṣa dan prakṛti
+g|C|Kitab dasar (sūtra) dari Vedānta Darśana adalah ....|Nyāya Sūtra|Yoga Sūtra|Brahma Sūtra karya Bādarāyaṇa|Mīmāṁsā Sūtra
+g|B|Hakikat Wiwaha menurut ajaran Hindu adalah ....|pesta pertemuan dua keluarga besar|ikatan lahir batin antara pria dan wanita sebagai suami istri yang disahkan secara agama untuk membentuk keluarga|perjanjian bisnis antara dua keluarga|kontrak sementara yang dapat diakhiri sesuka hati
+g|D|Tiga tujuan Wiwaha menurut ajaran Hindu adalah ....|Satya, Ahiṁsā, dan Brahmacarya|Dharma, Artha, dan Kāma|Dewa Yajña, Pitra Yajña, dan Manusa Yajña|Dharmasampati, Praja, dan Rati
+g|A|Keluarga sukinah adalah keluarga yang ....|bahagia dan sejahtera lahir batin berlandaskan dharma|kaya raya dan terkenal|tidak pernah menghadapi masalah|memiliki banyak anak
+g|C|Praja sebagai salah satu tujuan Wiwaha berarti ....|menambah jumlah anggota keluarga semata|mendapat kedudukan sosial|memperoleh keturunan yang suputra (anak berbudi luhur)|memperoleh harta warisan
+g|B|Dharmasampati sebagai tujuan Wiwaha berarti ....|suami istri hidup terpisah sesuai tugas|suami istri bersama-sama melaksanakan dharma (kewajiban suci)|suami istri saling bersaing dalam harta|pasangan hanya mengejar kesenangan
+g|D|Menurut ajaran Hindu, Wiwaha disaksikan oleh tiga saksi, yaitu ....|Raja Saksi, Menteri Saksi, dan Rakyat Saksi|Brahma Saksi, Wisnu Saksi, dan Siwa Saksi|Rsi Saksi, Pitra Saksi, dan Guru Saksi|Dewa Saksi, Manusa Saksi, dan Bhuta Saksi
+g|A|Tahap kehidupan (Catur Āśrama) tempat seseorang menjalani kehidupan berumah tangga adalah ....|Gṛhastha Āśrama|Bhikṣuka Āśrama|Wānaprastha Āśrama|Brahmacāri Āśrama
+g|C|Bentuk perkawinan yang paling dianjurkan (ideal) dalam Hindu adalah ....|Asura Wiwaha|Gandharwa Wiwaha|Brahma Wiwaha|Paisaca Wiwaha
+g|B|Dalam Catur Guru Bhakti, orang tua yang melahirkan dan membesarkan anak disebut ....|Guru Wisesa|Guru Rupaka|Guru Pengajian|Guru Swadhyāya
+g|D|Atma Kertih adalah upaya ....|menjaga kelestarian hutan|membersihkan sumber air danau|menjaga kelestarian laut|menyucikan Ātman (kesucian diri dan batin)
+g|A|Wana Kertih adalah upaya ....|menjaga kelestarian hutan|menyucikan roh leluhur|melestarikan sumber air danau|meningkatkan kualitas manusia
+k|ABC|Pilih semua pernyataan yang benar tentang Upaniṣad!|Terletak di bagian akhir Weda sehingga disebut Vedānta|Berisi ajaran filsafat tentang Brahman, Ātman, dan mokṣa|Berarti duduk dekat guru untuk menerima ajaran rahasia|Isinya terutama tata cara upacara kurban (Karma Kāṇḍa)|Termasuk kitab Smṛti, bukan Śruti
+k|ACD|Pilih semua pasangan darśana dan pendirinya yang benar!|Sāṁkhya – Kapila|Nyāya – Bādarāyaṇa|Mīmāṁsā – Jaiminī|Yoga – Patañjali|Vaiśeṣika – Gautama
+k|ABD|Pilih semua yang merupakan tujuan Wiwaha menurut ajaran Hindu!|Dharmasampati: bersama melaksanakan dharma|Rati: memperoleh kebahagiaan batin berdasarkan dharma|Memenuhi nafsu semata tanpa dharma|Praja: memperoleh keturunan suputra|Menumpuk harta sebanyak-banyaknya
+k|ACE|Pilih semua syarat Wiwaha yang sah menurut ajaran Hindu dan peraturan perkawinan!|Mendapat persetujuan kedua calon mempelai|Boleh dilakukan antara calon yang masih sedarah dekat|Dicatatkan sesuai peraturan perundang-undangan|Boleh tanpa persetujuan calon mempelai bila keluarga menghendaki|Dilaksanakan menurut hukum agama Hindu dan disahkan pemuka agama
+k|ABE|Pilih semua pasangan Sad Kertih dan maknanya yang benar!|Atma Kertih – penyucian Ātman|Jana Kertih – peningkatan kualitas manusia|Segara Kertih – pelestarian hutan|Wana Kertih – pelestarian laut|Danu Kertih – pelestarian danau dan sumber air
+m|BBSB|Perhatikan pernyataan tentang mahāvākya berikut!|Tat Tvam Asi terdapat dalam Chāndogya Upaniṣad.|Aham Brahmāsmi berarti “Aku adalah Brahman”.|Mahāvākya menyatakan bahwa Ātman dan Brahman berbeda dan tidak mungkin menyatu.|Ayam Ātmā Brahma terdapat dalam Māṇḍūkya Upaniṣad.
+m|BSBS|Perhatikan pernyataan tentang Sad Darśana berikut!|Nyāya menekankan logika dan cara memperoleh pengetahuan yang benar.|Sāṁkhya mengajarkan bahwa realitas hanya satu tanpa dualisme.|Yoga Darśana memuat delapan tahap yang disebut Aṣṭāṅga Yoga.|Mīmāṁsā disebut juga Uttara Mīmāṁsā.
+m|BBSS|Perhatikan pernyataan tentang bentuk-bentuk Wiwaha berikut!|Brahma Wiwaha: putri diserahkan kepada pria berbudi dan ahli Weda setelah dipinang dengan hormat.|Gandharwa Wiwaha: perkawinan atas dasar saling cinta tanpa restu orang tua.|Raksasa Wiwaha: dilakukan dengan restu penuh kedua keluarga.|Paisaca Wiwaha termasuk bentuk perkawinan yang dianjurkan.
+m|BSBS|Perhatikan pernyataan tentang kewajiban dalam keluarga sukinah berikut!|Catur Guru terdiri atas Guru Rupaka, Guru Pengajian, Guru Wisesa, dan Guru Swadhyāya.|Guru Wisesa adalah orang tua yang melahirkan dan membesarkan anak.|Berbakti kepada orang tua termasuk kewajiban anak dalam keluarga.|Mengurus rumah tangga hanya kewajiban istri, suami boleh lepas tangan.
+m|BBBS|Perhatikan pernyataan tentang Sad Kertih berikut!|Wana Kertih adalah upaya menjaga kelestarian hutan.|Segara Kertih berarti menjaga kesucian dan kelestarian laut.|Jagat Kertih bertujuan menjaga keharmonisan alam semesta.|Sad Kertih hanya mengatur hubungan manusia dengan manusia dan tidak menyangkut alam.`,
+bud:`g|A|Secara umum, Sīla berarti ....|moralitas atau perilaku bermoral sebagai dasar pembinaan diri|pemusatan pikiran|pembebasan dari kelahiran kembali|kebijaksanaan tertinggi
+g|C|Unsur Jalan Mulia Berunsur Delapan yang termasuk kelompok Sīla adalah ....|Ucapan Benar, Usaha Benar, dan Konsentrasi Benar|Usaha Benar, Perhatian Benar, dan Konsentrasi Benar|Ucapan Benar, Perbuatan Benar, dan Mata Pencaharian Benar|Pandangan Benar, Pikiran Benar, dan Perhatian Benar
+g|B|Kelompok Paññā (kebijaksanaan) dalam Jalan Mulia Berunsur Delapan terdiri dari ....|Mata Pencaharian Benar dan Konsentrasi Benar|Pandangan Benar dan Pikiran Benar|Usaha Benar dan Perhatian Benar|Ucapan Benar dan Perbuatan Benar
+g|D|Kelompok Samādhi (konsentrasi) dalam Jalan Mulia Berunsur Delapan terdiri dari ....|Pikiran Benar, Ucapan Benar, dan Perhatian Benar|Pandangan Benar, Pikiran Benar, dan Usaha Benar|Ucapan Benar, Perbuatan Benar, dan Mata Pencaharian Benar|Usaha Benar, Perhatian Benar, dan Konsentrasi Benar
+g|A|Sila pertama Pañcasīla Buddhis berisi latihan untuk ....|menghindari pembunuhan makhluk hidup|menghindari ucapan tidak benar|menghindari pengambilan barang yang tidak diberikan|menghindari minuman keras yang melemahkan kesadaran
+g|C|Menjauhi minuman keras dan narkoba termasuk dalam sila ke- ....|dua|satu|lima|tiga
+g|B|Berdana dan merawat orang tua dengan penuh kasih termasuk ....|Vāritta Sīla|Cāritta Sīla|Pātimokkha Sīla|Hīna Sīla
+g|D|Menahan diri untuk tidak mengambil barang milik orang lain termasuk ....|Cāritta Sīla|Paññā|Samādhi|Vāritta Sīla
+g|A|Latihan tambahan dalam Aṭṭhaṅga Sīla dibanding Pañcasīla adalah ....|tidak makan makanan setelah lewat tengah hari|menghindari pembunuhan|menghindari pencurian|menghindari ucapan tidak benar
+g|C|Dasa Sīla (sepuluh latihan sila) dijalankan oleh ....|setiap umat awam setiap hari|anak-anak sekolah minggu|sāmaṇera (calon bhikkhu)|penjaga vihara
+g|B|Urutan pelatihan dalam ajaran Buddha yang benar adalah ....|Paññā, Sīla, Samādhi|Sīla, Samādhi, Paññā|Paññā, Samādhi, Sīla|Samādhi, Sīla, Paññā
+g|D|Contoh penerapan Mata Pencaharian Benar adalah ....|berdagang senjata|memperdagangkan makhluk hidup|menjual minuman keras|bekerja atau berdagang secara jujur tanpa merugikan makhluk lain
+g|A|Kata Pūjā berarti ....|penghormatan|pengorbanan hewan|meditasi pandangan terang|permintaan kekayaan
+g|C|Āmisa Pūjā adalah penghormatan dengan cara ....|bermeditasi pandangan terang|melaksanakan ajaran Buddha dalam hidup|mempersembahkan benda seperti bunga, dupa, dan lilin|membaca Abhidhamma
+g|B|Belajar Dhamma dan bermeditasi merupakan contoh ....|Kathina|Paṭipatti Pūjā|Āmisa Pūjā|Pindapāta
+g|D|Persembahan bunga dalam puja melambangkan ....|kemakmuran|kebahagiaan abadi|kekuatan|ketidakkekalan (anicca) segala sesuatu
+g|A|Persembahan dupa atau wewangian dalam puja melambangkan ....|keharuman sīla dan perbuatan baik yang menyebar|kekuasaan|kemegahan|kekayaan
+g|C|Persembahan lilin atau pelita dalam puja melambangkan ....|kekuatan gaib|kemarahan|penerangan batin yang mengusir kegelapan kebodohan|panasnya api neraka
+g|B|Bacaan Namakkāra (Namo tassa Bhagavato Arahato Sammāsambuddhassa) bertujuan ....|mengusir roh jahat|menyatakan penghormatan kepada Sang Bhagavā, Arahant, Yang Telah Mencapai Penerangan Sempurna|memanggil roh leluhur|meminta berkah kepada para dewa
+g|D|Hari Waisak memperingati ....|pembentukan Sangha bhikkhunī|khotbah pertama kepada lima pertapa|persembahan jubah setelah Vassa|kelahiran, pencapaian penerangan sempurna, dan parinibbāna Buddha Gotama
+g|A|Hari Asadha memperingati ....|khotbah pertama Buddha (Dhammacakkappavattana Sutta) kepada lima pertapa|kelahiran Pangeran Siddhattha|parinibbāna Buddha|pencapaian penerangan sempurna
+g|C|Kathina adalah upacara ....|peringatan kelahiran Buddha|pembacaan Abhidhamma sepanjang malam|persembahan jubah kepada Sangha setelah masa Vassa|penahbisan sāmaṇera
+g|B|Semboyan Bhinneka Tunggal Ika terdapat dalam kitab ....|Nagarakertagama karya Mpu Prapanca|Kakawin Sutasoma karya Mpu Tantular|Arjunawiwaha karya Mpu Kanwa|Pararaton
+g|D|Raja India yang dalam prasastinya menganjurkan sikap saling menghormati antaragama adalah ....|Bimbisāra|Pasenadi|Ajātasattu|Asoka
+g|A|Pesan utama Kālāma Sutta bagi sikap dalam keberagaman adalah ....|tidak menerima sesuatu begitu saja, tetapi menyelidiki dan membuktikannya sendiri|hanya mempercayai kata guru|menolak ajaran orang lain|menerima semua ajaran tanpa memeriksa
+g|C|Empat sifat luhur (Brahmavihāra) adalah ....|sīla, samādhi, paññā, dan dāna|lobha, dosa, moha, dan māna|mettā, karuṇā, muditā, dan upekkhā|saddhā, viriya, sati, dan samādhi
+g|B|Sikap ramah dan tidak membeda-bedakan teman yang berbeda agama merupakan penerapan ....|dosa (kebencian)|mettā (cinta kasih universal)|lobha (keserakahan)|māna (kesombongan)
+g|D|Menanam pohon dan tidak membuang sampah sembarangan merupakan penerapan nilai Buddhis berupa ....|sikap acuh terhadap lingkungan|penyiksaan diri|keterikatan pada harta|mettā dan karuṇā terhadap semua makhluk dan lingkungan
+g|A|Pertapa Gotama mencapai penerangan sempurna di bawah pohon ....|Bodhi|Sāla|Jati|Kelapa
+g|C|Majjhima Paṭipadā (Jalan Tengah) berarti ....|hidup bermewah-mewahan|menyiksa diri agar suci|menghindari dua ekstrem, yaitu pemuasan nafsu dan penyiksaan diri|meninggalkan semua kegiatan
+k|ABD|Pilih semua pernyataan yang benar tentang Sīla!|Sīla menjadi dasar perkembangan Samādhi dan Paññā|Pañcasīla Buddhis adalah latihan kemoralan bagi umat awam|Sīla dijalankan karena takut dihukum oleh Tuhan|Ucapan Benar, Perbuatan Benar, dan Mata Pencaharian Benar termasuk kelompok Sīla|Sīla hanya wajib dijalankan oleh bhikkhu
+k|ABD|Pilih semua pernyataan yang benar tentang Hiri dan Ottappa!|Keduanya disebut Lokapāla Dhamma (pelindung dunia)|Hiri adalah rasa malu berbuat jahat|Ottappa adalah rasa senang melakukan perbuatan buruk|Ottappa adalah rasa takut terhadap akibat perbuatan jahat|Hiri adalah rasa bangga terhadap diri sendiri
+k|ACD|Pilih semua peristiwa yang terjadi pada hari Māgha Pūjā!|1.250 arahat berkumpul tanpa janji sebelumnya|Buddha membabarkan Dhammacakkappavattana Sutta kepada lima pertapa|Semua yang hadir adalah arahat dan ditahbiskan langsung oleh Buddha (Ehi Bhikkhu)|Buddha membabarkan Ovāda Pātimokkha|Buddha mencapai parinibbāna
+k|BCE|Pilih semua manfaat puja yang benar!|Menghapus akibat karma buruk tanpa perlu berbuat baik|Menumbuhkan keyakinan (saddhā)|Menenangkan pikiran|Membuat Buddha senang dan memberi kekayaan|Mengingatkan pada teladan dan ajaran Buddha
+k|ABD|Pilih semua contoh penerapan nilai Buddhis dalam keberagaman dan pelestarian lingkungan!|Tidak menebang pohon secara sembarangan|Bersikap mettā kepada teman yang berbeda agama|Membiarkan sampah menumpuk karena tidak berhubungan dengan Dhamma|Menjaga kebersihan lingkungan vihara dan sekitarnya|Menganggap agama sendiri paling benar dan merendahkan agama lain
+m|BSBS|Perhatikan pernyataan tentang Jalan Mulia Berunsur Delapan dan Pañcasīla berikut!|Sammā-vācā, Sammā-kammanta, dan Sammā-ājīva termasuk kelompok Sīla.|Sammā-diṭṭhi termasuk kelompok Samādhi.|Pāṇātipātā veramaṇī adalah latihan menghindari pembunuhan.|Pañcasīla Buddhis terdiri atas sepuluh latihan.
+m|BBBS|Perhatikan pernyataan tentang klasifikasi dan pelanggaran sila berikut!|Vāritta Sīla adalah menghindari perbuatan buruk.|Cāritta Sīla adalah melakukan perbuatan baik.|Mencuri termasuk pelanggaran sila kedua Pañcasīla.|Berbohong termasuk pelanggaran sila ketiga Pañcasīla.
+m|BBBS|Perhatikan pernyataan tentang puja dan budaya berikut!|Candi Borobudur merupakan warisan budaya Buddhis di Indonesia.|Pindapāta adalah tradisi bhikkhu menerima dana makanan dari umat.|Pradakkhiṇā dilakukan dengan mengelilingi objek suci searah jarum jam.|Kathina dirayakan sebelum masa Vassa.
+m|BSBS|Perhatikan pernyataan tentang keragaman dan moderasi berikut!|Kakawin Sutasoma memuat semboyan Bhinneka Tunggal Ika.|Mettā berarti membenci pihak yang berbeda keyakinan.|Raja Asoka mendukung sikap saling menghormati antaragama.|Kālāma Sutta mengajarkan agar menerima semua ajaran tanpa memeriksa.
+m|BBSB|Perhatikan pernyataan tentang pelestarian lingkungan berikut!|Membuang sampah sembarangan tidak sejalan dengan mettā dan karuṇā.|Buddha mencapai penerangan sempurna di bawah pohon Bodhi.|Pelestarian lingkungan tidak ada hubungannya dengan ajaran Buddha.|Menanam pohon dan merawat alam adalah perbuatan baik yang bermanfaat bagi banyak makhluk.`,
+kri:`g|C|Kebudayaan adalah ....|kebiasaan orang yang tidak beriman|hasil pekerjaan ilmuwan|hasil cipta, rasa, dan karsa manusia|peninggalan benda purbakala saja
+g|B|Mandat budaya yang diberikan Allah kepada manusia terdapat dalam ....|Keluaran 20:3|Kejadian 1:28|Roma 3:23|Yohanes 3:16
+g|D|Dalam mandat budaya, manusia berperan sebagai ....|penguasa yang bebas mengeksploitasi alam|pemilik mutlak bumi|penonton ciptaan|pengelola (penatalayan) ciptaan Allah
+g|A|Sikap iman Kristen yang tepat terhadap perkembangan Iptek adalah ....|menggunakannya secara bertanggung jawab untuk kemuliaan Allah dan kesejahteraan sesama|menggunakannya sesuka hati demi keuntungan pribadi|menolak semua teknologi karena dianggap duniawi|menganggap Iptek dapat menggantikan Allah
+g|C|“Ujilah segala sesuatu dan peganglah yang baik” terdapat dalam ....|Amsal 3:5|Filipi 4:13|1 Tesalonika 5:21|Mazmur 23:1
+g|B|Menurut Amsal 1:7, permulaan pengetahuan adalah ....|kekayaan|takut akan TUHAN|kecerdasan|pengalaman hidup
+g|D|Penggunaan gamelan atau wayang untuk memberitakan Injil merupakan contoh ....|pemurtadan|penolakan budaya|sinkretisme|kontekstualisasi
+g|A|Sinkretisme adalah ....|percampuran ajaran atau praktik iman Kristen dengan keyakinan lain sehingga kemurnian iman hilang|sikap menghargai budaya setempat|sikap menolak semua budaya|penggunaan alat musik daerah dalam ibadah
+g|C|Contoh dampak negatif Iptek bila disalahgunakan adalah ....|wawasan bertambah luas|komunikasi menjadi lebih mudah|kecanduan gawai dan penyebaran berita bohong (hoaks)|pengobatan penyakit lebih cepat
+g|B|Menurut Roma 12:2, orang percaya tidak boleh ....|mengembangkan budaya|menjadi serupa dengan dunia ini|menggunakan teknologi|belajar ilmu pengetahuan
+g|D|Menurut Kejadian 2:15, tugas manusia di taman Eden adalah ....|membangun menara yang tinggi|menaklukkan sesama manusia|menyembah ciptaan|mengusahakan dan memelihara taman itu
+g|A|Perumpamaan tentang talenta terdapat dalam ....|Matius 25:14-30|Matius 13:3-9|Lukas 15:11-32|Yohanes 10:1-18
+g|C|Dalam perumpamaan talenta, tuan membagikan talenta kepada tiga hamba sebanyak ....|sama banyak untuk setiap hamba|tiga, tiga, dan tiga talenta|lima, dua, dan satu talenta sesuai kemampuan masing-masing|sepuluh, lima, dan dua talenta
+g|B|Hamba yang menerima lima talenta ....|kehilangan talentanya|memperoleh laba lima talenta lagi|menukar talenta dengan harta lain|menyembunyikan talentanya
+g|D|Hamba yang menerima satu talenta ....|menjualnya kepada hamba lain|menggandakannya menjadi dua talenta|membagikannya kepada orang miskin|menyembunyikan talentanya dalam tanah
+g|A|Tuan menyebut hamba yang menyembunyikan talentanya sebagai hamba yang ....|jahat dan malas|bijaksana dan hemat|rendah hati dan sabar|baik dan setia
+g|C|Hamba yang mengembangkan talentanya menerima ....|hukuman dari tuannya|pengusiran dari rumah tuan|pujian dan tanggung jawab yang lebih besar dari tuannya|perintah untuk berhenti bekerja
+g|B|Menurut iman Kristen, talenta adalah ....|hasil kerja keras manusia semata|karunia atau kemampuan pemberian Allah yang harus dikembangkan dan dipertanggungjawabkan|milik pribadi yang bebas dipakai|kemampuan yang hanya dimiliki orang tertentu
+g|D|Hal yang menghalangi hamba bertalenta satu mengembangkan talentanya adalah ....|kekurangan modal|kurangnya waktu|larangan dari tuannya|rasa takut dan kemalasan
+g|A|Menurut 1 Petrus 4:10, karunia yang diterima dipakai untuk ....|melayani sesama sebagai pengurus yang baik dari kasih karunia Allah|bersaing dengan orang lain|mengumpulkan kekayaan|memamerkan kemampuan
+g|C|Sikap yang benar terhadap talenta orang lain adalah ....|meremehkan karunia orang lain|menyembunyikan talenta sendiri|bersyukur dan saling melengkapi seperti anggota-anggota satu tubuh|iri hati dan membandingkan diri
+g|B|Hedonisme adalah paham yang menjadikan ....|pelayanan sebagai kesenangan hidup|kesenangan atau kenikmatan sebagai tujuan utama hidup|kesederhanaan sebagai tujuan hidup|pekerjaan sebagai tujuan utama hidup
+g|D|Contoh gaya hidup hedonis adalah ....|berbagi dengan yang kekurangan|membeli barang sesuai kebutuhan|menabung untuk kebutuhan masa depan|membeli barang bermerek secara berlebihan demi gengsi dan kesenangan
+g|A|Keugaharian adalah sikap ....|hidup sederhana, secukupnya, dan mampu mengendalikan diri|menolak semua kenikmatan hidup|menumpuk harta untuk masa depan|hidup miskin dengan sengaja
+g|C|Ayat yang mengajarkan bahwa ibadah yang disertai rasa cukup memberi keuntungan besar adalah ....|Yohanes 3:16|Kejadian 1:1|1 Timotius 6:6|Mazmur 100:1
+g|B|Paulus menyatakan telah belajar ... dalam segala keadaan (Filipi 4:11).|menimbun harta|mencukupkan diri|menuntut hak|mengejar kesenangan
+g|D|Menurut Lukas 12:15, hidup seseorang tidak ditentukan oleh ....|kasih karunia Allah|kesetiaan kepada Tuhan|kebaikan hati kepada sesama|kelimpahan harta miliknya
+g|A|Orang kaya dalam Lukas 12:16-21 disebut bodoh karena ....|menimbun harta bagi diri sendiri tetapi tidak kaya di hadapan Allah|terlalu banyak bersedekah|bekerja terlalu keras|tidak memiliki lumbung
+g|C|Buah Roh yang menolong kita menghindari gaya hidup berlebihan adalah ....|kemurahan|damai sejahtera|penguasaan diri|kesetiaan
+g|B|Contoh penerapan keugaharian oleh pelajar adalah ....|mengikuti semua tren agar tidak ketinggalan|menyisihkan sebagian uang saku untuk membantu sesama|membeli gawai terbaru setiap ada model baru|berutang demi gaya hidup mewah
+k|ADE|Pilih semua sikap iman Kristen yang tepat terhadap budaya dan Iptek!|Menguji budaya dan Iptek dengan firman Tuhan|Menerima semua unsur budaya tanpa seleksi|Menolak seluruh kemajuan Iptek karena dianggap dosa|Menggunakan Iptek untuk melayani dan mensejahterakan sesama|Menjaga kelestarian alam sebagai pengelola ciptaan Allah
+k|ACD|Pilih semua pernyataan yang benar tentang talenta!|Talenta harus dikembangkan dan dipertanggungjawabkan|Hanya orang berbakat tertentu yang menerima talenta|Setiap orang memperoleh karunia dari Allah|Talenta diberikan menurut kemampuan setiap orang|Talenta cukup disimpan agar tidak hilang
+k|BCD|Pilih semua dampak hedonisme!|Hidup lebih bersyukur|Boros dan konsumtif|Tidak pernah merasa puas|Mengabaikan kepedulian pada sesama|Tumbuhnya rasa cukup
+k|BCE|Pilih semua ciri sikap keugaharian!|Mengikuti tren agar tidak dianggap ketinggalan|Bersyukur atas apa yang dimiliki|Berbagi dengan sesama|Menimbun harta sebanyak mungkin|Membeli barang sesuai kebutuhan
+k|BDE|Pilih semua pasangan ayat dan pokok ajarannya yang tepat!|Filipi 4:11 – anjuran mengejar kekayaan|Matius 25:14-30 – perumpamaan talenta|1 Petrus 4:10 – larangan memakai karunia untuk melayani|Lukas 12:15 – peringatan terhadap ketamakan|Kejadian 1:28 – mandat budaya
+m|BSBS|Perhatikan pernyataan tentang kebudayaan dan Iptek berikut!|Mandat budaya diberikan Allah kepada manusia sejak penciptaan.|Orang Kristen sebaiknya menolak semua produk budaya karena semuanya berdosa.|Teknologi adalah anugerah Allah yang dapat dipakai untuk kemuliaan-Nya.|Sinkretisme adalah sikap menerima budaya secara kritis sambil memelihara iman.
+m|BSBB|Perhatikan pernyataan tentang perumpamaan talenta berikut!|Hamba yang menerima satu talenta menyimpannya dan dicela tuannya.|Tuan membagikan talenta sama banyak kepada ketiga hamba.|Hamba yang menerima lima talenta memperoleh lima talenta lagi.|Hamba yang setia dalam perkara kecil dipercaya untuk tanggung jawab yang lebih besar.
+m|BSBS|Perhatikan pernyataan tentang hedonisme berikut!|Hedonisme berasal dari kata Yunani hēdonē yang berarti kesenangan.|Hedonisme sejalan dengan ajaran Kristen tentang rasa cukup.|Kitab Pengkhotbah menunjukkan bahwa mengejar kesenangan tanpa Allah akhirnya sia-sia.|Orang hedonis biasanya mudah merasa puas dan cukup.
+m|BSBS|Perhatikan pernyataan tentang keugaharian berikut!|Keugaharian berarti hidup sederhana dan secukupnya.|Keugaharian sama dengan hidup miskin dan menolak semua kenikmatan.|Penguasaan diri adalah salah satu buah Roh.|Berbagi dengan sesama tidak berkaitan dengan keugaharian.
+m|BSBB|Perhatikan pernyataan tentang ayat-ayat Alkitab berikut!|1 Tesalonika 5:21 menasihati kita menguji segala sesuatu dan memegang yang baik.|Lukas 12:15 mengajarkan agar kita menumpuk harta karena hidup bergantung pada kekayaan.|Amsal 1:7 menyatakan bahwa takut akan TUHAN adalah permulaan pengetahuan.|Dalam Filipi 4:11 Paulus belajar mencukupkan diri dalam segala keadaan.`,
+kat:`g|B|Kata “Gereja” berasal dari bahasa Yunani ekklesia yang berarti ....|rumah para imam|himpunan orang yang dipanggil (keluar)|kumpulan orang pandai|gedung tempat ibadat
+g|D|Gereja dalam arti yang sebenarnya adalah ....|lembaga sosial kemasyarakatan|hierarki: Paus, uskup, dan imam saja|gedung tempat beribadat|persekutuan umat beriman yang dipanggil Allah dalam Kristus
+g|A|Konsili Vatikan II berlangsung pada tahun ....|1962–1965|325|1869–1870|1545–1563
+g|C|Konsili Vatikan II dibuka oleh Paus ....|Paulus VI|Yohanes Paulus II|Yohanes XXIII|Pius XII
+g|B|Konstitusi Dogmatis Konsili Vatikan II tentang Gereja adalah ....|Dei Verbum|Lumen Gentium|Sacrosanctum Concilium|Gaudium et Spes
+g|D|Dokumen Gaudium et Spes membahas tentang ....|liturgi suci|wahyu ilahi|hubungan Gereja dengan agama non-Kristen|Gereja di dunia dewasa ini
+g|A|Gambaran Gereja sebagai Umat Allah menekankan bahwa ....|semua orang beriman, awam maupun tertahbis, sama-sama menjadi Gereja karena baptisan|imam lebih penting daripada umat|umat hanya penonton dalam Gereja|hanya hierarki yang disebut Gereja
+g|C|Sebelum Konsili Vatikan II, Gereja cenderung dipahami sebagai ....|persekutuan umat yang setara|komunitas yang terbuka dialog dengan dunia|lembaga hierarkis yang menekankan peran pemimpin (Paus, uskup, imam)|paguyuban umat tanpa pemimpin
+g|B|Dalam gambaran Gereja sebagai Tubuh Kristus, Kristus adalah ....|hamba umat|Kepala Gereja|salah satu anggota biasa|pendiri yang tidak lagi hadir
+g|D|Ayat yang menjadi dasar Yesus mendirikan Gereja di atas Petrus adalah ....|Matius 5:3|Lukas 2:11|Yohanes 3:16|Matius 16:18
+g|A|Gereja diperkenalkan kepada dunia secara nyata pada hari ....|Pentakosta (turunnya Roh Kudus)|Jumat Agung|Kenaikan Tuhan|Natal
+g|C|Perayaan Ekaristi dan sakramen-sakramen termasuk tugas Gereja ....|kenabian (kerygma)|rajawi (diakonia)|imamat (leiturgia)|persekutuan (koinonia)
+g|B|Kegiatan Gereja membantu korban bencana alam termasuk tugas ....|koinonia|diakonia (pelayanan)|leiturgia|kerygma
+g|D|Sikap Gereja Katolik terhadap agama lain setelah Konsili Vatikan II adalah ....|menganggap agama lain harus dihapuskan|menghindari kontak|menolak berdialog|terbuka dan menghargai nilai baik dan benar dalam agama lain melalui dialog
+g|A|Ciri hidup jemaat perdana menurut Kisah Para Rasul 2:42 adalah bertekun dalam ....|pengajaran para rasul, persekutuan, pemecahan roti, dan doa|perdagangan, pesta, dan perjalanan|penelitian, hiburan, dan olahraga|pemerintahan, perang, dan upacara
+g|C|Sifat-sifat Gereja menurut Syahadat Nicea-Konstantinopel adalah ....|satu, ekumenis, misioner, dan gembala|kudus, besar, kaya, dan jaya|satu, kudus, katolik, dan apostolik|satu, suci, rukun, dan setia
+g|B|“Satu Tuhan, satu iman, satu baptisan” (Efesus 4:5) menjadi dasar sifat Gereja yang ....|kudus|satu|katolik|apostolik
+g|D|Kesatuan Gereja diwujudkan antara lain melalui ....|penghindaran keberagaman|keseragaman budaya dalam segala hal|pemisahan diri bila berbeda pendapat|kebersamaan umat dalam iman, sakramen, dan kepemimpinan Paus serta para uskup
+g|A|Gereja disebut kudus terutama karena ....|Allah yang kudus (Kristus dan Roh Kudus) menguduskannya dan anggotanya dipanggil hidup kudus|bangunan gerejanya telah diberkati|jumlah umatnya sangat banyak|semua anggotanya tidak pernah berdosa
+g|C|Panggilan umat untuk hidup kudus didasarkan pada sabda ....|“Pergilah ke seluruh dunia dan beritakanlah Injil”|“Kasihilah musuhmu”|“Kuduslah kamu, sebab Aku kudus” (1 Petrus 1:16)|“Berjaga-jagalah, sebab kamu tidak tahu harinya”
+g|B|Kata “katolik” berasal dari bahasa Yunani katholikos yang berarti ....|kota Roma|umum, universal, atau menyeluruh|bersih|kuno
+g|D|Amanat “jadikanlah semua bangsa murid-Ku” (Matius 28:19) menunjukkan Gereja bersifat ....|apostolik|kudus|satu|katolik
+g|A|Perwujudan sifat katolik dalam kehidupan sehari-hari adalah ....|menerima dan melayani semua orang tanpa membedakan suku, ras, dan budaya|membatasi pergaulan pada suku sendiri|hanya melayani sesama umat|menolak budaya setempat
+g|C|Gereja disebut apostolik karena ....|dibangun di kota Yerusalem saja|didirikan oleh raja|dibangun atas dasar para rasul, ajarannya bersumber dari para rasul, dan dipimpin penerus mereka|hanya dipimpin kaum awam
+g|B|Kata rasul (apostolos) berarti ....|orang yang dipilih menjadi raja|orang yang diutus|orang yang berdoa|orang yang dibaptis
+g|D|Menurut Efesus 2:20, batu penjuru Gereja adalah ....|Petrus|Paulus|para uskup|Kristus Yesus
+g|A|Penerus para rasul dalam Gereja Katolik adalah ....|Paus dan para uskup|semua umat awam|para biarawan|para katekis
+g|C|Perwujudan sifat apostolik dalam hidup sehari-hari adalah ....|mengabaikan ajaran Gereja|menunggu orang lain mewartakan|ikut mewartakan Injil lewat kesaksian hidup dan setia pada ajaran Gereja|menutup diri dari orang lain
+g|B|Gerakan yang mengupayakan persatuan semua orang Kristen disebut ....|dialog antaragama|ekumene|evangelisasi|inkulturasi
+g|D|Seorang siswa Katolik menghormati teman yang berbeda suku dan agama serta mau bekerja sama dengan mereka. Sikap ini mewujudkan sifat Gereja yang ....|apostolik|satu dalam budaya|kudus|katolik
+k|BCE|Pilih semua pernyataan yang benar tentang paham Gereja menurut Konsili Vatikan II!|Gereja hanya terdiri dari Paus dan para imam|Gereja adalah Tubuh Kristus|Gereja terbuka untuk berdialog dengan agama lain|Gereja hanyalah gedung ibadat|Gereja adalah Umat Allah
+k|ABC|Pilih semua pasangan dokumen Konsili Vatikan II dan isinya yang benar!|Lumen Gentium – Konstitusi Dogmatis tentang Gereja|Gaudium et Spes – Gereja di dunia dewasa ini|Sacrosanctum Concilium – Konstitusi tentang Liturgi Suci|Dei Verbum – hubungan Gereja dengan agama-agama bukan Kristiani|Nostra Aetate – Konstitusi tentang Liturgi Suci
+k|ACE|Pilih semua pasangan tugas Gereja dan perwujudannya yang benar!|Rajawi – melayani dan menggembalakan umat|Rajawi – menguasai umat secara otoriter|Imamat – menguduskan umat lewat liturgi dan sakramen|Kenabian – mengurus administrasi paroki|Kenabian – mewartakan Injil
+k|ABE|Pilih semua pasangan sifat Gereja dan dasarnya yang benar!|Apostolik – Efesus 2:20|Satu – Efesus 4:5|Kudus – seluruh anggota Gereja bebas dari dosa|Katolik – Gereja hanya diperuntukkan bagi satu bangsa|Katolik – Matius 28:19
+k|ABE|Pilih semua contoh perwujudan sifat Gereja dalam hidup sehari-hari!|Menghormati teman yang berbeda suku dan agama (katolik)|Aktif berdoa dan menerima sakramen (kudus)|Menganggap hanya budaya sendiri yang layak masuk Gereja|Menolak bekerja sama dengan umat paroki lain (merusak kesatuan)|Ikut mewartakan kasih lewat kesaksian hidup (apostolik)
+m|BSBS|Perhatikan pernyataan tentang makna Gereja berikut!|Gereja berarti kumpulan orang yang dipanggil Allah.|Konsili Vatikan II diadakan pada abad ke-16.|Gereja disebut Umat Allah karena dipilih dan dipanggil Allah.|Gereja hanya terdiri dari para imam dan uskup.
+m|BBSB|Perhatikan pernyataan tentang Konsili Vatikan II berikut!|Konsili Vatikan II berlangsung pada tahun 1962–1965.|Lumen Gentium membahas tentang Gereja.|Gaudium et Spes membahas tentang liturgi suci.|Konsili Vatikan II membuka diri untuk berdialog dengan dunia modern dan agama lain.
+m|BSBS|Perhatikan pernyataan tentang sifat-sifat Gereja berikut!|Satu, kudus, katolik, dan apostolik adalah empat sifat Gereja.|“Katolik” berarti Gereja hanya untuk umat di kota Roma.|Apostolik berarti Gereja dibangun atas dasar para rasul.|Gereja disebut kudus karena semua anggotanya tidak pernah berdosa.
+m|BSBB|Perhatikan pernyataan tentang tugas Gereja berikut!|Karya amal bagi kaum miskin termasuk diakonia.|Perayaan Ekaristi termasuk tugas kenabian.|Mewartakan Injil termasuk tugas kenabian.|Tugas rajawi berarti Gereja melayani seperti Kristus Raja yang datang untuk melayani.
+m|BBBS|Perhatikan pernyataan tentang perwujudan sifat Gereja berikut!|Gerakan ekumene bertujuan mempersatukan umat Kristiani.|Menghormati keberagaman suku dan budaya mewujudkan sifat katolik.|Kesaksian hidup yang baik merupakan perwujudan sifat apostolik.|Sifat satu berarti semua umat harus sama dalam budaya dan bahasa.`,
+khu:`g|D|Kitab Daxue (Ajaran Besar) termasuk dalam kelompok kitab ....|Wu Jing (Lima Kitab Suci)|Yi Jing|Chun Qiu|Si Shu (Empat Kitab)
+g|A|Kitab Daxue diteruskan atau disusun oleh murid Kongzi bernama ....|Zengzi|Mengzi|Zi Si|Yan Hui
+g|C|Tiga prinsip (San Gang Ling) Kitab Daxue adalah ....|Xiao, Ti, dan Zhong|Ren, Yi, dan Li|Ming Ming De, Qin Min, dan Zhi Yu Zhi Shan|Ge Wu, Zhi Zhi, dan Cheng Yi
+g|B|Ming Ming De berarti ....|menghindari pergaulan|menegakkan dan menggemilangkan kebajikan yang gemilang|mengumpulkan kekayaan|menguasai orang lain
+g|D|Qin Min berarti ....|menguasai rakyat|menarik pajak dari rakyat|menjauhi rakyat|mengasihi rakyat dan membimbing sesama menuju kebajikan
+g|A|Prinsip “berhenti pada puncak kebaikan” dalam bahasa Mandarin disebut ....|Zhi Yu Zhi Shan|Qin Min|Xiu Shen|Ming Ming De
+g|C|Butir pertama dari Delapan Butir (Ba Tiao Mu) Daxue adalah ....|Xiu Shen (membina diri)|Zheng Xin (meluruskan hati)|Ge Wu (meneliti hakikat segala sesuatu)|Qi Jia (mengatur keluarga)
+g|B|Setelah Zheng Xin (meluruskan hati), butir berikutnya adalah ....|Zhi Zhi (mencapai pengetahuan)|Xiu Shen (membina diri)|Zhi Guo (mengatur negara)|Qi Jia (mengatur keluarga)
+g|D|Menurut Daxue, pokok bagi semua orang, dari raja hingga rakyat jelata, adalah ....|kekuasaan|kekayaan|keturunan|pembinaan diri (Xiu Shen)
+g|A|Junzi adalah ....|orang berbudi luhur (susilawan) yang menempuh jalan kebajikan|orang berkuasa|orang yang paling kaya|orang yang tidak pernah salah
+g|C|Menurut Lunyu, Junzi memahami Yi (kebenaran), sedangkan Xiaoren memahami ....|kebajikan|kesusilaan|keuntungan|kebenaran
+g|B|Lima kebajikan utama (Wu Chang) adalah ....|Xiao, Ti, Zhong, Xin, dan Li|Ren, Yi, Li, Zhi, dan Xin|Zhi, Xin, Lian, Chi, dan Xiao|Ren, Xiao, Ti, Zhong, dan Yi
+g|D|Cheng Yi dalam Delapan Butir Daxue berarti ....|mengatur keluarga|membina diri|meluruskan hati|memantapkan tekad (ketulusan niat)
+g|A|Contoh pembinaan diri yang dapat dilakukan pelajar adalah ....|rajin belajar, jujur, dan mengendalikan emosi|membalas dendam pada teman|menunda belajar sampai ujian tiba|mencontek agar nilai tinggi
+g|C|Zhi Zhi (mencapai pengetahuan) dicapai melalui ....|Zhi Guo|Qi Jia|Ge Wu (meneliti hakikat segala sesuatu)|Ping Tianxia
+g|B|Xiao berarti ....|kesetiaan kepada negara|bakti, terutama kepada orang tua|kesopanan dalam upacara|kebijaksanaan
+g|D|Kitab yang secara khusus membahas laku bakti adalah ....|Zhong Yong|Meng Zi|Daxue|Xiao Jing
+g|A|Berbakti kepada orang tua tidak cukup hanya merawat secara jasmani, tetapi harus disertai ....|rasa hormat dan kasih yang tulus|kepatuhan buta|ucapan manis|pemberian harta
+g|C|Lima hubungan sosial (Wu Lun) meliputi ayah-anak, pemimpin-bawahan, suami-istri, kakak-adik, dan ....|pedagang-pembeli|dokter-pasien|kawan atau sahabat|tetangga
+g|B|Dasar hubungan ayah dan anak dalam Wu Lun adalah ....|ketaatan|kasih sayang|kewibawaan|kesetiaan
+g|D|Dasar hubungan antar kawan dalam Wu Lun adalah ....|keturunan|kepentingan|kewibawaan|saling percaya (Xin)
+g|A|Berbakti kepada Tian (Tuhan) diwujudkan dengan ....|beriman dan menjalankan Dao (Jalan Suci) dalam hidup|memuja benda-benda|mengorbankan sesama manusia|menolak ajaran Nabi
+g|C|Tian Ming Zhi Wei Xing berarti ....|Tian tidak pernah bersabda|Manusia berkuasa atas Tian|Firman Tian itulah yang dinamakan watak sejati|Watak manusia ditentukan keturunan
+g|B|Menurut Mengzi, setelah mencintai orang tua dan mengasihi rakyat, manusia hendaknya ....|mengabaikan alam|menyayangi segala makhluk dan alam|menjauhi makhluk lain|menguasai alam
+g|D|Prinsip Ji suo bu yu, wu shi yu ren (apa yang diri sendiri tidak inginkan, jangan diberikan kepada orang lain) disebut ....|Xiao|Zhong|Xin|Shu (tepa selira)
+g|A|Kebajikan tertinggi dalam ajaran Kongzi yang berarti cinta kasih adalah ....|Ren|Zhi|Li|Yi
+g|C|Zhong berarti ....|tahu malu|hormat kepada kakak|setia dan tulus dengan segenap hati|dapat dipercaya
+g|B|Ti dalam Delapan Kebajikan (Ba De) berarti ....|tahu malu|hormat dan rendah hati kepada kakak atau yang lebih tua|setia kepada pemimpin|bakti kepada orang tua
+g|D|Li dalam Lima Kebajikan (Wu Chang) berarti ....|kebijaksanaan|dapat dipercaya|kebenaran|kesusilaan (tata krama dan upacara)
+g|A|Sembahyang kepada leluhur dalam ajaran Khonghucu merupakan wujud ....|bakti dan terima kasih dengan mengenang jasa leluhur|pemujaan benda|kewajiban tanpa makna|permintaan arwah memberi kekayaan
+k|ACE|Pilih semua pasangan butir Daxue dan maknanya yang benar!|Ge Wu – meneliti hakikat segala sesuatu|Zheng Xin – mengatur keluarga|Xiu Shen – membina diri|Zhi Guo – mendamaikan dunia|Qi Jia – mengatur keluarga
+k|ABE|Pilih semua pernyataan yang benar tentang Junzi!|Junzi terus belajar dan memperbaiki diri|Junzi berpegang pada Yi (kebenaran)|Junzi mengejar keuntungan semata|Junzi hanya diperuntukkan bagi bangsawan|Junzi mengutamakan pembinaan diri
+k|BDE|Pilih semua pasangan kebajikan Wu Chang dan maknanya yang benar!|Li – kebijaksanaan|Yi – kebenaran|Xin – kesusilaan|Zhi – bijaksana|Ren – cinta kasih
+k|BCD|Pilih semua contoh laku bakti yang benar!|Menjauhi orang tua setelah dewasa dan mandiri|Mengenang leluhur melalui sembahyang|Menjaga nama baik keluarga dengan perilaku mulia|Merawat orang tua dengan hormat|Menuruti kehendak orang tua walaupun salah tanpa memberi nasihat
+k|ABE|Pilih semua contoh penerapan hubungan baik dengan Tian, sesama, dan alam!|Menerapkan Shu (tepa selira) dalam bergaul|Beriman kepada Tian dan menjalankan Dao|Mengeksploitasi alam semaunya|Hanya mementingkan kepentingan diri sendiri|Menyayangi alam dan makhluk hidup lain
+m|BSBS|Perhatikan pernyataan tentang Kitab Daxue berikut!|Daxue termasuk kelompok Si Shu (Empat Kitab).|Tiga prinsip Daxue adalah Ren, Yi, dan Li.|Xiu Shen menjadi pokok bagi semua orang, dari raja hingga rakyat jelata.|Ge Wu adalah butir terakhir dari Delapan Butir Daxue.
+m|BBSS|Perhatikan pernyataan tentang Junzi berikut!|Junzi adalah orang berbudi luhur yang berpegang pada kebenaran.|Xiaoren digambarkan mengutamakan keuntungan pribadi.|Seseorang dapat menjadi Junzi hanya karena keturunan bangsawan.|Pembinaan diri tidak diperlukan karena manusia sudah sempurna sejak lahir.
+m|BSBB|Perhatikan pernyataan tentang laku bakti berikut!|Xiao Jing adalah kitab yang membahas bakti.|Berbakti cukup dengan memberi makan orang tua tanpa rasa hormat.|Wu Lun adalah lima hubungan sosial.|Dalam Wu Lun, hubungan antar kawan didasari saling percaya (Xin).
+m|BBBS|Perhatikan pernyataan tentang hubungan dengan Tian dan alam berikut!|Tian Ming Zhi Wei Xing bermakna Firman Tian itulah yang dinamakan watak sejati.|Sembahyang leluhur merupakan wujud pengenangan jasa dan bakti.|Menurut Mengzi, kasih dimulai dari keluarga lalu meluas kepada rakyat dan makhluk lain.|Umat Khonghucu boleh merusak alam karena manusia penguasa mutlak.
+m|BBSB|Perhatikan pernyataan tentang kebajikan berikut!|Ren berarti cinta kasih.|Shu berarti tepa selira, yaitu tidak melakukan kepada orang lain apa yang tidak diinginkan.|Zhong berarti dapat dipercaya, sedangkan Xin berarti setia.|Li berarti kesusilaan.`};
 
 /* ---------- parser soal & penilaian ---------- */
 const L5="ABCDE";
@@ -270,8 +581,10 @@ function qs(q,a){if(a==null)return 0;
 const dn=a=>a!=null&&(Array.isArray(a)?a.some(v=>v!=null):a!=="");
 
 /* ---------- konfigurasi (mapel, waktu, soal) ---------- */
-let CFG={subs:Object.fromEntries(Object.keys(DEF).map(k=>[k,{n:DEF_N[k],d:120,t:DEF[k]}]))};
+const DEFCLS=[{id:"x",n:"Kelas X"},{id:"xi",n:"Kelas XI"},{id:"xii",n:"Kelas XII"}];
+let CFG={agm:1,cls:DEFCLS.map(x=>({...x})),subs:Object.fromEntries(Object.keys(DEF).map(k=>[k,{n:DEF_N[k],d:120,t:DEF[k]}]))};
 const CID="zz-config",SN=k=>(CFG.subs[k]||{}).n||k;
+const KN=id=>((CFG.cls||[]).find(c=>c.id===id)||{}).n||"-";
 
 /* ---------- penyimpanan (Firebase REST / Claude db / lokal) ---------- */
 let db=null;const FB=window.FB||{},useFB=!!(FB.pid&&FB.key);
@@ -285,9 +598,7 @@ const put=(id,o)=>{if(useFB)return fbPut(id,o);if(db)db.collection("sess").doc(i
 const del=id=>{if(useFB)return fbDel(id);if(db)db.collection("sess").doc(id).delete().catch(()=>{});else{const m=LS("cbt_s")||{};delete m[id];LS("cbt_s",m)}};
 function watch(cb){if(useFB){const f=()=>fbList().then(cb).catch(()=>{});f();return setInterval(f,4000)}if(db)return db.collection("sess").onSnapshot(s=>cb(s.docs.map(d=>({id:d.id,...d.data()}))),()=>{});const f=()=>cb(Object.entries(LS("cbt_s")||{}).map(([id,o])=>({id,...o})));f();return setInterval(f,3000)}
 let LEG=false;
-function cfgLoad(cb){const done=o=>{if(o&&o.cfg&&o.cfg.subs&&Object.keys(o.cfg.subs).length)CFG=o.cfg;["kim","bio","ind"].forEach(k=>{if(CFG.subs[k]){delete CFG.subs[k];LEG=true}});
-  if(!(CFG.mig&&CFG.mig.pkn2)){CFG.subs.pkn=CFG.subs.pkn?{...CFG.subs.pkn,t:DEF.pkn}:{n:DEF_N.pkn,d:120,t:DEF.pkn};CFG.mig={...(CFG.mig||{}),pkn2:1};LEG=true}
-  cb&&cb()};
+function cfgLoad(cb){const done=o=>{if(o&&o.cfg&&o.cfg.subs&&Object.keys(o.cfg.subs).length)CFG=o.cfg;if(!Array.isArray(CFG.cls)){CFG.cls=DEFCLS.map(x=>({...x}));LEG=true}if(!CFG.agm){CFG.agm=1;["hin","bud","kri","kat","khu"].forEach(k=>{if(!CFG.subs[k])CFG.subs[k]={n:DEF_N[k],d:120,t:DEF[k]}})}["kim","bio","ind"].forEach(k=>{if(CFG.subs[k]){delete CFG.subs[k];LEG=true}});cb&&cb()};
  if(useFB)fetch(`${FU}/${CID}?key=${FB.key}`).then(r=>r.json()).then(d=>done(d.fields&&JSON.parse(d.fields.j.stringValue))).catch(()=>done());
  else if(db)db.collection("sess").doc(CID).get().then(d=>done(d.exists?d.data():null)).catch(()=>done());
  else done((LS("cbt_s")||{})[CID])}
@@ -310,31 +621,43 @@ const tot=()=>Object.values(me.ans).reduce((a,x)=>a+x.length,0);
 const allDone=()=>{const ks=Object.keys(CFG.subs);return ks.length>0&&ks.every(k=>me.fin[k])};
 const avg=sc=>{const v=Object.keys(CFG.subs).filter(k=>sc&&sc[k]!=null).map(k=>sc[k]);return v.length?+(v.reduce((a,b)=>a+b,0)/v.length).toFixed(1):0};
 const score=k=>{const b=parse(me.qt[k]),o=me.ord[k],Q=o&&o.length===b.length?o.map(x=>b[x]):b,a=me.ans[k]||[];return Q.length?+(Q.reduce((s,q,n)=>s+qs(q,a[n]),0)*100/Q.length).toFixed(1):0};
-function sync(){me.ts=Date.now();LS("cbt_me",me);put(me.id,{name:me.name,st:allDone()?"done":inExam?(locked?"lock":"ujian"):"pilih",cur:cur||"",vio:me.vio,log:me.log,ts:me.ts,prog:cnt(),tot:tot(),sc:me.sc,fin:me.fin,ans:me.ans,t0:me.t0,d:me.d,ord:me.ord})}
+function sync(){me.ts=Date.now();LS("cbt_me",me);put(me.id,{name:me.name,kls:me.kls||"",st:allDone()?"done":inExam?(locked?"lock":"ujian"):"pilih",cur:cur||"",vio:me.vio,log:me.log,ts:me.ts,prog:cnt(),tot:tot(),sc:me.sc,fin:me.fin,ans:me.ans,t0:me.t0,d:me.d,ord:me.ord})}
 const isFS=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
 const fsReq=()=>{const e=document.documentElement,f=e.requestFullscreen||e.webkitRequestFullscreen;fsOK=!!f;fsFail=false;try{const p=f&&f.call(e);if(p&&p.catch)p.catch(()=>{fsFail=true})}catch(x){fsFail=true}};
 const startHB=()=>{clearInterval(hI);hI=setInterval(()=>{if(me&&!allDone())sync()},10000)};
 
+const bank=(s,kl)=>{const c=s.c&&kl&&s.c[kl];return c&&parse(c).length?c:s.t};
+const scc=v=>v>=75?"#2f9e44":v>=60?"#d9a006":"#e03131";
+const PAL=["#3b5bdb","#7048e8","#0c8599","#2f9e44","#e8590c","#c2255c","#1971c2","#f08c00","#5f3dc4"];
+const ico=n=>{n=String(n).toLowerCase();return/hindu/.test(n)?"🕉️":/bud+ha/.test(n)?"☸️":/kristen|protestan/.test(n)?"✝️":/katolik/.test(n)?"⛪":/khonghucu|konghucu/.test(n)?"☯️":/islam/.test(n)?"☪️":/informatika|komputer|\btik\b/.test(n)?"💻":/mat/.test(n)?"🧮":/fis/.test(n)?"⚛️":/kim/.test(n)?"🧪":/bio/.test(n)?"🧬":/indonesia|bahasa/.test(n)?"📖":/inggris|english/.test(n)?"🔤":/pkn|pancasila|kewarganegaraan/.test(n)?"🏛️":/sejarah/.test(n)?"📜":/geografi/.test(n)?"🌏":/ekonomi/.test(n)?"💹":/sosiologi/.test(n)?"👥":/seni|budaya/.test(n)?"🎨":/penjas|olahraga|jasmani/.test(n)?"⚽":"📘"};
+function fillKl(){const w=$("#klw"),v=$("#kl").value,c=CFG.cls||[];w.style.display=c.length?"block":"none";$("#kl").innerHTML=`<option value="">— Pilih kelas —</option>`+c.map(x=>`<option value="${esc(x.id)}">${esc(x.n)}</option>`).join("");if(c.some(x=>x.id===v))$("#kl").value=v}
 /* ---------- login & pilih mapel ---------- */
-function route(){$("#wm").textContent="";if(!me){show("login");return}$("#pw").textContent="Memuat daftar mapel…";$("#pc").innerHTML="";show("pick");
+function route(){$("#wm").textContent="";if(!me){show("login");cfgLoad(fillKl);return}$("#pw").textContent="Memuat daftar mapel…";$("#pc").innerHTML="";show("pick");
  cfgLoad(()=>{if(allDone())showDone();else{renderPick();show("pick")}})}
 const old=LS("cbt_me");
 if(old&&old.fin&&old.qt&&old.ans&&old.ord){me=old;startHB()}
 route();
 $("#go").onclick=()=>{const n=$("#nm").value.trim().replace(/\s+/g," ");if(n.length<2){$("#nm").focus();return}
+ const kv=$("#kl").value;if($("#klw").style.display!=="none"&&!kv){$("#ke").textContent="Pilih kelas terlebih dahulu.";$("#kl").focus();return}$("#ke").textContent="";
  const id=sid(n);$("#go").disabled=true;
  cfgLoad(()=>getDoc(id,o=>{$("#go").disabled=false;const ok=o&&o.ans&&o.fin&&o.t0&&o.ord;
-  me=ok?{id,name:o.name||n,ans:o.ans,fin:o.fin,vio:o.vio||{},t0:o.t0,d:o.d||{},ord:o.ord,qt:{},sc:o.sc||{},log:o.log||[]}:{id,name:n,ans:{},fin:{},vio:{},t0:{},d:{},ord:{},qt:{},sc:{},log:[]};
-  Object.keys(me.t0).forEach(k=>{if(!me.fin[k]&&CFG.subs[k])me.qt[k]=CFG.subs[k].t});
+  const lk=ok&&o.kls&&Object.keys(o.t0||{}).length>0,kls=lk?o.kls:kv;
+  me=ok?{id,name:o.name||n,kls,ans:o.ans,fin:o.fin,vio:o.vio||{},t0:o.t0,d:o.d||{},ord:o.ord,qt:{},sc:o.sc||{},log:o.log||[]}:{id,name:n,kls,ans:{},fin:{},vio:{},t0:{},d:{},ord:{},qt:{},sc:{},log:[]};
+  if(lk&&kv&&kv!==o.kls)alert("Kelas kamu sudah tercatat: "+KN(o.kls)+". Soal mengikuti kelas tersebut.");
+  Object.keys(me.t0).forEach(k=>{if(!me.fin[k]&&CFG.subs[k])me.qt[k]=bank(CFG.subs[k],me.kls)});
   if(ok)me.log.push("Login ulang");sync();startHB();route()}))};
-function renderPick(){$("#pw").textContent="Halo, "+me.name+". Pilih mata pelajaran yang akan dikerjakan.";
- $("#pc").innerHTML=Object.keys(CFG.subs).map(k=>{const s=CFG.subs[k],f=me.fin[k],dm=me.d[k]||s.d||120,nq=parse(me.qt[k]||s.t).length,t=f?`Selesai · Nilai ${me.sc[k]}${f==="auto"?" (otomatis)":""}`:me.t0[k]?"Belum selesai · waktu terus berjalan":"Belum dikerjakan";
- return`<div class="card row sp"><div><b>${esc(s.n)}</b><div class="m">${nq} soal · ${dm} menit · ${t}</div></div>${f||!nq?"":`<button class="pri" data-k="${esc(k)}">${me.t0[k]?"Lanjutkan":"Mulai"}</button>`}</div>`}).join("")||`<div class="card m">Belum ada mapel.</div>`}
+function renderPick(){const ks=Object.keys(CFG.subs),nd=ks.filter(k=>me.fin[k]).length,pct=ks.length?Math.round(nd*100/ks.length):0;
+ $("#pw").textContent="Selamat datang, "+me.name+"! Pilih mata pelajaran untuk memulai ujian.";
+ $("#pk2").innerHTML=`<div class="av">${esc((me.name||"?").trim().charAt(0).toUpperCase())}</div><div class="pi"><div><b>${esc(me.name)}</b>${me.kls?`<span class="kc">🏫 ${esc(KN(me.kls))}</span>`:""}</div><div class="bar" style="margin:8px 0 4px"><i style="width:${pct}%"></i></div><div class="m">${nd} dari ${ks.length} mapel selesai</div></div>`;
+ $("#pc").innerHTML=ks.map((k,i)=>{const s=CFG.subs[k],f=me.fin[k],run=!f&&me.t0[k],dm=me.d[k]||s.d||120,nq=parse(me.qt[k]||bank(s,me.kls)).length,ac=PAL[i%PAL.length];
+  const pill=f?`<span class="pl ok">✓ Selesai${f==="auto"?" otomatis":""}</span>`:run?`<span class="pl wn">● Sedang berjalan</span>`:!nq?`<span class="pl">Soal belum tersedia</span>`:`<span class="pl">Belum dikerjakan</span>`;
+  const act=f?`<div class="sc2"><small>Nilai</small><b style="color:${scc(me.sc[k])}">${me.sc[k]}</b></div>`:!nq?"":`<button class="${run?"wn2":"pri"}" data-k="${esc(k)}">${run?"Lanjutkan ▶":"Mulai Ujian ▶"}</button>`;
+  return`<div class="mc" style="--ac:${ac}"><div class="mh"><div class="mi">${ico(s.n)}</div>${pill}</div><b class="mt">${esc(s.n)}</b><div class="mm"><span>📝 ${nq} soal</span><span>⏱ ${dm} menit</span></div>${run?`<div class="m">Waktu terus berjalan.</div>`:""}${act}</div>`}).join("")||`<div class="card m">Belum ada mapel.</div>`}
 $("#pc").onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;const k=b.dataset.k;if(confirm("Mulai ujian "+SN(k)+"? Waktu langsung berjalan dan mode ketat aktif.")){fsReq();cfgLoad(()=>startExam(k))}};
 
 /* ---------- ujian per mapel ---------- */
 function startExam(k){const s=CFG.subs[k];if(!s)return;const res=!!me.t0[k];
- if(!res){me.t0[k]=Date.now();me.d[k]=s.d||120;me.qt[k]=s.t;me.vio[k]=0}
+ if(!res){me.t0[k]=Date.now();me.d[k]=s.d||120;me.qt[k]=bank(s,me.kls);me.vio[k]=0}
  const base=parse(me.qt[k]);if(!me.ord[k]||me.ord[k].length!==base.length){me.ord[k]=shuf(base.length);me.ans[k]=Array(base.length).fill(null)}
  QS=me.ord[k].map(x=>base[x]);cur=k;if(!me.ans[k]||me.ans[k].length!==QS.length)me.ans[k]=Array(QS.length).fill(null);
  i=0;grace=Date.now()+4000;fsAct=isFS();inExam=true;locked=false;for(let x=0;x<3;x++)history.pushState(0,"");$("#wm").textContent=(me.name+" · ").repeat(300);
@@ -361,7 +684,7 @@ $("#opts").addEventListener("input",e=>{if(e.target.id==="isi"){A()[i]=e.target.
 $("#nx").onclick=()=>{if(i<QS.length-1){i++;render()}};
 $("#pv").onclick=()=>{if(i>0){i--;render()}};
 $("#sub").onclick=()=>{const k=QS.length-A().filter(dn).length;if(confirm(k?`Masih ada ${k} soal belum dijawab. Selesaikan ${SN(cur)} sekarang?`:`Selesaikan ${SN(cur)} sekarang?`))finishSub(false)};
-function tick(){if(!cur)return;const r=(me.d[cur]||120)*60-Math.floor((Date.now()-me.t0[cur])/1000);if(r<=0){finishSub(false);return}const h=Math.floor(r/3600),m=Math.floor(r%3600/60),s=r%60;$("#tm").textContent=(h?h+":":"")+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")}
+function tick(){if(!cur)return;const r=(me.d[cur]||120)*60-Math.floor((Date.now()-me.t0[cur])/1000);if(r<=0){finishSub(false);return}const h=Math.floor(r/3600),m=Math.floor(r%3600/60),s=r%60;$("#xt").className="xt"+(r<=300?" crit":r<=600?" warn":"");$("#tm").textContent=(h?h+":":"")+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")}
 function finishSub(auto){if(!inExam||!cur)return;const k=cur;clearTimeout(sT);me.fin[k]=auto?"auto":"done";me.sc[k]=score(k);inExam=false;locked=false;cur=null;clearInterval(tI);
  $("#lock").style.display="none";document.body.classList.remove("hid");try{isFS()&&(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}sync();route()}
 function showDone(){$("#dm").textContent="Semua mapel sudah dikerjakan. Terima kasih, "+me.name+"!";
@@ -400,7 +723,7 @@ document.querySelectorAll(".ttl").forEach(t=>t.onclick=()=>{const n=Date.now();c
 $("#ac").onclick=()=>{$("#am").style.display="none"};
 $("#al").onclick=()=>{if($("#au").value==="110610"&&$("#ap").value==="110610"){$("#am").style.display="none";$("#au").value=$("#ap").value="";openAdmin()}else $("#ae").textContent="Username atau password salah."};
 function openAdmin(){show("admin");$("#mode").textContent=useFB?"Mode: Firebase (online)":db?"Mode: Claude db":"Mode: LOKAL (hanya perangkat ini)";
- cfgLoad(()=>{if(LEG){LEG=false;cfgSave()}renderSl();draw()});window.LD=window.LD||{};
+ cfgLoad(()=>{if(LEG){LEG=false;cfgSave()}renderSl();renderKl();fillKf();draw()});window.LD=window.LD||{};
  un=watch(r=>{r.filter(x=>x.id!==CID&&x.tot==null&&!window.LD[x.id]).forEach(x=>{window.LD[x.id]=1;del(x.id)});rows=r.filter(x=>x.id!==CID&&x.tot!=null);draw()});clearInterval(aI);aI=setInterval(draw,5000)}
 const closeAdmin=()=>{typeof un==="function"?un():clearInterval(un);clearInterval(aI)};
 $("#ax").onclick=()=>{closeAdmin();route()};
@@ -408,46 +731,78 @@ $("#rd").onclick=()=>{if(confirm("Hapus data ujian di perangkat ini agar siswa b
 $("#ca").onclick=()=>{if(confirm("Hapus SEMUA data siswa?"))rows.forEach(r=>del(r.id))};
 $("#q").oninput=draw;
 
+/* kelas */
+const qcnt=s=>{const c=(CFG.cls||[]).filter(x=>s.c&&s.c[x.id]&&parse(s.c[x.id]).length).map(x=>`<span class="chip">${esc(x.n)}: ${parse(s.c[x.id]).length}</span>`).join("");return`${parse(s.t).length} <span class="m">umum</span> ${c}`};
+let KFL="",EC="",edDirty=false;
+function fillKf(){const o=`<option value="">Semua kelas</option>`+(CFG.cls||[]).map(c=>`<option value="${esc(c.id)}">${esc(c.n)}</option>`).join("");["#kf","#kf2"].forEach(x=>{$(x).innerHTML=o;$(x).value=(CFG.cls||[]).some(c=>c.id===KFL)?KFL:""});if(!(CFG.cls||[]).some(c=>c.id===KFL))KFL=""}
+function fillEdk(){$("#edk").innerHTML=`<option value="">Semua kelas (soal umum)</option>`+(CFG.cls||[]).map(c=>`<option value="${esc(c.id)}">${esc(c.n)}</option>`).join("");$("#edk").value=(CFG.cls||[]).some(c=>c.id===EC)?EC:(EC="")}
+function renderKl(){const c=CFG.cls||[];$("#kl-list").innerHTML=c.length?`<table class="dt"><thead><tr><th>No</th><th>Nama Kelas</th><th>Mapel dgn soal khusus</th><th>Aksi</th></tr></thead><tbody>${c.map((x,i)=>`<tr><td>${i+1}</td><td><input data-kn="${esc(x.id)}" value="${esc(x.n)}" maxlength="30" style="min-width:180px"></td><td>${Object.values(CFG.subs).filter(s=>s.c&&s.c[x.id]&&parse(s.c[x.id]).length).length}</td><td><button data-kx="${esc(x.id)}" class="bad">Hapus</button></td></tr>`).join("")}</tbody></table>`:`<div class="m">Belum ada kelas. Siswa masuk tanpa memilih kelas dan memakai soal umum.</div>`}
+const klSync=()=>{cfgSave();renderKl();fillKf();fillEdk();renderSl();draw()};
+$("#kl-list").addEventListener("change",e=>{const t=e.target,id=t.dataset.kn,x=(CFG.cls||[]).find(c=>c.id===id);if(!x)return;x.n=t.value.trim()||x.n;klSync()});
+$("#kl-list").addEventListener("click",e=>{const b=e.target.closest("[data-kx]");if(!b)return;const id=b.dataset.kx;if(!confirm("Hapus kelas "+KN(id)+"? Soal khusus kelas ini di semua mapel ikut terhapus; siswa kelas ini akan memakai soal umum."))return;CFG.cls=CFG.cls.filter(c=>c.id!==id);Object.values(CFG.subs).forEach(s=>{if(s.c)delete s.c[id]});if(EC===id)EC="";klSync()});
+$("#kad").onclick=()=>{const n=$("#kna").value.trim();if(!n)return;CFG.cls=CFG.cls||[];CFG.cls.push({id:"k"+Date.now().toString(36),n});$("#kna").value="";klSync()};
+$("#kf").onchange=()=>{KFL=$("#kf").value;$("#kf2").value=KFL;draw()};$("#kf2").onchange=()=>{KFL=$("#kf2").value;$("#kf").value=KFL;draw()};
 /* pengaturan mapel & bank soal */
-function renderSl(){$("#sl").innerHTML=Object.keys(CFG.subs).map(k=>{const s=CFG.subs[k];return`<div class="sl row sp"><input data-nm="${esc(k)}" value="${esc(s.n)}" style="flex:2;min-width:140px"><label class="m row" style="gap:4px"><input data-d="${esc(k)}" type="number" min="1" max="600" value="${s.d||120}" style="width:80px"> menit</label><span class="m">${parse(s.t).length} soal</span><button data-e="${esc(k)}">Soal</button><button data-x="${esc(k)}" class="bad">Hapus</button></div>`}).join("")||`<div class="m">Belum ada mapel.</div>`}
+function renderSl(){const ks=Object.keys(CFG.subs);$("#sl").innerHTML=ks.length?`<table class="dt"><thead><tr><th>No</th><th>Nama Mapel</th><th>Durasi</th><th>Soal</th><th>Aksi</th></tr></thead><tbody>${ks.map((k,i)=>{const s=CFG.subs[k];return`<tr><td>${i+1}</td><td><input data-nm="${esc(k)}" value="${esc(s.n)}" style="min-width:160px"></td><td style="white-space:nowrap"><input data-d="${esc(k)}" type="number" min="1" max="600" value="${s.d||120}" style="width:76px"> mnt</td><td>${qcnt(s)}</td><td style="white-space:nowrap"><button data-e="${esc(k)}">Kelola Soal</button> <button data-x="${esc(k)}" class="bad">Hapus</button></td></tr>`}).join("")}</tbody></table>`:`<div class="m">Belum ada mapel.</div>`}
 $("#sl").addEventListener("change",e=>{const t=e.target,k=t.dataset.nm||t.dataset.d;if(!k||!CFG.subs[k])return;
  if(t.dataset.nm)CFG.subs[k].n=t.value.trim()||CFG.subs[k].n;else CFG.subs[k].d=Math.max(1,Math.min(600,+t.value||120));cfgSave();renderSl();draw()});
 $("#sl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
- if(b.dataset.e){edK=b.dataset.e;$("#edt").textContent="Soal: "+SN(edK);$("#edx").value=CFG.subs[edK].t;$("#edm").textContent=parse(CFG.subs[edK].t).length+" soal saat ini. Tempel/ubah teks atau muat dari file, lalu Simpan.";$("#ed").style.display="block"}
+ if(b.dataset.e){edK=b.dataset.e;$("#edt").textContent="Soal: "+SN(edK);EC="";fillEdk();edDirty=false;$("#edx").value=CFG.subs[edK].t;$("#eq").value="";EP=0;renderQ();$("#edm").textContent=parse(CFG.subs[edK].t).length+" soal saat ini. Hapus per soal, tempel teks, atau muat file, lalu Simpan.";$("#ed").style.display="block";$("#ed").scrollIntoView({behavior:"smooth",block:"nearest"})}
  else if(b.dataset.x&&confirm("Hapus mapel "+SN(b.dataset.x)+" beserta soalnya?")){delete CFG.subs[b.dataset.x];cfgSave();renderSl();$("#ed").style.display="none"}});
 $("#nsa").onclick=()=>{const n=$("#nsn").value.trim();if(!n)return;CFG.subs["m"+Date.now().toString(36)]={n,d:120,t:""};$("#nsn").value="";cfgSave();renderSl()};
-$("#edf").onchange=async e=>{const f=e.target.files[0];if(f){$("#edx").value=await f.text();$("#edm").textContent="File dimuat ("+parse($("#edx").value).length+" soal valid). Klik Simpan Soal."}};
-$("#eds").onclick=()=>{const raw=$("#edx").value,ln=raw.split("\n").filter(l=>l.trim()&&l.trim()[0]!=="#").length,n=parse(raw).length;
- if(!n){$("#edm").textContent="Tidak ada soal valid. Periksa format.";return}
- CFG.subs[edK].t=raw;cfgSave();renderSl();$("#edm").textContent=n+" soal valid disimpan."+(ln>n?" "+(ln-n)+" baris dilewati karena format salah.":"")};
+$("#edf").onchange=async e=>{const f=e.target.files[0];if(f){$("#edx").value=await f.text();edDirty=true;EP=0;renderQ();$("#edm").textContent="File dimuat ("+parse($("#edx").value).length+" soal valid). Klik Simpan Soal."}};
+$("#edk").onchange=()=>{const nv=$("#edk").value;if(edDirty&&!confirm("Perubahan yang belum disimpan akan hilang. Lanjut ganti kelas?")){$("#edk").value=EC;return}EC=nv;const sb=CFG.subs[edK];$("#edx").value=EC?((sb.c||{})[EC]||""):sb.t;edDirty=false;EP=0;$("#eq").value="";renderQ();$("#edh").textContent=EC?"Soal khusus "+KN(EC)+". Jika dikosongkan, kelas ini memakai soal umum.":"Soal umum dipakai semua kelas yang tidak punya soal khusus.";$("#edm").textContent=parse($("#edx").value).length+" soal pada pilihan ini."};
+$("#eds").onclick=()=>{const raw=$("#edx").value,ln=raw.split("\n").filter(l=>l.trim()&&l.trim()[0]!=="#").length,n=parse(raw).length,sb=CFG.subs[edK];
+ if(!n){if(EC&&!raw.trim()){if(sb.c)delete sb.c[EC];cfgSave();renderSl();renderKl();renderQ();edDirty=false;$("#edm").textContent="Soal khusus "+KN(EC)+" dikosongkan. Kelas ini memakai soal umum.";return}$("#edm").textContent="Tidak ada soal valid. Periksa format.";return}
+ if(EC){sb.c=sb.c||{};sb.c[EC]=raw}else sb.t=raw;cfgSave();renderSl();renderKl();renderQ();edDirty=false;$("#edm").textContent=n+" soal valid disimpan"+(EC?" untuk "+KN(EC):" (umum)")+"."+(ln>n?" "+(ln-n)+" baris dilewati karena format salah.":"")};
 $("#edc").onclick=()=>{$("#ed").style.display="none"};
+
+/* daftar soal berhalaman */
+let EP=0;const PS=10,TN={g:"PG",k:"PG Kompleks",i:"Isian",s:"B/S",m:"B/S Multi"};
+function qItems(raw){const o=[];raw.split("\n").forEach((l,i)=>{const t=l.trim();if(!t||t[0]==="#")return;const ty=(t.split("|")[0]||"").trim().toLowerCase(),r=parse(t)[0];o.push({i,ty,ok:!!r,q:r?r.q:t,raw:t})});return o}
+function renderQ(){const raw=$("#edx").value,f=$("#eq").value.toLowerCase(),all=qItems(raw).map((x,n)=>({...x,n:n+1})),L=all.filter(x=>!f||x.raw.toLowerCase().includes(f)),pc=Math.max(1,Math.ceil(L.length/PS));
+ if(EP>=pc)EP=pc-1;if(EP<0)EP=0;const bad=all.filter(x=>!x.ok).length;
+ $("#el").innerHTML=L.slice(EP*PS,EP*PS+PS).map(x=>`<div class="qi ${x.ok?"":"bd"}"><span class="qn">${x.n}</span><div class="qb"><span class="tp">${x.ok?(TN[x.ty]||x.ty):"Format salah"}</span>${esc(x.q.length>140?x.q.slice(0,140)+"…":x.q)}</div><button class="bad" data-qd="${x.i}">Hapus</button></div>`).join("")||`<div class="m" style="padding:8px 0">${all.length?"Tidak ada soal yang cocok.":"Belum ada soal."}</div>`;
+ $("#ep").innerHTML=pc>1?`<button data-pg="-1" ${EP<=0?"disabled":""}>‹</button><span class="m">Hal ${EP+1} / ${pc} · ${L.length} soal</span><button data-pg="1" ${EP>=pc-1?"disabled":""}>›</button>`:`<span class="m">${L.length} soal</span>`;
+ if(bad)$("#ep").innerHTML+=`<span class="m" style="color:var(--bad)">${bad} baris format salah</span>`}
+$("#ep").onclick=e=>{const b=e.target.closest("[data-pg]");if(b){EP+=+b.dataset.pg;renderQ()}};
+$("#el").onclick=e=>{const b=e.target.closest("[data-qd]");if(!b||!confirm("Hapus soal ini dari daftar? (Klik Simpan Soal untuk menyimpan)"))return;const ls=$("#edx").value.split("\n");ls.splice(+b.dataset.qd,1);$("#edx").value=ls.join("\n");renderQ();edDirty=true;$("#edm").textContent="Perubahan belum disimpan. Klik Simpan Soal."};
+$("#eq").oninput=()=>{EP=0;renderQ()};$("#edx").oninput=()=>{renderQ();edDirty=true;$("#edm").textContent="Perubahan belum disimpan. Klik Simpan Soal."};
+const PT={dash:["Dashboard","Ringkasan pelaksanaan ujian"],mon:["Monitoring Ujian","Pantau peserta secara langsung"],nl:["Rekap Nilai","Nilai seluruh peserta per mata pelajaran"],mp:["Mapel & Bank Soal","Atur mapel, durasi, dan soal ujian"],kl:["Data Kelas","Atur daftar kelas untuk siswa"]};
+$("#nv").onclick=e=>{const b=e.target.closest("[data-tab]");if(!b)return;const t=b.dataset.tab;document.querySelectorAll("#nv [data-tab]").forEach(x=>x.classList.toggle("on",x===b));Object.keys(PT).forEach(k=>$("#tab-"+k).style.display=k===t?"block":"none");$("#pt").textContent=PT[t][0];$("#ps").textContent=PT[t][1];scrollTo(0,0)};
 
 /* daftar siswa */
 const stl={pilih:["Memilih Mapel","#7048e8"],ujian:["Mengerjakan","#1971c2"],lock:["Diblokir","#e8590c"],done:["Selesai","#2f9e44"],off:["Offline","#868e96"]};
-const OPEN=new Set();let FLT="all";
+const OPEN=new Set();let FLT="all",LIM=24;
 const ago=t=>{const s=Math.max(0,Math.round((Date.now()-(t||0))/1000));return s<60?s+" dtk lalu":s<3600?Math.floor(s/60)+" mnt lalu":Math.floor(s/3600)+" jam lalu"};
 const sco=v=>v>=75?"#2f9e44":v>=60?"#d9a006":"#e03131";
 const vsum=r=>typeof r.vio==="object"&&r.vio?Object.values(r.vio).reduce((a,b)=>a+b,0):0;
-function draw(){if($("#admin").style.display!=="block")return;const f=$("#q").value.toLowerCase(),ks=Object.keys(CFG.subs);
+function draw(){if($("#admin").style.display!=="block")return;const f=$("#q").value.toLowerCase(),ks=Object.keys(CFG.subs),cnt=x=>rows.filter(r=>r._s===x).length;
  rows.forEach(r=>r._s=(r.st!=="done"&&Date.now()-r.ts>45000)?"off":r.st);
  const all=[];rows.forEach(r=>ks.forEach(k=>r.sc&&r.sc[k]!=null&&all.push(r.sc[k])));
  const av=all.length?(all.reduce((a,b)=>a+b,0)/all.length).toFixed(1):"-";
- $("#stats").innerHTML=[["Total siswa",rows.length],["Mengerjakan",rows.filter(r=>r._s==="ujian").length],["Diblokir",rows.filter(r=>r._s==="lock").length],["Semua mapel selesai",rows.filter(r=>r._s==="done").length],["Rata-rata nilai",av]].map(x=>`<div><b>${x[1]}</b><span class="m">${x[0]}</span></div>`).join("");
- $("#fl").innerHTML=[["all","Semua"],["ujian","Mengerjakan"],["lock","Diblokir"],["pilih","Memilih mapel"],["done","Selesai"],["off","Offline"]].map(([k,n])=>`<button class="fc ${FLT===k?"on":""}" data-f="${k}">${n} (${k==="all"?rows.length:rows.filter(r=>r._s===k).length})</button>`).join("");
- const so=$("#so").value;let L=rows.filter(r=>(FLT==="all"||r._s===FLT)&&(r.name||"").toLowerCase().includes(f));
+ $("#up").textContent=new Date().toLocaleTimeString("id-ID");
+ $("#stats").innerHTML=[["👥","Total Peserta",rows.length,"#3b5bdb"],["✍️","Sedang Ujian",cnt("ujian"),"#1971c2"],["🔒","Diblokir",cnt("lock"),"#e8590c"],["✅","Semua Mapel Selesai",cnt("done"),"#2f9e44"],["📈","Rata-rata Nilai",av,"#7048e8"]].map(x=>`<div class="sx" style="--cl:${x[3]}"><i>${x[0]}</i><div><b>${x[2]}</b><span>${x[1]}</span></div></div>`).join("");
+ /* dashboard: per mapel */
+ $("#dbm").innerHTML=ks.map((k,i)=>{const s=CFG.subs[k],v=rows.map(r=>r.sc&&r.sc[k]).filter(x=>x!=null);return`<tr><td>${i+1}</td><td><b>${esc(s.n)}</b></td><td>${qcnt(s)}</td><td>${s.d||120} mnt</td><td>${rows.filter(r=>r.cur===k&&r._s==="ujian").length}</td><td>${v.length}</td><td>${v.length?(v.reduce((a,b)=>a+b,0)/v.length).toFixed(1):"-"}</td><td>${v.length?Math.max(...v):"-"}</td><td>${v.length?Math.min(...v):"-"}</td></tr>`}).join("")||`<tr><td colspan="9" class="m">Belum ada mapel.</td></tr>`;
+ const wl=rows.filter(r=>vsum(r)>0||r._s==="lock").sort((a,b)=>vsum(b)-vsum(a)).slice(0,6);
+ $("#dbw").innerHTML=wl.map(r=>{const t=stl[r._s]||stl.off,lg=r.log&&r.log.length?r.log[r.log.length-1]:"";return`<div class="sl"><div class="row sp"><b>${esc(r.name)}</b><span class="st" style="background:${t[1]}">${t[0]}</span></div><div class="m">⚠ ${vsum(r)} pelanggaran${lg?" · "+esc(lg):""}</div></div>`}).join("")||`<div class="m">Tidak ada peserta bermasalah. 👍</div>`;
+ /* monitoring */
+ $("#fl").innerHTML=[["all","Semua"],["ujian","Mengerjakan"],["lock","Diblokir"],["pilih","Memilih mapel"],["done","Selesai"],["off","Offline"]].map(([k,n])=>`<button class="fc ${FLT===k?"on":""}" data-f="${k}">${n} (${k==="all"?rows.length:cnt(k)})</button>`).join("");
+ const so=$("#so").value;let L=rows.filter(r=>(FLT==="all"||r._s===FLT)&&(r.name||"").toLowerCase().includes(f)&&(!KFL||r.kls===KFL));
  L.sort(so==="n"?(a,b)=>(a.name||"").localeCompare(b.name||""):so==="s"?(a,b)=>avg(b.sc)-avg(a.sc):so==="v"?(a,b)=>vsum(b)-vsum(a):(a,b)=>(b.ts||0)-(a.ts||0));
- $("#sg").innerHTML=L.map(r=>{const t=stl[r._s]||stl.off,sc=r.sc||{},fn=r.fin||{},v=vsum(r),p=r.tot?Math.round((r.prog||0)*100/r.tot):0,vi=r.vio&&typeof r.vio==="object"?r.vio:{};
- const chips=ks.map(k=>sc[k]!=null?`<span class="chip" style="background:${sco(sc[k])};color:#fff;border-color:transparent">${esc(SN(k))}: <b>${sc[k]}</b>${fn[k]==="auto"?" ⚠":""}</span>`:`<span class="chip m">${esc(SN(k))}: ${r.cur===k?"dikerjakan":"belum"}</span>`).join("");
- const lg=(r.log||[]).length?`<ul class="lg">${r.log.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:`<div class="m">Tidak ada pelanggaran.</div>`;
- return`<div class="sc ${v?"warn":""}"><div class="row sp"><b style="font-size:16px">${esc(r.name)}</b><span class="st" style="background:${t[1]}">${t[0]}</span></div>
- <div class="m">${r.cur?"Sedang: <b>"+esc(SN(r.cur))+"</b> · ":""}aktif ${ago(r.ts)}</div>
- <div><div class="bar"><i style="width:${p}%"></i></div><div class="m" style="margin-top:3px">${r.prog||0} dari ${r.tot||0} soal terjawab (${p}%)</div></div>
- <div>${chips}</div>
- <div class="row sp"><span>Rata-rata <b style="font-size:18px">${avg(sc)||"-"}</b></span><span style="color:${v?"var(--bad)":"var(--m)"}">${v?"⚠ "+v+" pelanggaran":"Bersih"}</span></div>
- <details data-id="${esc(r.id)}" ${OPEN.has(r.id)?"open":""}><summary class="m">Detail &amp; log pelanggaran</summary>
- <div class="m" style="margin-top:6px">${ks.map(k=>esc(SN(k))+": "+(vi[k]||0)+"/3").join(" · ")}</div>${lg}<button data-d="${esc(r.id)}">Reset siswa</button></details></div>`}).join("")||`<div class="m">Tidak ada siswa untuk filter ini.</div>`}
-$("#sg").addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dataset.id)d.open?OPEN.add(d.dataset.id):OPEN.delete(d.dataset.id)},true);
-$("#sg").onclick=e=>{const b=e.target.closest("[data-d]");if(b&&confirm("Hapus data siswa ini?"))del(b.dataset.d)};
-$("#fl").onclick=e=>{const b=e.target.closest("[data-f]");if(b){FLT=b.dataset.f;draw()}};
+ $("#sm").style.display=L.length>LIM?"flex":"none";$("#smb").textContent="Tampilkan lebih banyak ("+(L.length-LIM)+" lagi)";
+ $("#sg").innerHTML=L.slice(0,LIM).map((r,i)=>{const t=stl[r._s]||stl.off,sc=r.sc||{},fn=r.fin||{},v=vsum(r),p=r.tot?Math.round((r.prog||0)*100/r.tot):0,vi=r.vio&&typeof r.vio==="object"?r.vio:{},op=OPEN.has(r.id);
+  let h=`<tr class="${v?"wr":""}"><td>${i+1}</td><td><b>${esc(r.name)}</b></td><td>${esc(KN(r.kls))}</td><td><span class="st" style="background:${t[1]}">${t[0]}</span></td><td>${r.cur?esc(SN(r.cur)):"-"}</td><td style="min-width:140px"><div class="bar"><i style="width:${p}%"></i></div><span class="m">${r.prog||0}/${r.tot||0} soal (${p}%)</span></td><td><b>${avg(sc)||"-"}</b></td><td>${v?`<b style="color:var(--bad)">⚠ ${v}</b>`:"0"}</td><td class="m" style="white-space:nowrap">${ago(r.ts)}</td><td style="white-space:nowrap"><button data-o="${esc(r.id)}">${op?"Tutup":"Detail"}</button> <button data-d="${esc(r.id)}">Reset</button></td></tr>`;
+  if(op){const chips=ks.map(k=>sc[k]!=null?`<span class="chip" style="background:${sco(sc[k])};color:#fff;border-color:transparent">${esc(SN(k))}: <b>${sc[k]}</b>${fn[k]==="auto"?" ⚠":""}</span>`:`<span class="chip m">${esc(SN(k))}: ${r.cur===k?"dikerjakan":"belum"}</span>`).join(""),lg=(r.log||[]).length?`<ul class="lg">${r.log.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:`<div class="m">Tidak ada pelanggaran.</div>`;
+   h+=`<tr class="dtl"><td></td><td colspan="9"><div>${chips}</div><div class="m" style="margin-top:6px">Pelanggaran per mapel: ${ks.map(k=>esc(SN(k))+" "+(vi[k]||0)+"/3").join(" · ")}</div>${lg}</td></tr>`}
+  return h}).join("")||`<tr><td colspan="10" class="m">Tidak ada peserta untuk filter ini.</td></tr>`;
+ /* rekap nilai */
+ $("#rkh").innerHTML=`<tr><th>No</th><th>Nama Peserta</th><th>Kelas</th>${ks.map(k=>`<th>${esc(SN(k))}</th>`).join("")}<th>Rata²</th><th>Pelanggaran</th></tr>`;
+ $("#rk").innerHTML=rows.filter(r=>!KFL||r.kls===KFL).sort((a,b)=>(a.name||"").localeCompare(b.name||"")).map((r,i)=>`<tr><td>${i+1}</td><td><b>${esc(r.name)}</b></td><td>${esc(KN(r.kls))}</td>${ks.map(k=>r.sc&&r.sc[k]!=null?`<td><span class="nb" style="background:${sco(r.sc[k])}">${r.sc[k]}</span></td>`:`<td class="m">-</td>`).join("")}<td><b>${avg(r.sc)||"-"}</b></td><td>${vsum(r)||0}</td></tr>`).join("")||`<tr><td colspan="${ks.length+5}" class="m">Belum ada data peserta.</td></tr>`}
+$("#sg").onclick=e=>{const o=e.target.closest("[data-o]");if(o){const id=o.dataset.o;OPEN.has(id)?OPEN.delete(id):OPEN.add(id);draw();return}const b=e.target.closest("[data-d]");if(b&&confirm("Hapus data siswa ini?"))del(b.dataset.d)};
+$("#fl").onclick=e=>{const b=e.target.closest("[data-f]");if(b){FLT=b.dataset.f;LIM=24;draw()}};
+$("#smb").onclick=()=>{LIM+=24;draw()};
+$("#ex").onclick=()=>{const ks=Object.keys(CFG.subs),q=v=>{v=String(v);if(/^[=+\-@]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'},H=["No","Nama","Kelas",...ks.map(SN),"Rata-rata","Pelanggaran"],R=rows.filter(r=>!KFL||r.kls===KFL).sort((a,b)=>(a.name||"").localeCompare(b.name||"")).map((r,i)=>[i+1,r.name,KN(r.kls),...ks.map(k=>r.sc&&r.sc[k]!=null?r.sc[k]:""),avg(r.sc)||"",vsum(r)]),csv="\ufeff"+[H,...R].map(l=>l.map(q).join(",")).join("\r\n"),a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="rekap-nilai-"+new Date().toISOString().slice(0,10)+".csv";document.body.appendChild(a);a.click();a.remove()};
 $("#so").onchange=draw;
 </script></body></html>
