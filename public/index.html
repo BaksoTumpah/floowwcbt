@@ -103,7 +103,7 @@ pre{white-space:pre-wrap;font-size:12px;background:var(--soft);padding:10px;bord
 .xn{display:flex;justify-content:space-between;gap:10px;position:sticky;bottom:0;background:var(--bg);padding:12px 0;margin-top:8px}
 .xn button{min-width:130px;min-height:46px}
 #nx.fin{background:var(--ok);border-color:var(--ok);color:#fff}
-#sub{width:100%;margin-top:6px;background:transparent;color:var(--bad);border-color:var(--bad)}
+#nlb{flex:none;padding:8px 12px;min-height:0;font-size:13.5px}#nl .card{margin:auto;max-width:440px;max-height:100%;overflow-y:auto}#nl .hd{margin-bottom:12px}#nl .hd button{padding:6px 12px;min-height:0}#nl #grid{gap:8px}#sub{width:100%;margin-top:16px;background:transparent;color:var(--bad);border-color:var(--bad)}
 .hid #exam{visibility:hidden}
 /* lapisan */
 .ov{display:none;position:fixed;inset:0;width:100%;max-width:100vw;z-index:50;background:rgba(10,30,38,.62);align-items:center;justify-content:center;padding:20px;overflow-y:auto;overflow-x:hidden}
@@ -199,11 +199,10 @@ summary{cursor:pointer}.lg{font-size:12.5px;color:var(--mut);margin:6px 0;paddin
 
 <div id="exam" class="scr">
  <div class="xh"><svg class="mk" aria-hidden="true"><use href="#lgm"/></svg><div class="xi"><b id="who"></b><div class="m" id="vc"></div></div>
-  <div class="xt" id="xt"><small>Sisa waktu</small><b id="tm">--:--</b></div></div>
+  <button id="nlb" aria-label="Buka daftar soal">Daftar soal</button><div class="xt" id="xt"><small>Sisa waktu</small><b id="tm">--:--</b></div></div>
  <div class="card q"><div class="m" id="qn"></div><h2 id="qt"></h2><div id="opts"></div></div>
- <div class="card"><div class="row" id="grid"></div></div>
  <div class="xn"><button id="pv">Sebelumnya</button><button id="nx" class="pri">Berikutnya</button></div>
- <button id="sub">Selesaikan mapel ini</button>
+ <div id="nl" class="ov"><div class="card"><div class="hd"><h2>Daftar soal</h2><button id="nlc">Tutup</button></div><div class="row" id="grid"></div><button id="sub">Selesaikan mapel ini</button></div></div>
 </div>
 
 <div id="done" class="scr">
@@ -776,13 +775,16 @@ $("#exam").addEventListener("click",e=>{const b=e.target.closest("button");if(!b
  else if(d.c!=null){const c=+d.c,a=A()[i]||[];A()[i]=a.includes(c)?a.filter(x=>x!==c):[...a,c].sort()}
  else if(d.s)A()[i]=d.s;
  else if(d.m){const a=A()[i]||Array(q.o.length).fill(null);a[+d.m[0]]=d.m[1];A()[i]=a}
- else if(d.n!=null){i=+d.n;render();return}else return;
+ else if(d.n!=null){i=+d.n;$("#nl").style.display="none";render();return}else return;
  sync();render()});
 $("#opts").addEventListener("input",e=>{if(e.target.id==="isi"){A()[i]=e.target.value.trim()?e.target.value:null;grid();clearTimeout(sT);sT=setTimeout(sync,800)}});
 const askFinish=()=>{if(!inExam||locked||sending||!cur)return;const k=QS.length-A().filter(dn).length;$("#cft").textContent="Selesaikan "+SN(cur)+"?";$("#cfm").textContent=(k?"Masih ada "+k+" soal belum dijawab. ":"Semua soal sudah dijawab. ")+"Setelah dikirim, jawaban tidak dapat diubah.";$("#cf").style.display="flex"};
 $("#nx").onclick=()=>{if(i<QS.length-1){i++;render()}else askFinish()};
 $("#pv").onclick=()=>{if(i>0){i--;render()}};
-$("#sub").onclick=askFinish;
+$("#sub").onclick=()=>{$("#nl").style.display="none";askFinish()};
+$("#nlb").onclick=()=>{if(!inExam||locked||sending)return;grid();$("#nl").style.display="flex"};
+$("#nlc").onclick=()=>{$("#nl").style.display="none"};
+$("#nl").addEventListener("click",e=>{if(e.target.id==="nl")e.target.style.display="none"});
 $("#cfn").onclick=()=>{$("#cf").style.display="none"};
 $("#cfy").onclick=()=>{$("#cf").style.display="none";finishSub(false)};
 function tick(){if(!cur)return;const r=(me.d[cur]||120)*60-Math.floor((Date.now()-me.t0[cur])/1000);if(r<=0){finishSub(false);return}const h=Math.floor(r/3600),m=Math.floor(r%3600/60),s=r%60;$("#xt").className="xt"+(r<=300?" crit":r<=600?" warn":"");$("#tm").textContent=(h?h+":":"")+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")}
@@ -802,8 +804,8 @@ function showDone(){$("#dm").textContent="Semua mapel sudah dikerjakan. Terima k
 document.querySelectorAll(".lo").forEach(b=>b.onclick=()=>{if(inExam)return;if(confirm("Keluar dan masukkan nama ulang? Data ujian di perangkat ini akan dihapus (nilai yang sudah terkirim tetap tercatat di admin).")){try{localStorage.removeItem("cbt_me")}catch(e){}me=null;clearInterval(hI);$("#nm").value="";route()}});
 
 /* ---------- pelanggaran & blokir ---------- */
-function showWarn(n,why){lockMode="warn";$("#lt").textContent="Peringatan kecurangan";$("#ln").textContent="Pelanggaran "+n+" dari 3";$("#lm").textContent=why;$("#lh").textContent="Pelanggaran ke-3 akan menghentikan ujian mapel ini secara otomatis dan jawabanmu langsung dikirim.";$("#lb").textContent="Saya mengerti, lanjutkan ujian";$("#lock").style.display="flex";try{navigator.vibrate&&navigator.vibrate([300,120,300])}catch(e){}}
-function showStop(k){lockMode="stop";$("#lt").textContent="Ujian dihentikan";$("#ln").textContent="Pelanggaran 3 dari 3";$("#lm").textContent=SN(k)+": "+lastWhy;$("#lh").textContent="Ujian mapel ini diakhiri otomatis dan jawabanmu sudah terkirim. Hubungi pengawas jika perlu mengulang.";$("#lb").textContent="Mengerti";$("#lock").style.display="flex";try{navigator.vibrate&&navigator.vibrate([500,150,500,150,500])}catch(e){}}
+function showWarn(n,why){$("#nl").style.display="none";lockMode="warn";$("#lt").textContent="Peringatan kecurangan";$("#ln").textContent="Pelanggaran "+n+" dari 3";$("#lm").textContent=why;$("#lh").textContent="Pelanggaran ke-3 akan menghentikan ujian mapel ini secara otomatis dan jawabanmu langsung dikirim.";$("#lb").textContent="Saya mengerti, lanjutkan ujian";$("#lock").style.display="flex";try{navigator.vibrate&&navigator.vibrate([300,120,300])}catch(e){}}
+function showStop(k){$("#nl").style.display="none";lockMode="stop";$("#lt").textContent="Ujian dihentikan";$("#ln").textContent="Pelanggaran 3 dari 3";$("#lm").textContent=SN(k)+": "+lastWhy;$("#lh").textContent="Ujian mapel ini diakhiri otomatis dan jawabanmu sudah terkirim. Hubungi pengawas jika perlu mengulang.";$("#lb").textContent="Mengerti";$("#lock").style.display="flex";try{navigator.vibrate&&navigator.vibrate([500,150,500,150,500])}catch(e){}}
 function vio(why,force){if(!inExam||locked||sending||!me||!cur)return;const n=Date.now();if(n<grace&&!force)return;if(n-last<1500)return;last=n;me.vio[cur]=(me.vio[cur]||0)+1;me.log.push(SN(cur)+": "+why);lastWhy=why;
  if(me.vio[cur]>=3){me.log.push(SN(cur)+": auto-selesai");finishSub(true);return}
  locked=true;$("#cf").style.display="none";sync();grid();showWarn(me.vio[cur],why)}
