@@ -74,7 +74,7 @@ pre{white-space:pre-wrap;font-size:12px;background:var(--soft);padding:10px;bord
 .mm{display:flex;gap:2px 14px;flex-wrap:wrap;color:var(--mut);font-size:13px;margin-top:2px}
 .ma{text-align:right}.ma button{min-width:128px}
 .wn2{background:var(--wn);border-color:var(--wn);color:#fff;font-weight:600}.wn2:hover{filter:brightness(.92);border-color:var(--wn)}
-.pl{font-weight:600}.pl.ok{color:var(--ok)}.pl.wn{color:var(--wn)}.pl.bd{color:var(--bad)}
+.mc .ma button.idle:disabled{background:var(--soft);color:var(--mut);border:1px solid var(--line);opacity:1;cursor:not-allowed;font-weight:500}.pl{font-weight:600}.pl.ok{color:var(--ok)}.pl.wn{color:var(--wn)}.pl.bd{color:var(--bad)}
 .sc2{display:flex;align-items:baseline;gap:8px;justify-content:flex-end}.sc2 small{color:var(--mut)}.sc2 b{font:700 30px var(--fd)}
 .nt{grid-column:2/-1;font-size:13px;color:var(--bad);font-weight:600}
 @media(max-width:560px){.mc{grid-template-columns:auto 1fr}.ma{grid-column:1/-1;text-align:left}.ma button{width:100%}.sc2{justify-content:flex-start}.nt{grid-column:1/-1}}
@@ -752,6 +752,10 @@ const bank=(s,kl)=>{const c=s.c&&kl&&s.c[kl];if(c&&parse(c).length)return c;if(!
 const vks=(kl,fin,t0,c)=>Object.keys(CFG.subs).filter(k=>{if((fin&&fin[k])||(t0&&t0[k]))return true;const sl=(CFG.subs[k].kl||[]).filter(id=>(CFG.cls||[]).some(c=>c.id===id));if(sl.length&&kl&&!sl.includes(kl))return false;const key=k+"|"+kl;if(c&&key in c)return c[key];const v=parse(bank(CFG.subs[k],kl)).length>0;if(c)c[key]=v;return v});
 const scc=v=>v>=75?"#1f7a4c":v>=60?"#b86e00":"#c3262e";
 const PAL=["#0b6b7e","#4b5bb0","#7a5aa6","#1f7a4c","#a85a12","#b03a5c","#2f6fa8","#8a6d00","#5a6f2b"];
+const PRI=[[/agama|islam|kristen|katolik|hindu|bud+ha|khonghucu|^pa\s/,0],[/ppkn|pancasila|kewarganegaraan/,1],[/bahasa indonesia/,2],[/matematika (tingkat )?lanjut/,4],[/matematika/,3],[/bahasa inggris/,5],[/ipas|pengetahuan alam dan sosial/,6],[/fisika/,7],[/kimia/,8],[/biologi/,9],[/sejarah/,10],[/geografi/,11],[/ekonomi/,12],[/sosiologi/,13],[/informatika/,14],[/seni/,15],[/pjok|jasmani/,16]];
+const prio=k=>{const n=String((CFG.subs[k]||{}).n||k).toLowerCase();const r=PRI.find(x=>x[0].test(n));return r?r[1]:50};
+const byPrio=(a,b)=>prio(a)-prio(b)||String(SN(a)).localeCompare(String(SN(b)));
+const isOff=k=>{const s=CFG.subs[k];return !!s&&!me.fin[k]&&!me.t0[k]&&!s.on};
 const ico=n=>{const nm=String(n).trim(),w=nm.split(/\s+/).filter(Boolean),b2=x=>x.length>1?x[0][0]+x[1][0]:nm.slice(0,2),dup=Object.values(CFG.subs).some(s=>s.n&&s.n.trim()!==nm&&b2(s.n.trim().split(/\s+/).filter(Boolean)).toLowerCase()===b2(w).toLowerCase());let m=b2(w);if(dup&&w.length>1)m=w[0][0]+w[1].slice(0,3);return esc(m.charAt(0).toUpperCase()+m.slice(1))};
 function fillKl(){const w=$("#klw"),v=$("#kl").value,c=CFG.cls||[];w.style.display=c.length?"block":"none";$("#kl").innerHTML=`<option value="">— Pilih kelas —</option>`+c.map(x=>`<option value="${esc(x.id)}">${esc(x.n)}</option>`).join("");if(c.some(x=>x.id===v))$("#kl").value=v}
 /* ---------- login & pilih mapel ---------- */
@@ -782,13 +786,13 @@ function loadRank(force){if(!me)return;const n=Date.now();if(!force&&n-rkT<20000
 function renderPick(){loadRank();const all=vks(me.kls,me.fin,me.t0),nd=all.filter(k=>me.fin[k]).length,pct=all.length?Math.round(nd*100/all.length):0;
  $("#pw").textContent="Pilih mata pelajaran yang akan dikerjakan sekarang.";
  $("#pk2").innerHTML=`<div class="av">${esc((me.name||"?").trim().charAt(0).toUpperCase())}</div><div class="pi"><div><b>${esc(me.name)}</b>${me.kls?`<span class="kc">${esc(KN(me.kls))}</span>`:""}</div><div class="bar" style="margin:8px 0 4px"><i style="width:${pct}%"></i></div><div class="m">${nd} dari ${all.length} mapel selesai</div></div>`;
- const todo=all.filter(k=>!me.fin[k]).sort((a,b)=>(me.t0[b]?1:0)-(me.t0[a]?1:0)),dd=all.filter(k=>me.fin[k]);
+ const todo=all.filter(k=>!me.fin[k]).sort((a,b)=>(isOff(a)-isOff(b))||((me.t0[b]?1:0)-(me.t0[a]?1:0))||byPrio(a,b)),dd=all.filter(k=>me.fin[k]).sort(byPrio);
  if(PTAB==="todo"&&!todo.length&&dd.length)PTAB="done";if(PTAB==="done"&&!dd.length&&todo.length)PTAB="todo";
  $("#ptabs").innerHTML=`<button class="${PTAB==="todo"?"on":""}" data-t="todo">Belum dikerjakan<b>${todo.length}</b></button><button class="${PTAB==="done"?"on":""}" data-t="done">Sudah selesai<b>${dd.length}</b></button>`;
  const card=k=>{const s=CFG.subs[k],f=me.fin[k],run=!f&&me.t0[k],dm=me.d[k]||s.d||120,nq=parse(me.qt[k]||bank(s,me.kls)).length,ac=PAL[all.indexOf(k)%PAL.length],bk=f==="auto",off=!f&&!run&&!s.on;
-  const pill=off?(s.stp?`<span class="pl bd">Dihentikan oleh sistem</span>`:`<span class="pl">Belum dimulai</span>`):bk?`<span class="pl bd">Dihentikan otomatis</span>`:f?`<span class="pl ok">Selesai</span>`:run?`<span class="pl wn">Sedang berjalan</span>`:`<span class="pl">Belum dikerjakan</span>`;
-  const act=f?`<div class="sc2"><small>Nilai</small><b style="color:${scc(me.sc[k])}">${me.sc[k]}</b></div>`:off?`<button disabled>Belum tersedia</button>`:`<button class="${run?"wn2":"pri"}" data-k="${esc(k)}">${run?"Lanjutkan":"Mulai ujian"}</button>`;
-  return`<div class="mc ${bk?"bk":""}" style="--ac:${ac}"><div class="mi">${ico(s.n)}</div><div class="mb"><b class="mt">${esc(s.n)}</b><div class="mm"><span>${nq} soal</span><span>${dm} menit</span>${pill}</div></div><div class="ma">${act}</div>${run?`<div class="nt" style="color:var(--wn)">Waktu terus berjalan sampai kamu menyelesaikan mapel ini.</div>`:""}${off?`<div class="nt">${s.stp?"Ujian mapel ini dihentikan oleh sistem. Tunggu arahan pengawas.":"Ujian belum dimulai. Tombol aktif otomatis saat pengawas memulai."}</div>`:""}${bk?`<div class="nt">Terjadi 3 pelanggaran. Hubungi pengawas jika perlu mengulang.</div>`:""}</div>`};
+  const pill=off?``:bk?`<span class="pl bd">Dihentikan otomatis</span>`:f?`<span class="pl ok">Selesai</span>`:run?`<span class="pl wn">Sedang berjalan</span>`:`<span class="pl">Belum dikerjakan</span>`;
+  const act=f?`<div class="sc2"><small>Nilai</small><b style="color:${scc(me.sc[k])}">${me.sc[k]}</b></div>`:off?`<button class="idle" disabled>${s.stp?"Dihentikan":"Belum dimulai"}</button>`:`<button class="${run?"wn2":"pri"}" data-k="${esc(k)}">${run?"Lanjutkan":"Mulai ujian"}</button>`;
+  return`<div class="mc ${bk?"bk":""}" style="--ac:${ac}"><div class="mi">${ico(s.n)}</div><div class="mb"><b class="mt">${esc(s.n)}</b><div class="mm"><span>${nq} soal</span><span>${dm} menit</span>${pill}</div></div><div class="ma">${act}</div>${run?`<div class="nt" style="color:var(--wn)">Waktu terus berjalan sampai kamu menyelesaikan mapel ini.</div>`:""}${bk?`<div class="nt">Terjadi 3 pelanggaran. Hubungi pengawas jika perlu mengulang.</div>`:""}</div>`};
  $("#pc").innerHTML=(PTAB==="todo"?todo:dd).map(card).join("")||`<div class="empty">${PTAB==="todo"?"Semua mapel sudah dikerjakan.":"Belum ada mapel yang selesai."}</div>`}
 $("#ptabs").onclick=e=>{const b=e.target.closest("[data-t]");if(b){PTAB=b.dataset.t;renderPick()}};
 $("#pc").onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;const k=b.dataset.k;if(confirm("Mulai ujian "+SN(k)+"? Waktu langsung berjalan dan mode ketat aktif.")){fsReq();cfgLoad(()=>{const sb=CFG.subs[k];if(sb&&!sb.on&&!me.t0[k]){alert("Ujian "+SN(k)+" belum dimulai atau sudah dihentikan oleh sistem.");renderPick();return}startExam(k)})}};
