@@ -1,5 +1,5 @@
-/* Soal bawaan. v7: PA Islam kelas XI (40 soal: 25 PG, 10 PG kompleks, 5 isian; teks Arab). v6: Matematika Lanjut kelas XI diganti total dengan 30 soal asli (ow). v5: Biologi kelas XI diganti total (40 soal sesuai kisi-kisi SAS 2026-2027: PG, PGK, BS). v4: Biologi kelas XI lama (dihapus oleh v5). v3: Matematika Lanjut kelas XI (30 soal). v1: kelas X dan XII (4 mapel wajib). v2: PPKn kelas XI (menimpa bank PPKn XI). Dipasang otomatis sekali per versi saat konfigurasi dimuat. */
-window.SEED={ver:7,
+/* Soal bawaan. v8: Seni Budaya kelas XI (40 soal musik tradisional Bali: PG, PGK, BS, 11 gambar). v7: PA Islam kelas XI (40 soal: 25 PG, 10 PG kompleks, 5 isian; teks Arab). v6: Matematika Lanjut kelas XI diganti total dengan 30 soal asli (ow). v5: Biologi kelas XI diganti total (40 soal sesuai kisi-kisi SAS 2026-2027: PG, PGK, BS). v4: Biologi kelas XI lama (dihapus oleh v5). v3: Matematika Lanjut kelas XI (30 soal). v1: kelas X dan XII (4 mapel wajib). v2: PPKn kelas XI (menimpa bank PPKn XI). Dipasang otomatis sekali per versi saat konfigurasi dimuat. */
+window.SEED={ver:8,
  mat:{n:"Matematika",d:90,
   x:`g|C|Bentuk sederhana dari 2³ × 2⁴ adalah …|2¹²|4⁷|2⁷|2¹
 g|A|Nilai dari (3²)³ ÷ 3⁴ adalah …|9|3|27|81
@@ -357,5 +357,46 @@ i|Ulul Albab;Ulil Albab;Ulul Albaab|Dalam Q.S. Ali Imran ayat 190–191, orang-o
 i|Munafik;Munafiq|Seseorang yang sengaja mengingkari janji tanpa alasan yang dibenarkan termasuk salah satu ciri orang ....
 i|wasiat taqwa;wasiat takwa;washiyat taqwa;wasiyat taqwa;wasiatu taqwa;wasiat ketakwaan|Salah satu rukun khotbah Jumat yang berisi pesan kepada jamaah agar meningkatkan ketakwaan kepada Allah SWT disebut ....
 i|Mau'izatul hasanah;Mauizhatul hasanah;Mau'idzatul hasanah;Mauidzatul hasanah;Mauizah hasanah;Mau'izhah hasanah;Mauizatul hasanah|Metode dakwah yang dilakukan melalui nasihat dan pengajaran yang baik disebut ....
-i|Ukhuwah Islamiyah;Ukhuwah Islamiah;Ukhuwwah Islamiyah;Ukhuwah Islamiyyah|Istilah dalam Islam yang berarti persaudaraan sesama Muslim adalah ....`}
+i|Ukhuwah Islamiyah;Ukhuwah Islamiah;Ukhuwwah Islamiyah;Ukhuwah Islamiyyah|Istilah dalam Islam yang berarti persaudaraan sesama Muslim adalah ....`},
+ sbd:{v:8,ow:true,n:"Seni Budaya",d:90,
+  xi:String.raw`g|D|Di bawah ini yang termasuk gamelan berbilah, kecuali?|selonding|gambang|gangsa|reong|gender wayang
+g|B|Dalam golongan gamelan Bali, terdapat 3 golongan yaitu golongan wayah, madya, anyar. Berikut salah satu ciri-ciri gamelan yang lahir pada gamelan wayah adalah?|lahirnya gamelan yang berpencon atau bermoncong|memiliki banyak bilah|dominan permainan kendang|bermain ritme|bermelodi
+g|C|Pada tahun 1912, di Jembrana lahir sebuah gamelan yang sangat populer saat ini hingga ke mancanegara. Gamelan tersebut merupakan gamelan …|preret|kendang mebarung|jegog|bumbung gebyog|berko
+g|B|Barangan, suir, undir, kancilan merupakan beberapa instrumen yang ada pada gamelan …|gong kebyar|jegog|semarpegulingan|adi merdangga|okokan
+g|A|Bagaimana perbedaan pementasan jegog masa lalu dan masa kini?|Jegog pada masa lalu digunakan untuk memanggil masyarakat untuk gotong royong, sekarang sudah biasa dipentaskan untuk hiburan|Pada masa lalu jegog digunakan untuk mengiringi tarian pencak silat, namun sekarang untuk upacara keagamaan|Jegog dari dulu hanya dipentaskan secara instrumental sampai sekarang|Jegog dahulu hanya dipentaskan untuk kalangan bangsawan saja, sekarang bisa untuk umum|Dulu jegog dipentaskan hanya untuk kegiatan keagamaan, namun sekarang untuk hiburan
+g|D|Seni musik memiliki beberapa unsur yang tidak dapat dihilangkan. Berikut merupakan unsur-unsur musik yang benar …|nada, melodi, tata busana|melodi, properti, harmonisasi|nada, melodi, gerak|nada, melodi, tempo|tempo, properti, harmonisasi
+g|B|Jika dilihat dari bentuknya, di atas merupakan bilahan instrumen?^[img:/img/sbd07.jpg]|rindik|jegog|gambang|bumbung gebyog|suling
+g|D|Di bawah ini merupakan unsur-unsur musik, kecuali …|nada|melodi|ritme|gerak|dinamika
+m|BSS|Bacalah teks berikut. Dalam gamelan Bali terdapat beberapa golongan sesuai dengan tahun ditemukan gamelan tersebut. Tentukan benar dan salah dalam setiap pernyataan berikut.|Golongan wayah ada pada abad ke-15|Golongan madya ada pada abad ke-16–17|Golongan anyar ada pada abad ke-17–18
+g|C|Gamelan berikut ini termasuk dalam golongan gamelan …^[img:/img/sbd10.jpg]|wayah|madya|anyar|utama|nista
+g|B|Perhatikan gambar berikut, nada di bawah ini termasuk nada …^[img:/img/sbd11.jpg]|pentatonis|diatonis|minor|mayor|dasar
+m|SBB|Timbre merupakan warna suara yang dimiliki oleh laki-laki dan perempuan. Setiap orang pasti memiliki tipe suara yang berbeda. Tentukan benar dan salah dalam setiap pernyataan berikut.|Tenor ada pada suara tinggi perempuan|Sopran, mezzosopran, alto merupakan jenis warna suara perempuan|Warna suara perempuan yang paling rendah adalah alto
+g|B|Gamelan di bawah ini merupakan gamelan yang tergolong anyar berasal dari Kabupaten Jembrana, biasa disebut dengan gamelan …^[img:/img/sbd13.jpg]|angklung|bumbung gebyog|gambang|selonding|jegog
+g|B|Pernyataan berikut yang benar terkait golongan gamelan adalah …|golongan anyar lahir pada abad ke-17|golongan wayah ada pada abad ke-15|jegog lahir pada gamelan golongan wayah|golongan wayah ditandai dengan adanya gamelan yang berpencon|golongan wayah ditandai dengan adanya gamelan yang dominan permainan kendang
+m|SBS|Perhatikan gambar di bawah ini! Tentukan benar dan salah dalam setiap pernyataan berikut sesuai dengan gambar yang ditampilkan.^[img:/img/sbd15.jpg]|Gamelan tersebut merupakan gamelan semarpegulingan|Selonding dimainkan menggunakan dua panggul|Rindik dimainkan oleh 6 pemain perempuan
+g|D|Di bawah ini merupakan notasi …^[img:/img/sbd16.jpg]|balok|angka|diatonis|dingdong|pentatonis
+m|BSS|Musik tidak bisa dipisahkan dalam sebuah kehidupan karena ketika indra pendengaran kita masih berfungsi dengan baik, maka kita tetap akan mendengarkan musik. Tentukan benar atau salah setiap pernyataan berikut.|Pentatonis adalah sebuah nada yang terdiri dari lima nada|Do, re, mi, so, la merupakan lima nada yang biasa disebut diatonis|Tempo dapat memperkeras suara dalam sebuah musik
+k|BCE|Di bawah ini merupakan persamaan jegog dan rindik, kecuali …|Terbuat dari bambu|ukuran instrumen|nadanya|dimainkan dengan posisi duduk|jumlah pemainnya
+g|A|Bagaimanakah perbedaan teknik bermain dari alat musik di bawah?^[img:/img/sbd19a.jpg]^[img:/img/sbd19b.jpg]|jegog menggunakan 2 panggul yang dipegang oleh tangan kanan dan kiri, sedangkan angklung digoyangkan|jegog menggunakan 1 panggul yang dipegang hanya dengan tangan kanan, sedangkan angklung dipunggul menggunakan 2 panggul|jegog digesek di bagian bilahan bambunya, sedangkan angklung digoyangkan|jegog menggunakan 1 panggul yang dipegang hanya dengan tangan kanan dan tangan kiri memegang bilahannya agar tidak bergema, sedangkan angklung ditiup|dengan cara duduk bersila menggunakan 1 panggul saja, sedangkan angklung dipetik
+k|AB|Pada dasarnya dalam karawitan Bali, terdapat beberapa laras yaitu laras …|slendro|pelog|panca nada|catur nada|pelog sapta nada
+g|C|Gamelan yang lahir pada abad ke-20 sampai sekarang termasuk dalam golongan gamelan …|wayah|madya|anyar|utama|nista
+g|D|Berikut merupakan instrumen gamelan yang berpencon, kecuali …|terompong|reong|gong|gangsa|kajar/kemple/tawa-tawa
+k|ABD|Berdasarkan sumber bunyinya, berikut ini merupakan alat musik yang tergolong chordophone, kecuali?|suling|klarinet|biola|saksofon|ukulele
+k|BC|Dalam unsur musik, timbre merupakan 2 jenis warna suara yaitu laki-laki dan perempuan. Suara rendah dan tinggi seorang laki-laki dapat disebut sebagai?|mezzosopran|tenor|bass|alto|sopran
+g|B|Sebuah gamelan yang terlahir dari seniman dan terinspirasi dari pasukan bala tentara pada masa kerajaan di Bali, disebut dengan gamelan …|gong kebyar|baleganjur|rindik|gong suling|preret
+g|D|Analisis gambar berikut ini. Dalam sebuah pertunjukan gamelan terdapat beberapa instrumen. Gamelan tersebut dinamakan?^[img:/img/sbd26.jpg]|gong kebyar|gong gede|gong bero|gong suling|gong baleganjur
+k|AB|Berikut fungsi dari alat musik tradisional, adalah?|sarana adu gengsi|sarana konsumsi|sarana perekonomian|sarana upacara adat|sarana hiburan
+g|B|Naik turunnya sebuah nada dalam musik dapat disebut dengan istilah?|tempo|dinamika|harmonisasi|melodi|ritme
+g|C|Keselarasan sangat diperlukan agar sebuah musik tersebut enak didengar oleh penikmat. Keselarasan disebut dengan?|tempo|dinamika|harmonisasi|melodi|ritme
+g|D|Gabungan dari beberapa nada akan membentuk sebuah?|tempo|dinamika|harmonisasi|melodi|ritme
+k|AD|Berikut merupakan alat musik tradisional Bali yang dibuat menggunakan selaput kulit adalah?|kendang lanang|kendang Sunda|jimbe|kendang krumpung|bedug
+g|B|Nada, melodi, harmonisasi, tempo merupakan …|bagian dari melodi|unsur-unsur sebuah musik|dinamika musik|ritme dalam musik|estetika musik
+g|B|Gamelan berikut ini termasuk dalam golongan gamelan?^[img:/img/sbd33.jpg]|wayah|madya|anyar|utama|nista
+k|CDE|Di bawah ini yang tidak termasuk dalam musik tradisional Bali adalah?|Jegog|Gender wayang|Sasando|Bonang|saron
+g|A|Berikut alat musik tradisional Bali yang terbuat dari bambu kecil adalah …|suling|rindik|jegog|bumbung|gambang
+m|SBS|Perhatikan pernyataan di bawah ini. Musik tradisional saat ini banyak dimainkan oleh orang tua, bahkan ada yang sudah jarang dimainkan. Tentukan benar dan salah dalam setiap pernyataan berikut.|Musik tradisional akan mengalami kepunahan jika dipadukan dan dikolaborasikan dengan musik modern|Generasi muda tidak diberikan edukasi, menyebabkan hilangnya minat memainkan musik tradisional|Anak-anak tidak boleh memainkan alat musik tradisi agar tidak cepat rusak
+g|B|Alat musik berikut ini berasal dari?^[img:/img/sbd37.jpg]|Jembrana|Tabanan|Badung|Gianyar|Karangasem
+g|B|Seorang yang membuat sebuah musik tradisional Bali disebut dengan?|kompresor|komposer|koreografer|komponis|kompromi
+k|ABD|Berikut merupakan nama-nama instrumen dalam gamelan jegog …|barangan|kancilan|reong|suir|penyahcah
+k|CDE|Berikut merupakan nama-nama instrumen yang ada pada gamelan gong kebyar, kecuali?|kendang|gangsa|kuntung|kancilan|undir`}
 };
