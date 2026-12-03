@@ -205,7 +205,7 @@ img,svg,video{max-width:100%}
    <button class="pri" id="go">Mulai ujian</button>
    <div class="rl"><b>Aturan ujian</b><ul>
     <li>Tiap mata pelajaran dikerjakan terpisah dengan waktunya sendiri.</li>
-    <li>Ujian berjalan layar penuh. Pindah tab atau aplikasi, keluar layar penuh, screenshot, salin-tempel, klik kanan, cetak, dan DevTools dicatat sebagai pelanggaran.</li>
+    <li id="rtab">Ujian berjalan layar penuh. Pindah tab atau aplikasi, keluar layar penuh, screenshot, salin-tempel, klik kanan, cetak, dan DevTools dicatat sebagai pelanggaran.</li>
     <li>Pelanggaran 1 dan 2 memunculkan peringatan. Pelanggaran ke-3 mengakhiri mapel itu dan jawabanmu langsung dikirim.</li></ul></div>
   </main>
  </div>
@@ -255,6 +255,7 @@ img,svg,video{max-width:100%}
 
   <section id="tab-dash">
    <div class="sts" id="stats"></div>
+   <div class="card"><div class="hd"><h2>Aturan ujian</h2></div><label for="lax" style="display:flex;gap:10px;align-items:flex-start;cursor:pointer"><input type="checkbox" id="lax" style="width:20px;height:20px;margin:2px 0 0;accent-color:var(--br);flex:none"><span><b>Longgarkan aktivitas ujian</b><span class="m" style="display:block">Jika aktif, siswa boleh pindah tab atau aplikasi dan keluar layar penuh tanpa dihitung pelanggaran dan tanpa diblokir. Screenshot, salin-tempel, klik kanan, cetak, dan DevTools tetap dicatat. Siswa yang sedang ujian ikut berubah dalam sekitar 30 detik.</span></span></label><div class="m" id="laxs" style="margin-top:8px"></div></div>
    <div class="two">
     <div class="card"><div class="hd"><h2>Ringkasan per mata pelajaran</h2></div><div class="tw"><table class="dt"><thead><tr><th>No</th><th>Mata pelajaran</th><th>Soal</th><th>Durasi</th><th>Mengerjakan</th><th>Selesai</th><th>Rata²</th><th>Tertinggi</th><th>Terendah</th></tr></thead><tbody id="dbm"></tbody></table></div></div>
     <div class="card"><div class="hd"><h2>Perlu perhatian</h2></div><div id="dbw"></div></div>
@@ -722,7 +723,7 @@ function applySeed(){const S=window.SEED;if(!S)return;const cv=CFG.seed||0;CFG.s
   if(!CFG.subs[k])CFG.subs[k]={n:e.n,d:e.d||90,t:""};const s=CFG.subs[k];
   if(e.ow){s.t="";s.c={};["x","xi","xii"].forEach(c=>{if(e[c])s.c[c]=e[c]});return}
   s.c=s.c||{};["x","xi","xii"].forEach(c=>{if(e[c]&&!(s.c[c]&&parse(s.c[c]).length))s.c[c]=e[c]})});LEG=true}
-function cfgLoad(cb){const done=o=>{if(o&&o.cfg&&o.cfg.subs&&Object.keys(o.cfg.subs).length)CFG=o.cfg;if(!Array.isArray(CFG.cls)){CFG.cls=DEFCLS.map(x=>({...x}));LEG=true}if(!CFG.agm){CFG.agm=1;["hin","bud","kri","kat","khu"].forEach(k=>{if(!CFG.subs[k])CFG.subs[k]={n:DEF_N[k],d:120,t:DEF[k]}})}["kim","bio","ind"].forEach(k=>{if(CFG.subs[k]){delete CFG.subs[k];LEG=true}});if((CFG.seed||0)<((window.SEED&&window.SEED.ver)||0))applySeed();cb&&cb()};
+function cfgLoad(cb){const done=o=>{if(o&&o.cfg&&o.cfg.subs&&Object.keys(o.cfg.subs).length)CFG=o.cfg;if(!Array.isArray(CFG.cls)){CFG.cls=DEFCLS.map(x=>({...x}));LEG=true}if(!CFG.agm){CFG.agm=1;["hin","bud","kri","kat","khu"].forEach(k=>{if(!CFG.subs[k])CFG.subs[k]={n:DEF_N[k],d:120,t:DEF[k]}})}["kim","bio","ind"].forEach(k=>{if(CFG.subs[k]){delete CFG.subs[k];LEG=true}});if((CFG.seed||0)<((window.SEED&&window.SEED.ver)||0))applySeed();applyLax();cb&&cb()};
  if(useFB)fetch(`${FU}/${CID}?key=${FB.key}`).then(r=>r.json()).then(d=>done(d.fields&&JSON.parse(d.fields.j.stringValue))).catch(()=>done());
  else if(db)db.collection("sess").doc(CID).get().then(d=>done(d.exists?d.data():null)).catch(()=>done());
  else done((LS("cbt_s")||{})[CID])}
@@ -749,7 +750,11 @@ function snap(){me.ts=Date.now();LS("cbt_me",me);return{name:me.name,kls:me.kls|
 function sync(){put(me.id,snap())}
 function pollRs(){cfgLoad(()=>{if(!me||inExam||sending)return;const rs=(CFG.rs||{})[me.id];if(!rs)return;me.rs=me.rs||{};let ch=false;Object.keys(rs).forEach(k=>{if(rs[k]>(me.rs[k]||0)){me.rs[k]=rs[k];["fin","sc","vio","ans","t0","d","ord","qt"].forEach(f=>{if(me[f])delete me[f][k]});ch=true}});if(ch){sync();route()}})}
 const isFS=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
-const fsReq=()=>{const e=document.documentElement,f=e.requestFullscreen||e.webkitRequestFullscreen;fsOK=!!f;fsFail=false;try{const p=f&&f.call(e);if(p&&p.catch)p.catch(()=>{fsFail=true})}catch(x){fsFail=true}};
+const LAX=()=>!!CFG.lax;
+function applyLax(){const r=document.getElementById("rtab");if(r)r.textContent=LAX()?"Ujian boleh dikerjakan sambil pindah tab atau aplikasi. Screenshot, salin-tempel, klik kanan, cetak, dan DevTools tetap dicatat sebagai pelanggaran.":"Ujian berjalan layar penuh. Pindah tab atau aplikasi, keluar layar penuh, screenshot, salin-tempel, klik kanan, cetak, dan DevTools dicatat sebagai pelanggaran."}
+function cfgLax(){const f=o=>{if(o&&o.cfg){CFG.lax=!!o.cfg.lax;applyLax()}};if(useFB)fetch(`${FU}/${CID}?key=${FB.key}`).then(r=>r.json()).then(d=>f(d.fields&&JSON.parse(d.fields.j.stringValue))).catch(()=>{});else if(db)db.collection("sess").doc(CID).get().then(d=>f(d.exists?d.data():null)).catch(()=>{});else f((LS("cbt_s")||{})[CID])}
+setInterval(()=>{if(inExam&&!sending)cfgLax()},30000);
+const fsReq=()=>{if(LAX())return;const e=document.documentElement,f=e.requestFullscreen||e.webkitRequestFullscreen;fsOK=!!f;fsFail=false;try{const p=f&&f.call(e);if(p&&p.catch)p.catch(()=>{fsFail=true})}catch(x){fsFail=true}};
 const startHB=()=>{clearInterval(hI);hI=setInterval(()=>{if(!me)return;if(!allDone()&&!sending)sync();if(!inExam&&!sending&&++hc%3===0)pollRs();if(!inExam&&!sending&&$("#pick").style.display==="block"){const o=JSON.stringify(Object.entries(CFG.subs).map(([k,x])=>[k,!!x.on,!!x.stp]));cfgLoad(()=>{if(JSON.stringify(Object.entries(CFG.subs).map(([k,x])=>[k,!!x.on,!!x.stp]))!==o)renderPick()})}},10000)};
 
 const bank=(s,kl)=>{const c=s.c&&kl&&s.c[kl];if(c&&parse(c).length)return c;if(!kl&&s.c&&s.c.xi&&!parse(s.t).length&&parse(s.c.xi).length)return s.c.xi;return s.t};
@@ -861,12 +866,12 @@ function vio(why,force){if(!inExam||locked||sending||!me||!cur)return;const n=Da
  if(me.vio[cur]>=3){me.log.push(SN(cur)+": auto-selesai");finishSub(true);return}
  locked=true;$("#cf").style.display="none";sync();grid();showWarn(me.vio[cur],why)}
 $("#lb").onclick=()=>{if(lockMode==="stop"){$("#lock").style.display="none";return}locked=false;$("#lock").style.display="none";document.body.classList.remove("hid");fsReq();fsAct=isFS();grace=Date.now()+4000;sync()};
-document.addEventListener("visibilitychange",()=>{if(document.hidden&&inExam){document.body.classList.add("hid");vio("Pindah tab/aplikasi")}});
-addEventListener("blur",()=>{if(inExam&&!locked&&Date.now()>grace){document.body.classList.add("hid");vio("Jendela kehilangan fokus")}});
+document.addEventListener("visibilitychange",()=>{if(LAX())return;if(document.hidden&&inExam){document.body.classList.add("hid");vio("Pindah tab/aplikasi")}});
+addEventListener("blur",()=>{if(LAX())return;if(inExam&&!locked&&Date.now()>grace){document.body.classList.add("hid");vio("Jendela kehilangan fokus")}});
 addEventListener("focus",()=>{if(!locked)document.body.classList.remove("hid")});
-const fsChg=()=>{if(isFS()){fsAct=true;return}if(inExam&&fsAct){fsAct=false;vio("Keluar layar penuh")}};
+const fsChg=()=>{if(isFS()){fsAct=true;return}if(LAX()){fsAct=false;return}if(inExam&&fsAct){fsAct=false;vio("Keluar layar penuh")}};
 document.addEventListener("fullscreenchange",fsChg);document.addEventListener("webkitfullscreenchange",fsChg);
-setInterval(()=>{if(!inExam||locked||Date.now()<grace)return;
+setInterval(()=>{if(!inExam||locked||Date.now()<grace||LAX())return;
  if(fsOK&&!fsFail&&!isFS()){fsAct=false;vio("Keluar layar penuh");return}
  if(!document.hasFocus()){vio("Fokus layar hilang");return}
  if(fsOK&&isFS()&&document.activeElement.tagName!=="INPUT"&&innerHeight<screen.height*0.88)vio("Layar tidak penuh")},600);
@@ -906,8 +911,9 @@ $("#pw-list").addEventListener("click",async e=>{const b=e.target.closest("butto
  else if(b.dataset.pc){const a=(CFG.pw||[]).find(x=>x.u===b.dataset.pc),n=prompt("Password baru untuk "+b.dataset.pc+" (minimal 4 karakter):");if(a&&n&&n.length>=4){a.s=rndS();a.h=await pwKey(a.s,a.u,n);cfgSave();alert("Password "+a.u+" diganti.")}else if(n)alert("Password minimal 4 karakter.")}});
 function openAdmin(){show("admin");$("#mode").textContent=useFB?"Mode: Firebase (online)":db?"Mode: Claude db":"Mode: LOKAL (hanya perangkat ini)";
  const pb=document.querySelector('#nv [data-tab="pw"]');pb.style.display=ROLE==="admin"?"":"none";if(ROLE!=="admin"&&$("#tab-pw").style.display!=="none")document.querySelector('#nv [data-tab="dash"]').click();
- cfgLoad(()=>{if(LEG){LEG=false;cfgSave()}renderPw();renderSl();renderKl();fillKf();draw()});window.LD=window.LD||{};
+ cfgLoad(()=>{if(LEG){LEG=false;cfgSave()}$("#lax").checked=!!CFG.lax;renderPw();renderSl();renderKl();fillKf();draw()});window.LD=window.LD||{};
  un=watch(r=>{r.filter(x=>x.id!==CID&&x.tot==null&&!window.LD[x.id]).forEach(x=>{window.LD[x.id]=1;del(x.id)});rows=r.filter(x=>x.id!==CID&&x.tot!=null);draw()});clearInterval(aI);aI=setInterval(draw,5000)}
+$("#lax").onchange=()=>{CFG.lax=$("#lax").checked;cfgSave();const m=$("#laxs");m.style.color="var(--ok)";m.textContent=CFG.lax?"Aktif: siswa boleh pindah tab tanpa pelanggaran.":"Nonaktif: pindah tab dihitung sebagai pelanggaran."};
 const closeAdmin=()=>{typeof un==="function"?un():clearInterval(un);clearInterval(aI)};
 $("#ax").onclick=()=>{try{localStorage.removeItem("cbt_adm")}catch(e){}closeAdmin();IS_ADM?adminPage():route()};
 $("#rd").onclick=()=>{if(confirm("Hapus data ujian di perangkat ini agar siswa baru bisa masuk?")){try{localStorage.removeItem("cbt_me")}catch(e){}me=null;clearInterval(hI);$("#nm").value="";closeAdmin();IS_ADM?adminPage():route()}};
