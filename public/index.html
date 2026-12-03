@@ -255,7 +255,7 @@ img,svg,video{max-width:100%}
 
   <section id="tab-dash">
    <div class="sts" id="stats"></div>
-   <div class="card"><div class="hd"><h2>Aturan ujian</h2></div><label for="lax" style="display:flex;gap:10px;align-items:flex-start;cursor:pointer"><input type="checkbox" id="lax" style="width:20px;height:20px;margin:2px 0 0;accent-color:var(--br);flex:none"><span><b>Longgarkan aktivitas ujian</b><span class="m" style="display:block">Jika aktif, siswa boleh pindah tab atau aplikasi dan keluar layar penuh tanpa dihitung pelanggaran dan tanpa diblokir. Screenshot, salin-tempel, klik kanan, cetak, dan DevTools tetap dicatat. Siswa yang sedang ujian ikut berubah dalam sekitar 30 detik.</span></span></label><div class="m" id="laxs" style="margin-top:8px"></div></div>
+   <div class="card"><div class="hd"><h2>Aturan ujian</h2></div><label for="lax" style="display:flex;gap:10px;align-items:flex-start;cursor:pointer"><input type="checkbox" id="lax" style="width:20px;height:20px;margin:2px 0 0;accent-color:var(--br);flex:none"><span><b>Longgarkan aktivitas ujian</b><span class="m" style="display:block">Jika aktif, siswa boleh pindah tab atau aplikasi dan keluar layar penuh tanpa dihitung pelanggaran dan tanpa diblokir. Screenshot, salin-tempel, klik kanan, cetak, dan DevTools tetap dicatat. Siswa yang sedang ujian ikut berubah dalam sekitar 30 detik.</span></span></label><div class="m" id="laxs" style="margin-top:8px"></div><div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--line)"><b>Urutan soal untuk siswa</b><span class="m" style="display:block;margin:2px 0 10px">Berlaku untuk semua mapel sekaligus. Hanya memengaruhi mapel yang dimulai setelah pengaturan diubah; siswa yang sedang mengerjakan tetap memakai urutan yang sudah diterimanya.</span><div class="row" id="ordb"><button class="fc" data-o="acak">Acak</button><button class="fc" data-o="urut">Sesuai urutan soal</button></div><div class="m" id="ords" style="margin-top:8px"></div></div></div>
    <div class="two">
     <div class="card"><div class="hd"><h2>Ringkasan per mata pelajaran</h2></div><div class="tw"><table class="dt"><thead><tr><th>No</th><th>Mata pelajaran</th><th>Soal</th><th>Durasi</th><th>Mengerjakan</th><th>Selesai</th><th>Rata²</th><th>Tertinggi</th><th>Terendah</th></tr></thead><tbody id="dbm"></tbody></table></div></div>
     <div class="card"><div class="hd"><h2>Perlu perhatian</h2></div><div id="dbw"></div></div>
@@ -809,7 +809,7 @@ $("#pc").onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;const k=b
 /* ---------- ujian per mapel ---------- */
 function startExam(k){const s=CFG.subs[k];if(!s)return;const res=!!me.t0[k];
  if(!res){me.t0[k]=Date.now();me.d[k]=s.d||120;me.qt[k]=bank(s,me.kls);me.vio[k]=0}
- const base=parse(me.qt[k]);if(!me.ord[k]||me.ord[k].length!==base.length){me.ord[k]=shuf(base.length);me.ans[k]=Array(base.length).fill(null)}
+ const base=parse(me.qt[k]);if(!me.ord[k]||me.ord[k].length!==base.length){me.ord[k]=CFG.urut?[...Array(base.length).keys()]:shuf(base.length);me.ans[k]=Array(base.length).fill(null)}
  QS=me.ord[k].map(x=>base[x]);cur=k;if(!me.ans[k]||me.ans[k].length!==QS.length)me.ans[k]=Array(QS.length).fill(null);
  i=0;grace=Date.now()+4000;fsAct=isFS();inExam=true;locked=false;for(let x=0;x<3;x++)history.pushState(0,"");
  $("#who").textContent=SN(k);show("exam");render();sync();clearInterval(tI);tI=setInterval(tick,1000);tick();
@@ -911,8 +911,10 @@ $("#pw-list").addEventListener("click",async e=>{const b=e.target.closest("butto
  else if(b.dataset.pc){const a=(CFG.pw||[]).find(x=>x.u===b.dataset.pc),n=prompt("Password baru untuk "+b.dataset.pc+" (minimal 4 karakter):");if(a&&n&&n.length>=4){a.s=rndS();a.h=await pwKey(a.s,a.u,n);cfgSave();alert("Password "+a.u+" diganti.")}else if(n)alert("Password minimal 4 karakter.")}});
 function openAdmin(){show("admin");$("#mode").textContent=useFB?"Mode: Firebase (online)":db?"Mode: Claude db":"Mode: LOKAL (hanya perangkat ini)";
  const pb=document.querySelector('#nv [data-tab="pw"]');pb.style.display=ROLE==="admin"?"":"none";if(ROLE!=="admin"&&$("#tab-pw").style.display!=="none")document.querySelector('#nv [data-tab="dash"]').click();
- cfgLoad(()=>{if(LEG){LEG=false;cfgSave()}$("#lax").checked=!!CFG.lax;renderPw();renderSl();renderKl();fillKf();draw()});window.LD=window.LD||{};
+ cfgLoad(()=>{if(LEG){LEG=false;cfgSave()}$("#lax").checked=!!CFG.lax;renderOrd();renderPw();renderSl();renderKl();fillKf();draw()});window.LD=window.LD||{};
  un=watch(r=>{r.filter(x=>x.id!==CID&&x.tot==null&&!window.LD[x.id]).forEach(x=>{window.LD[x.id]=1;del(x.id)});rows=r.filter(x=>x.id!==CID&&x.tot!=null);draw()});clearInterval(aI);aI=setInterval(draw,5000)}
+const renderOrd=()=>{const u=!!CFG.urut;document.querySelectorAll("#ordb [data-o]").forEach(b=>b.classList.toggle("on",(b.dataset.o==="urut")===u));const m=$("#ords");if(m){m.style.color="var(--mut)";m.textContent=u?"Saat ini: soal tampil sesuai urutan di bank soal (nomor 1, 2, 3, dan seterusnya).":"Saat ini: soal tampil acak, berbeda untuk tiap siswa."}};
+$("#ordb").onclick=e=>{const b=e.target.closest("[data-o]");if(!b)return;CFG.urut=b.dataset.o==="urut";cfgSave();renderOrd();const m=$("#ords");m.style.color="var(--ok)";m.textContent=CFG.urut?"Tersimpan: semua mapel tampil sesuai urutan soal bagi siswa yang memulai mapel setelah ini.":"Tersimpan: semua mapel tampil acak bagi siswa yang memulai mapel setelah ini."};
 $("#lax").onchange=()=>{CFG.lax=$("#lax").checked;cfgSave();const m=$("#laxs");m.style.color="var(--ok)";m.textContent=CFG.lax?"Aktif: siswa boleh pindah tab tanpa pelanggaran.":"Nonaktif: pindah tab dihitung sebagai pelanggaran."};
 const closeAdmin=()=>{typeof un==="function"?un():clearInterval(un);clearInterval(aI)};
 $("#ax").onclick=()=>{try{localStorage.removeItem("cbt_adm")}catch(e){}closeAdmin();IS_ADM?adminPage():route()};
